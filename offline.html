@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0057fc">
+<title>You are offline – PrimeBzr</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#eef3ff,#f7f3ff);color:#0f1b3d;padding:24px}
+  .card{max-width:420px;width:100%;background:#fff;border-radius:22px;padding:36px 28px;text-align:center;box-shadow:0 20px 50px rgba(15,27,61,.12);animation:up .5s ease both}
+  img{width:72px;height:72px;border-radius:18px;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+  h1{font-size:22px;margin:0 0 8px}p{color:#5b6178;margin:0 0 22px;line-height:1.5}
+  button{border:0;background:#0057fc;color:#fff;font-weight:600;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(0,87,252,.35)}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){.card,img{animation:none}}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="assets/icons/icon-192.png" alt="PrimeBzr">
+  <h1>You are offline</h1>
+  <p>Check your internet connection. Your surveys keep running on our servers; this page reloads when you are back online.</p>
+  <button onclick="location.reload()">Try again</button>
+</div>
+<script>window.addEventListener('online', function () { location.reload(); });</script>
+</body>
+</html>

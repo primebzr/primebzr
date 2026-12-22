@@ -1,0 +1,671 @@
+=== How to Start Your Own Survey Panel in India
+cat: Panel & Sampling
+kw: start survey panel india, build online panel, panel business india
+desc: A practical roadmap to start an online survey panel in India: legal basics, recruitment, incentives, technology and first clients.
+---
+Owning a panel gives you control over supply and better margins. Starting one in India is realistic for a small team with patience.
+
+## 1. Decide your focus
+General consumers are easiest to recruit but face strong competition. A niche – such as students, doctors, farmers or small business owners – can be more valuable.
+
+## 2. Legal basics
+- Clear consent at sign-up
+- A privacy policy that explains data use
+- A way for members to delete their data
+- Compliance with the Digital Personal Data Protection Act
+
+## 3. Recruitment
+Use social media, referral programs, partnerships and content. Expect recruitment to be your largest early cost.
+
+## 4. Profiling
+Ask new members for basic demographics and a few key profile questions so you can target surveys.
+
+## 5. Incentives
+Points convertible to vouchers or UPI payments are common. Pay promptly – trust is everything.
+
+## 6. Technology
+You need a member database, survey invitations and redirect tracking. For tracking entries and redirects per project, a dashboard like PrimeBzr is a quick start.
+
+## 7. First clients
+Start by supplying other fieldwork companies. Your quality record will open doors to research agencies.
+
+## FAQ
+Q: How long does it take to build a useful panel?
+A: Expect 6–12 months to reach a size that supports regular projects.
+
+=== Respondent Incentives: How Much Should You Pay?
+cat: Panel & Sampling
+kw: survey incentives, respondent rewards, how much to pay survey respondents
+desc: Fair incentives keep panelists engaged and data honest. Learn how to set incentive levels by survey length and audience.
+---
+Incentives are the fuel of every panel. Too low and people stop responding; too high and you attract the wrong people.
+
+## Main factors
+- **Length of interview** – the biggest driver.
+- **Audience** – professionals expect more.
+- **Difficulty** – tasks such as uploads or diaries need extra.
+- **Market norms** – what other panels pay.
+
+## A simple approach
+Set a base rate per minute for consumers and a higher multiplier for B2B and specialists. Review it every few months against response rates.
+
+## Screen-out rewards
+Small rewards for terminated respondents keep members active, especially for low-IR studies.
+
+## Payment speed
+Fast, reliable payout builds trust more than higher rates. Many Indian panels now pay through UPI or vouchers within days.
+
+## FAQ
+Q: Should incentives be cash or points?
+A: Points give flexibility and reduce small transaction costs; convert them to cash or vouchers at a threshold.
+
+=== Panel Recruitment Channels: Social, Referral and Partnerships
+cat: Panel & Sampling
+kw: panel recruitment, recruit survey respondents, grow survey panel
+desc: Compare the main channels to recruit survey panel members and how to keep recruitment quality high.
+---
+Recruitment decides who is in your panel – and therefore the quality of every project.
+
+## Social media ads
+Fast and targetable. Costs vary by audience. Watch for low-quality sign-ups chasing quick rewards.
+
+## Referral programs
+Members invite friends for a bonus. Cheap and often high quality, but can create clusters of similar people.
+
+## Content and SEO
+Helpful articles and guides bring organic sign-ups at low cost over time.
+
+## Partnerships
+Associations, colleges, communities and apps can promote your panel to their members.
+
+## Offline
+For rural or older audiences, field teams and local partners are still important.
+
+## Quality at sign-up
+- Verify email and phone
+- Check for duplicate devices and IPs
+- Use a short welcome survey to profile and test attention
+
+## FAQ
+Q: Which channel is best?
+A: A mix. Track cost per active member, not just cost per sign-up.
+
+=== Keeping Panelists Active: Engagement Tactics That Work
+cat: Panel & Sampling
+kw: panel engagement, panelist retention, survey panel churn
+desc: Inactive panelists cost money. Learn tactics that keep members responding without burning them out.
+---
+A large panel with few active members is an illusion. Engagement is what turns sign-ups into completes.
+
+## Why members leave
+- Too many screen-outs
+- Long, boring surveys
+- Slow or unclear rewards
+- Too many invitations
+
+## What works
+1. Target invitations so members qualify more often.
+2. Reward screen-outs with small points.
+3. Pay quickly and show balances clearly.
+4. Send fewer, better invitations.
+5. Share results of fun polls with members.
+
+## Measure engagement
+Track active rate (members who responded in the last 30 days), response rate per invitation and payout complaints.
+
+## FAQ
+Q: How often can members be invited?
+A: Several times a week is common, but watch response rates and unsubscribes.
+
+=== Sampling Methods Explained: Random, Stratified and Quota Sampling
+cat: Panel & Sampling
+kw: sampling methods, random sampling, stratified sampling, quota sampling
+desc: A clear explanation of random, stratified and quota sampling and which one online panels actually use.
+---
+How respondents are chosen affects how much you can trust the results.
+
+## Simple random sampling
+Everyone in the population has an equal chance of selection. Statistically ideal, but rarely possible online because no complete list of the population exists.
+
+## Stratified sampling
+The population is divided into groups (strata) such as regions, and random samples are drawn from each. It guarantees each group is represented.
+
+## Quota sampling
+Respondents are recruited until set numbers per group are reached – for example 50% women. This is what most online panels use. It is practical and fast, but not strictly random.
+
+## Weighting
+After fieldwork, results can be weighted so the sample matches the population more closely.
+
+## What it means for fieldwork
+Most of your daily work is managing quotas: making sure each group is filled and closing cells that are full.
+
+## FAQ
+Q: Are online panel samples representative?
+A: They can be close for internet users, especially with good quotas and weighting.
+
+=== Sample Size Basics: Margin of Error Made Simple
+cat: Panel & Sampling
+kw: sample size calculator, margin of error survey, how many respondents needed
+desc: How many respondents do you need? Learn the basics of sample size and margin of error without heavy statistics.
+---
+Clients often ask "Is 400 enough?" Understanding margin of error helps you advise them.
+
+## Margin of error
+The margin of error tells how far a survey result may be from the true value. At a 95% confidence level:
+
+- 100 respondents ≈ ±10%
+- 400 respondents ≈ ±5%
+- 1,000 respondents ≈ ±3%
+
+## Subgroups matter
+If the client wants to compare men and women, each group needs enough respondents too. A total of 400 means only about 200 per gender.
+
+## Diminishing returns
+Going from 1,000 to 2,000 respondents only reduces the margin from about ±3% to ±2%. Budget is often better spent elsewhere.
+
+## Practical advice
+Ask which subgroups will be analysed, then size the sample so each important group has at least 100 respondents.
+
+## FAQ
+Q: Does population size matter?
+A: For large populations, hardly. The sample size matters far more.
+
+=== Reaching Hard-to-Reach Audiences: Doctors, IT Decision Makers and the C-Suite
+cat: Panel & Sampling
+kw: hard to reach audiences, healthcare professional surveys, it decision maker sample
+desc: Doctors, IT decision makers and senior executives are hard to survey. Learn strategies, incentives and verification for these audiences.
+---
+High-value audiences bring high CPIs – and high difficulty.
+
+## Why they are hard
+- Small populations
+- Busy schedules
+- Many survey requests
+- High fraud risk because rewards are large
+
+## Strategies
+1. **Specialist vendors** with verified members.
+2. **Higher incentives** that respect their time.
+3. **Short surveys** – 10 minutes or less if possible.
+4. **Flexible timing** – evenings and weekends.
+5. **Verification** – registration numbers for doctors, LinkedIn for professionals.
+
+## Manage expectations
+Give clients honest feasibility and timelines. Underpromise and overdeliver.
+
+## Track every source
+With several specialist vendors, per-vendor tracking is essential to see who actually delivers.
+
+## FAQ
+Q: Can general panels supply doctors?
+A: Some can, but verification is often weaker. Use specialists for important projects.
+
+=== Building a Healthcare Panel: Compliance and Recruitment
+cat: Panel & Sampling
+kw: healthcare panel, physician panel india, medical survey respondents
+desc: Healthcare panels are valuable but demanding. Learn the basics of recruitment, verification and compliance.
+---
+Pharmaceutical and healthcare research pays well and needs verified professionals.
+
+## Who to recruit
+Doctors by specialty, nurses, pharmacists, hospital administrators and sometimes patients with specific conditions.
+
+## Verification
+- Medical council registration numbers
+- Hospital or clinic details
+- Phone verification
+
+## Compliance
+- Adverse event reporting rules may apply in pharma research.
+- Patient data needs extra care and explicit consent.
+- Incentive limits may exist for some professionals.
+
+## Recruitment channels
+Medical associations, conferences, professional networks and referrals from existing members.
+
+## Keep them engaged
+Respect their time, pay promptly and avoid sending irrelevant surveys.
+
+## FAQ
+Q: Is a healthcare panel profitable for a small company?
+A: It can be, but expect a long build-up and a strong focus on quality.
+
+=== Regional Language Surveys in India: Reaching Bharat
+cat: Panel & Sampling
+kw: regional language surveys india, hindi survey, vernacular market research
+desc: Most Indians prefer their own language. Learn how regional language surveys improve reach and data quality.
+---
+English surveys reach only a small part of India. To understand Bharat, surveys must speak its languages.
+
+## Why language matters
+- Higher response rates
+- Better understanding of questions
+- Access to smaller towns and rural areas
+
+## Practical tips
+1. Use professional translators, then back-translate key questions.
+2. Test the survey with native speakers.
+3. Keep wording simple and local.
+4. Make sure the survey platform supports the script.
+
+## Fieldwork setup
+Create a separate survey link per language if the client wants separate counts, and track each link's target and IR separately.
+
+## FAQ
+Q: Which languages matter most?
+A: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati and Kannada cover a large share of the population.
+
+=== Mobile-First Surveys: Designing for Smartphone Respondents
+cat: Panel & Sampling
+kw: mobile first survey, mobile survey design, smartphone survey respondents
+desc: Most respondents now answer on phones. Learn how mobile-first design reduces drop-outs and improves data.
+---
+In India, most survey respondents use a smartphone. A survey designed for desktop will lose many of them.
+
+## Common mobile problems
+- Wide grids that need sideways scrolling
+- Tiny buttons
+- Long pages
+- Heavy images that load slowly on mobile data
+
+## Mobile-first rules
+1. One question per screen where possible.
+2. Replace large grids with single questions or card sorts.
+3. Use big, tappable answer buttons.
+4. Keep surveys under 15 minutes.
+5. Test on a low-end phone.
+
+## Impact on fieldwork
+Better mobile design means more completes per entry, lower drop-outs and fewer quality problems – good for everyone in the chain.
+
+## FAQ
+Q: Should desktop-only surveys be accepted?
+A: Only if the audience is mostly desktop users, such as some B2B studies. Expect slower fieldwork otherwise.
+
+=== How to Start a Market Research Fieldwork Business From Home
+cat: Growth & Business
+kw: start fieldwork business, market research business from home, survey business india
+desc: A step-by-step guide to starting a fieldwork business from home in India with low investment and international clients.
+---
+Many successful fieldwork companies in India started with one laptop and a few vendor contacts. Here is how to begin.
+
+## What a fieldwork business does
+You manage survey projects for research agencies: source respondents through vendors, set up links, track progress and deliver completes.
+
+## What you need
+- A laptop and reliable internet
+- A business email and a simple website
+- Bank account and GST registration when you start billing
+- A network of sample vendors
+- A tracking dashboard for links and redirects
+
+## Steps
+1. Learn the basics: CPI, IR, LOI and redirects.
+2. Build relationships with 5–10 vendors.
+3. Reach out to research agencies on LinkedIn and email.
+4. Start with small projects and deliver perfectly.
+5. Reinvest in tools and a second team member.
+
+## Keep costs low
+Use free or low-cost tools at the start. PrimeBzr's free plan covers 5 projects and 5 vendors – enough to run your first clients professionally.
+
+## FAQ
+Q: How much can a small fieldwork business earn?
+A: It depends on volume and margins. A few regular clients can support a solo founder; growth comes from adding clients and team members.
+
+=== Pricing Your Fieldwork Services: Cost-Plus vs Market Rates
+cat: Growth & Business
+kw: fieldwork pricing, survey pricing strategy, cpi pricing model
+desc: Should you price fieldwork from your costs or from the market? Compare both approaches and build a pricing sheet.
+---
+Pricing decides whether you win bids – and whether winning is worth it.
+
+## Cost-plus pricing
+Add your costs (vendor CPI, incentives, project management) and apply a margin. Simple and safe, but may be too high or too low compared with the market.
+
+## Market-rate pricing
+Price according to what clients typically pay for similar audiences. Competitive, but you must know your costs to avoid losses.
+
+## The practical mix
+Calculate your cost-plus price, compare it with the market rate, and decide:
+- Below market and profitable: you can win easily.
+- Above market: negotiate with vendors or decline.
+
+## Build a rate card
+Keep a table of typical CPIs by country, audience, IR band and LOI band. Update it after every project.
+
+## FAQ
+Q: Should I charge for project management separately?
+A: Usually it is included in the CPI, but setup fees for complex projects are acceptable.
+
+=== Finding Your First 10 Research Agency Clients
+cat: Growth & Business
+kw: find market research clients, research agency clients, fieldwork sales
+desc: Practical ways to find and win your first ten research agency clients as a new fieldwork or panel company.
+---
+The first clients are the hardest. After ten happy clients, referrals start doing the work.
+
+## Where to find them
+- LinkedIn: search for project managers and sourcing managers at research agencies.
+- Industry directories and association member lists.
+- Conferences and online industry communities.
+- Referrals from your vendors.
+
+## What to send
+A short message: who you are, which audiences and countries you cover, and a clear offer such as "quick feasibility within two hours".
+
+## Win the first project
+- Reply to bids fast.
+- Be honest about feasibility.
+- Over-communicate during fieldwork.
+- Deliver clean data on time.
+
+## Keep them
+Send a short thank-you and a summary after each project. Ask for feedback and for the next bid.
+
+## FAQ
+Q: How long until the first project?
+A: It often takes a few weeks of consistent outreach. Persistence matters.
+
+=== Writing a Winning Bid Response for Survey Projects
+cat: Growth & Business
+kw: survey bid response, market research proposal, win fieldwork bids
+desc: A strong bid response is quick, clear and honest. Learn the structure that helps fieldwork companies win more projects.
+---
+Clients compare several bids in minutes. Make yours easy to choose.
+
+## Structure
+1. **Feasibility** per country or audience.
+2. **CPI** per country or audience.
+3. **Timeline** – soft launch and full completion dates.
+4. **Assumptions** – IR, LOI, quotas.
+5. **Quality process** – one or two lines.
+
+## Tips
+- Reply fast – speed is often decisive.
+- Use a table, not paragraphs.
+- Be specific: "300 completes in 5 days" beats "we can do it".
+- State clearly what happens if IR is lower than expected.
+
+## After sending
+Follow up once if you do not hear back. Ask for feedback when you lose – it improves the next bid.
+
+## FAQ
+Q: Should I always offer the lowest price?
+A: No. Reliability and speed matter as much as price for most agencies.
+
+=== Scaling From Freelancer to Fieldwork Agency
+cat: Growth & Business
+kw: scale fieldwork business, grow market research agency, hire project managers
+desc: Moving from solo work to a team needs processes, tools and delegation. Here is a roadmap for growing fieldwork businesses.
+---
+At some point the work outgrows one person. Scaling is not just hiring – it is building a system others can follow.
+
+## Signs it is time
+- You turn down projects for lack of time.
+- Response times to bids are slipping.
+- You work weekends just to keep up.
+
+## Build the system first
+1. Write SOPs for setup, testing, reporting and recon.
+2. Move projects from spreadsheets to a shared dashboard.
+3. Standardise vendor onboarding.
+
+## Hire well
+Your first hire is usually a project manager. Look for attention to detail and calm communication.
+
+## Give controlled access
+Team members need access to projects but not always to billing or settings. Use role-based or partner permissions so each person sees what they need.
+
+## FAQ
+Q: Should I hire full-time or freelancers?
+A: Many start with a part-time or freelance PM and convert to full-time as volume grows.
+
+=== Cash Flow in Research Businesses: Managing 60–90 Day Payment Terms
+cat: Growth & Business
+kw: cash flow market research, payment terms agency, fieldwork business finance
+desc: Long client payment terms can squeeze a growing fieldwork business. Learn practical ways to manage cash flow.
+---
+Research agencies often pay 60 to 90 days after invoicing. Vendors want payment sooner. The gap can hurt a growing business.
+
+## Plan ahead
+- Track expected receivables by month.
+- Match vendor terms to client terms where possible.
+- Keep a cash buffer of at least two months of fixed costs.
+
+## Speed up payments
+1. Invoice immediately after recon.
+2. Make invoices clear and accurate.
+3. Follow up politely a week before the due date.
+4. Offer a small discount for early payment if needed.
+
+## Avoid
+- Taking very large projects that need big vendor payments up front without a deposit.
+- Relying on a single client.
+
+## FAQ
+Q: Can I ask clients for an advance?
+A: For large or new clients, a partial advance is reasonable and common.
+
+=== GST for Market Research Services in India: The Basics
+cat: Growth & Business
+kw: gst market research india, gst export of services, lut market research
+desc: A simple overview of GST for Indian market research and fieldwork businesses, including services exported to foreign clients.
+---
+GST is part of running any services business in India. This is a basic overview; always confirm details with your chartered accountant.
+
+## Registration
+Registration becomes mandatory once turnover crosses the threshold, and is required in some cases regardless of turnover, such as certain inter-state supplies. Many businesses register early to work with larger clients.
+
+## Domestic clients
+Market research services are generally taxed at the standard services rate. You charge GST on the invoice and claim input tax credit on eligible expenses.
+
+## Foreign clients
+Services provided to clients abroad and paid in foreign currency can qualify as export of services. Exporters commonly file a Letter of Undertaking (LUT) to invoice without paying IGST.
+
+## Keep records
+- Invoices with correct GSTINs
+- Proof of foreign currency receipts
+- Vendor invoices for input credit
+
+## FAQ
+Q: Do I need a CA?
+A: Yes, especially for exports and returns. Rules change and mistakes are costly.
+
+=== How to Build Trust With International Research Clients
+cat: Growth & Business
+kw: international research clients, build client trust, offshore fieldwork
+desc: International clients need confidence before they send projects to a new partner. Learn the signals that build trust.
+---
+Many Indian fieldwork companies serve clients in the US, UK and Europe. Trust is the deciding factor.
+
+## Trust signals
+- A professional website with clear services
+- Business email and fast replies
+- Quality and privacy policies
+- References from other clients
+- Clear, honest feasibility
+
+## Communication
+Work overlapping hours, reply quickly and write clearly. Confirm every important decision in writing.
+
+## Transparency
+Offer clients live progress through a view-only login. Seeing real numbers at any time builds confidence faster than any promise.
+
+## Data protection
+European clients will ask about GDPR. Have a short document explaining how you handle personal data.
+
+## FAQ
+Q: How do I get references when I am new?
+A: Start with smaller projects at fair prices and ask satisfied clients for a short recommendation.
+
+=== LinkedIn Outreach for Panel Companies: Templates That Work
+cat: Growth & Business
+kw: linkedin outreach market research, panel company sales, b2b outreach templates
+desc: Short, specific LinkedIn messages get replies from research buyers. Here are templates and a follow-up plan.
+---
+LinkedIn is the main sales channel for many panel and fieldwork companies. Most messages fail because they are long and generic.
+
+## Template 1: First message
+"Hi [Name], I run fieldwork at [Company]. We cover [countries/audiences] with fast feasibility (usually within 2 hours). Happy to quote on your next bid if useful."
+
+## Template 2: Follow-up after a week
+"Hi [Name], just checking if you have any upcoming projects in [country/audience]. We recently delivered [example audience] in [days]."
+
+## Template 3: After a project
+"Thanks for the project, [Name]. Final: [N] completes, [rejection rate]% rejections. Anything we can improve for the next one?"
+
+## Rules
+- Keep messages under 60 words.
+- Be specific about audiences and countries.
+- Follow up at most twice.
+- Share useful content occasionally, not sales posts every day.
+
+## FAQ
+Q: Should I connect before messaging?
+A: Yes, a short connection note improves acceptance.
+
+=== Should You Specialise? Niche Panels vs Generalist Fieldwork
+cat: Growth & Business
+kw: niche panel, specialise market research, fieldwork niche strategy
+desc: Specialising in a niche can raise margins and reputation. Compare niche and generalist strategies for fieldwork businesses.
+---
+Generalists take any project; specialists own a niche. Both can work.
+
+## Generalist
+- **Pros:** more projects, flexible.
+- **Cons:** strong competition, lower margins, harder to stand out.
+
+## Specialist
+- **Pros:** higher CPIs, loyal clients, clear reputation.
+- **Cons:** smaller market, dependent on one sector.
+
+## Good niches
+- Healthcare professionals
+- IT and B2B decision makers
+- Rural and regional India
+- Specific countries where you have strong vendors
+
+## A middle path
+Many companies keep a general offer but market one or two specialities strongly. Content such as guides and case studies about your niche helps clients remember you.
+
+## FAQ
+Q: When should I specialise?
+A: When you notice repeat success with one audience and clients start asking for it.
+
+=== Hiring Your First Project Manager: Skills to Look For
+cat: Growth & Business
+kw: hire survey project manager, fieldwork project manager skills, market research jobs
+desc: Your first project manager hire shapes your operations. Learn the skills, tests and onboarding that work.
+---
+A good project manager (PM) multiplies your capacity. A poor one multiplies your problems.
+
+## Key skills
+- Attention to detail with links and numbers
+- Clear written English
+- Calm under deadline pressure
+- Basic Excel and comfort with dashboards
+- Ownership: following up without being reminded
+
+## Test candidates
+Give a short practical task: check a set of redirect URLs for mistakes, or write a field update email from sample numbers.
+
+## Onboarding
+1. Walk through your SOPs.
+2. Shadow live projects for a week.
+3. Give them a small project of their own.
+4. Review together daily for the first month.
+
+## Access and accountability
+Give the PM their own login with the right permissions and use activity logs to see changes. It builds accountability without micromanaging.
+
+## FAQ
+Q: Is industry experience required?
+A: Helpful, but strong detail orientation and communication matter more. The rest can be taught.
+
+=== KPIs Every Fieldwork Business Owner Should Watch Weekly
+cat: Growth & Business
+kw: fieldwork kpis, market research business metrics, survey business kpis
+desc: Ten KPIs that show the health of a fieldwork business, and how to track them without hours of spreadsheet work.
+---
+What gets measured gets managed. These KPIs give a clear weekly picture.
+
+## Sales
+1. Bids received
+2. Bid win rate
+3. New clients this month
+
+## Operations
+4. Completes delivered
+5. Projects delivered on time
+6. Average live IR vs brief IR
+
+## Quality
+7. Client rejection rate
+8. Security terminate rate by vendor
+
+## Finance
+9. Revenue (completes × CPI)
+10. Outstanding receivables
+
+## Make it effortless
+Most operational KPIs come straight from your project data. A dashboard with charts for leads, results, top projects and vendors makes the weekly review a five-minute task.
+
+## FAQ
+Q: Which KPI matters most?
+A: For most small businesses, win rate and rejection rate – they drive growth and margin.
+
+=== How to Write SOPs for Survey Operations
+cat: Growth & Business
+kw: survey operations sop, standard operating procedure fieldwork, process documentation
+desc: Standard operating procedures make fieldwork consistent and trainable. Learn which SOPs to write first and how to keep them short.
+---
+Standard operating procedures (SOPs) turn what is in your head into steps anyone can follow.
+
+## Write these first
+1. Project setup and link testing
+2. Vendor onboarding
+3. Daily monitoring and reporting
+4. Pausing and closing projects
+5. Reconciliation and invoicing
+
+## Keep them short
+- One page per process
+- Numbered steps
+- Screenshots of the tools used
+- A "common mistakes" box
+
+## Keep them alive
+Review SOPs quarterly. When a mistake happens, update the SOP so it does not happen again.
+
+## FAQ
+Q: Where should SOPs live?
+A: In a shared folder or wiki the whole team can access easily.
+
+=== Remote Teams in Market Research: Tools and Practices
+cat: Growth & Business
+kw: remote market research team, remote fieldwork operations, work from home survey team
+desc: Fieldwork teams often work remotely across time zones. Learn the tools and habits that keep remote operations smooth.
+---
+Fieldwork is naturally suited to remote work: everything happens online. But remote teams need clear habits.
+
+## Tools
+- A shared dashboard for projects, vendors and results
+- Team chat with separate channels per client
+- Shared documents for SOPs
+- Video calls for weekly reviews
+
+## Habits
+1. Clear handovers between shifts.
+2. One owner per project.
+3. Written updates rather than verbal ones.
+4. Regular short check-ins.
+
+## Security
+- Individual logins for every team member
+- Limited permissions based on role
+- Activity logs to see who changed what
+
+## FAQ
+Q: How do remote teams cover time zones?
+A: Overlapping shifts and good handover notes let projects run almost around the clock.

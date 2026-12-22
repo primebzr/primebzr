@@ -1,0 +1,516 @@
+=== What Is a Survey Panel? A Plain-English Guide for Beginners
+cat: Market Research Basics
+kw: what is a survey panel, online survey panel, panel company, market research panel india
+desc: A simple explanation of survey panels: who the respondents are, how panel companies earn money and how a project moves from client to respondent.
+---
+A survey panel is a group of people who have agreed to take part in surveys, usually in exchange for a small reward. Research agencies need opinions from specific audiences, and panel companies supply those people quickly and reliably.
+
+## Who is on a survey panel?
+Panelists are ordinary consumers or professionals who sign up on a website or app and share basic details such as age, city, job and household information. These "profiling" answers let the panel company invite only the people who match a study.
+
+- **Consumer panels** cover the general public: shoppers, parents, drivers, gamers.
+- **B2B panels** cover professionals: IT decision makers, HR heads, small business owners.
+- **Specialist panels** cover hard-to-reach groups such as doctors, farmers or car dealers.
+
+## How does a panel company make money?
+The client pays a fixed **cost per interview (CPI)** for every completed survey. The panel company pays the respondent an incentive, covers recruitment and operations, and keeps the difference as margin. Volume, quality and speed decide how profitable a panel is.
+
+## What happens in a typical project?
+1. A research agency sends a request with the audience, sample size, length and price.
+2. The panel company checks feasibility and accepts.
+3. The agency shares a survey link with a placeholder for the respondent ID.
+4. The panel invites matching members, who open the link through the panel's own entry URL.
+5. At the end of the survey the respondent is redirected back with a status: complete, terminate, quota full or security terminate.
+6. The panel counts the completes and invoices the client.
+
+## Why tracking matters
+Step 5 is where many small panel teams lose money. Without a clean system, it is hard to know how many completes each source delivered or which respondents were rejected. A dashboard such as [PrimeBzr](/dashboard/register) records every entry and redirect automatically, so counts match the client's numbers.
+
+## FAQ
+Q: Is running a survey panel legal in India?
+A: Yes. You need clear consent from panelists, a privacy policy, and fair handling of personal data under the Digital Personal Data Protection Act.
+Q: How big does a panel need to be?
+A: Many fieldwork businesses start by partnering with other vendors instead of owning a panel. You can grow your own list later.
+
+=== Survey Redirects Explained: Complete, Terminate, Quota Full and Security Terminate
+cat: Market Research Basics
+kw: survey redirects, complete terminate quota full, security terminate, survey redirect links
+desc: Learn the four survey redirect statuses, when each one fires and how to set them up correctly so you never lose a complete.
+---
+Every online survey ends by sending the respondent back to the panel or vendor that sent them. That final jump is called a redirect, and the URL used tells everyone what happened inside the survey.
+
+## The four standard redirects
+- **Complete** – the respondent qualified and finished the full questionnaire. This is the status you get paid for.
+- **Terminate (screen-out)** – the respondent did not match the target audience, for example wrong age or city.
+- **Quota full (over quota)** – the respondent qualified, but the cell they belong to was already filled.
+- **Security terminate (quality term)** – the system or the client flagged the respondent as fraudulent, a duplicate or a speeder.
+
+## How a redirect URL looks
+A redirect normally carries the respondent ID back so the panel can match the result:
+
+`https://yourpanel.com/result/success?uid=ABC123`
+
+The survey platform replaces the ID automatically when the respondent finishes. If the ID is missing or wrong, the complete cannot be matched and is often lost.
+
+## Who creates which link?
+The panel (or a middle layer such as PrimeBzr) gives the client four redirect URLs. The client programs them into the survey. The panel in turn forwards the respondent to its own vendor's redirect URLs so that every link in the chain stays updated.
+
+## Common problems
+1. The client uses the complete link for terminates by mistake.
+2. The respondent ID parameter name is different from what the panel expects.
+3. Redirects use http instead of https and are blocked by the browser.
+4. Test redirects are never checked before launch.
+
+A simple test before go-live prevents almost all of these: take the survey once for each outcome and confirm the right status is recorded.
+
+## FAQ
+Q: Do quota full respondents get paid?
+A: Usually they receive a small consolation incentive from the panel, but the client does not pay a CPI for them.
+Q: Can I see all redirects in one place?
+A: Yes. In PrimeBzr every redirect is stored against the project and vendor, and the [leads report](/dashboard/vendor-reports) shows them by status.
+
+=== What Is CPI in Market Research and How Is It Calculated?
+cat: Market Research Basics
+kw: cpi market research, cost per interview, survey cpi calculation, cpi pricing
+desc: CPI (cost per interview) is the price paid for each completed survey. See what drives CPI and how panels calculate a profitable rate.
+---
+CPI stands for **cost per interview** (sometimes cost per complete). It is the amount a client pays for each respondent who finishes the survey and meets all the criteria.
+
+## What decides the CPI?
+Four factors explain most of the price:
+- **Incidence rate (IR)** – the share of people who qualify. Lower IR means more invitations per complete and a higher CPI.
+- **Length of interview (LOI)** – longer surveys need higher incentives.
+- **Audience** – a general consumer costs far less than a cardiologist or a CTO.
+- **Country** – incentives and panel availability vary by market.
+
+## A simple way to estimate CPI
+Start with the respondent incentive, add the cost of finding them, then add your margin.
+
+1. Incentive for a 15-minute survey: for example ₹40.
+2. Invitations needed per complete at 20% IR with 30% response: about 17 invitations.
+3. Recruitment and operations cost per complete: estimate from your past projects.
+4. Add margin, often 25–40% for fieldwork companies.
+
+Always compare your estimate with the market rate. If the client's target CPI is below your cost, negotiate on IR, LOI or quotas rather than accepting a loss.
+
+## CPI per country and per link
+Large studies often run in several countries at once. Each country gets its own survey link and its own CPI. Keep CPI attached to the specific link instead of the whole project so that reports and invoices are correct. In PrimeBzr you can enter a different CPI for every survey link and the dashboard estimates your earnings from completes × CPI.
+
+## FAQ
+Q: Is CPI the same as CPC?
+A: No. CPC (cost per click) is an advertising metric. CPI only counts completed, valid interviews.
+Q: What happens if IR is lower than promised?
+A: Most agreements allow re-negotiation when the real incidence is much lower than the brief.
+
+=== Incidence Rate and Length of Interview: The Two Numbers That Decide Your Price
+cat: Market Research Basics
+kw: incidence rate, length of interview, ir loi survey, survey feasibility
+desc: Incidence rate (IR) and length of interview (LOI) drive both feasibility and price. Learn how to read them and check them during fieldwork.
+---
+Before you accept any survey project, look at two numbers in the brief: the incidence rate (IR) and the length of interview (LOI). Together they tell you how hard the job is and how much it should cost.
+
+## Incidence rate (IR)
+IR is the percentage of respondents who qualify after the screener. If 100 people start and 25 qualify, IR is 25%.
+
+- High IR (50%+) – general audiences, quick fieldwork.
+- Medium IR (15–50%) – some targeting, such as car owners or recent buyers.
+- Low IR (below 15%) – niche audiences that need more invitations and higher incentives.
+
+## Length of interview (LOI)
+LOI is the median time to complete the survey. A 5-minute survey can use a small incentive; a 25-minute survey needs a much larger one and suffers more drop-outs.
+
+## Why the brief is not always right
+Clients estimate IR and LOI before the survey is live. Real numbers can differ widely. That is why experienced project managers watch the first few hours of fieldwork closely.
+
+## How to calculate live IR
+Live IR = completes ÷ (completes + terminates). Quota full and security terminates are left out because those respondents did not fail the screener.
+
+If live IR is far below the brief, contact the client early with data. Most will agree to a higher CPI, a lower target or relaxed quotas.
+
+## Track it automatically
+In PrimeBzr every complete and terminate is recorded per link and vendor, so the [all projects](/dashboard/all-projects) page shows the counts you need to calculate live IR at any moment.
+
+## FAQ
+Q: What is a good IR for a consumer study?
+A: Anything above 30% is comfortable for most consumer panels.
+Q: Does LOI affect quality?
+A: Yes. Very long surveys increase speeding and straight-lining, so quality checks become more important.
+
+=== B2B vs B2C Surveys: Key Differences in Sampling and Pricing
+cat: Market Research Basics
+kw: b2b surveys, b2c surveys, b2b sample, business survey panel
+desc: B2B and B2C surveys need very different sampling, incentives and quality checks. Here is what changes and how to price each.
+---
+Consumer (B2C) and business (B2B) surveys look similar from the outside, but the work behind them is very different. Knowing the differences helps you quote correctly and avoid painful projects.
+
+## Audience size
+B2C audiences are large: millions of smartphone users or shoppers. B2B audiences are small and specific: perhaps a few thousand IT security heads in a country. Smaller pools mean lower feasibility and slower fieldwork.
+
+## Incentives and CPI
+- **B2C:** small incentives and CPIs, high volume.
+- **B2B:** larger incentives because professionals value their time, and CPIs that can be ten or more times higher.
+
+## Screening and verification
+B2B respondents are often asked about job title, company size, industry and purchase role. Because the reward is bigger, fraud attempts are more common. Good B2B vendors verify identity through LinkedIn profiles, work email or phone checks.
+
+## Quotas
+B2C quotas are usually demographic (age, gender, region). B2B quotas follow company size, sector and decision power. Mixing several vendors is common in B2B to reach the target.
+
+## Reporting
+Clients in B2B projects often want daily updates because each complete is expensive. Share live numbers instead of manual spreadsheets: with a view-only partner login in PrimeBzr, a client can check progress without seeing your vendor costs.
+
+## FAQ
+Q: Can one panel do both B2B and B2C?
+A: Yes, many do, but B2B usually needs a separate recruitment process and stricter checks.
+Q: What LOI is normal for B2B?
+A: 10–20 minutes is common. Longer surveys need higher incentives.
+
+=== Quantitative vs Qualitative Research: When to Use Which
+cat: Market Research Basics
+kw: quantitative vs qualitative research, survey vs interview, research methods
+desc: Quantitative research measures how many; qualitative research explains why. Learn when to use each and how they work together.
+---
+Market research has two big families: quantitative research, which counts and measures, and qualitative research, which explores and explains. Most good studies use both.
+
+## Quantitative research
+Quantitative work uses structured questions and large samples so results can be expressed as numbers.
+
+- Online surveys, phone surveys, face-to-face questionnaires
+- Sample sizes from a few hundred to many thousands
+- Output: percentages, averages, trends, statistical comparisons
+
+Use it when you need to **measure** – market share, satisfaction scores, price sensitivity.
+
+## Qualitative research
+Qualitative work uses open conversations with fewer people.
+
+- In-depth interviews, focus groups, online communities, diaries
+- Sample sizes of 8 to 40 people
+- Output: themes, quotes, motivations, language customers use
+
+Use it when you need to **understand** – why people switch brands, how they decide, what frustrates them.
+
+## Using both together
+A common sequence is qualitative first (to discover the right questions) and quantitative second (to size the findings). Another is the reverse: a survey finds a surprising result and interviews explain it.
+
+## Where fieldwork companies fit
+Panel and fieldwork companies supply respondents for both. Quantitative projects bring volume and recurring revenue; qualitative recruitment brings higher fees per person. Tracking both types in one dashboard keeps operations simple.
+
+## FAQ
+Q: Is a survey always quantitative?
+A: Mostly, but surveys with many open-ended questions also produce qualitative insight.
+Q: Which is cheaper?
+A: Per respondent, quantitative is cheaper. Per project, it depends on sample size.
+
+=== 29 Market Research Terms Every Beginner Should Know
+cat: Market Research Basics
+kw: market research glossary, survey terms, panel terminology, research jargon
+desc: A quick glossary of the most common market research and survey operations terms, from CPI and IR to RID, LOI and soft launch.
+---
+Market research has its own language, and new team members often feel lost in the first week. Keep this glossary handy.
+
+## Project and pricing terms
+- **RFQ / Bid** – a request for a price and feasibility.
+- **CPI** – cost per interview, the price per complete.
+- **IR** – incidence rate, the share of people who qualify.
+- **LOI** – length of interview in minutes.
+- **N / Sample size** – the number of completes required.
+- **Feasibility** – whether the target N can be reached at the given IR and timeline.
+- **Field period** – the dates the survey is live.
+
+## Respondent statuses
+- **Complete** – qualified and finished.
+- **Terminate / Screen-out** – did not qualify.
+- **Quota full / Over quota** – qualified but the cell was closed.
+- **Security terminate** – flagged by fraud or quality checks.
+- **Drop-out / Partial** – left the survey midway.
+
+## Links and IDs
+- **Entry link** – the URL a respondent clicks to start.
+- **RID / UID / PID** – respondent, user or panelist ID passed in the link.
+- **Redirect** – the URL a respondent is sent to after the survey.
+- **Live link vs test link** – the real survey versus the test version.
+
+## Sampling terms
+- **Quota** – a limit for a group, such as 50% female.
+- **Nested quota** – a quota inside another, such as women aged 18–24 in Delhi.
+- **Blending** – mixing several sample sources.
+- **Representative sample** – a sample that mirrors the population.
+
+## Quality terms
+- **Speeder** – finishes far faster than the median time.
+- **Straight-liner** – gives the same answer to every row of a grid.
+- **Red herring / Trap question** – a question that catches inattentive respondents.
+- **Dedupe** – removing duplicate respondents.
+- **Reconciliation** – the final agreement of valid completes with the client.
+
+## Operations terms
+- **Soft launch** – opening the survey to a small share of the sample first.
+- **Full launch** – opening to the full sample after the soft launch is checked.
+- **Field report** – daily progress by status, quota and source.
+- **Invoice / Recon** – billing based on accepted completes.
+
+## FAQ
+Q: Is RID the same as UID?
+A: Different companies use different names, but both mean the unique respondent identifier passed in the link.
+
+=== How a Survey Project Flows from Client Brief to Final Data
+cat: Market Research Basics
+kw: survey project workflow, market research process, fieldwork process, survey project steps
+desc: A step-by-step walk through a survey project: bid, setup, testing, soft launch, fieldwork, quality checks, reconciliation and invoicing.
+---
+Whether you run a small fieldwork desk or a large panel, almost every survey project follows the same path. Understanding each stage helps you spot problems before they cost money.
+
+## 1. Bid
+The client shares target audience, country, sample size, IR, LOI and timeline. You check feasibility and reply with a CPI.
+
+## 2. Award and setup
+Once awarded, you receive the survey link and quotas. You create the project, add each survey link with its CPI and target, and decide which vendors will supply sample.
+
+## 3. Redirect exchange
+You share your complete, terminate, quota full and security terminate URLs with the client. You also generate a unique entry link for each vendor.
+
+## 4. Testing
+Run test entries for every outcome. Confirm the respondent ID travels correctly and each status is recorded.
+
+## 5. Soft launch
+Open the survey to a small share of the sample, often 5–10%. Check IR, LOI and data with the client before going further.
+
+## 6. Full fieldwork
+Send the rest of the sample. Watch quotas daily, pause vendors whose quality drops and close cells as they fill.
+
+## 7. Quality review and reconciliation
+The client checks the data and removes speeders, duplicates or fraud. Both sides agree on the final number of valid completes.
+
+## 8. Invoicing and vendor payment
+Invoice the client for accepted completes and pay vendors for theirs.
+
+## Where tools help most
+Stages 2 to 7 involve many links, numbers and people. A dashboard keeps all of it in one place so you are never chasing spreadsheets. [Start free with PrimeBzr](/dashboard/register) and try it on your next project.
+
+## FAQ
+Q: How long does a typical project take?
+A: Simple consumer studies can finish in 2–5 days. B2B or low-IR studies may take several weeks.
+
+=== What Is a Screener Question and Why Do Respondents Get Terminated?
+cat: Market Research Basics
+kw: screener questions, survey terminate reasons, screen out survey, survey qualification
+desc: Screener questions decide who can take a survey. Learn how they work, why respondents get terminated, and how to keep termination rates healthy.
+---
+A screener is the short set of questions at the start of a survey that checks whether a respondent belongs to the target audience. Anyone who does not match is terminated – politely sent out of the survey.
+
+## Typical screener questions
+- Age, gender and location
+- Occupation or industry
+- Product usage, such as "Which of these brands have you bought in the last 3 months?"
+- Decision role, such as "Who decides on software purchases in your company?"
+
+## Why terminations are normal
+If a study targets new car buyers in the last six months, most people will not qualify. A high termination rate is expected for low-incidence audiences. What matters is that terminated respondents are redirected correctly and quickly.
+
+## When terminations become a problem
+- The screener is far stricter than the brief suggested (live IR drops).
+- The same people are invited repeatedly and screened out every time, hurting panel engagement.
+- Terminates are sent to the wrong redirect and counted as completes, creating disputes later.
+
+## Good practice
+1. Ask the client for the screener before accepting low-IR jobs.
+2. Use your panel profiling to invite people who are likely to qualify.
+3. Watch the terminate count per vendor; a sudden spike can mean a link or targeting problem.
+
+PrimeBzr shows completes, terminates, quota full and security terminates side by side for every link, so you see the pattern as soon as it starts.
+
+## FAQ
+Q: Do terminated respondents get anything?
+A: Many panels give a small reward or points for screen-outs to keep members motivated.
+
+=== Understanding Survey Quotas: Age, Gender and Region Made Simple
+cat: Market Research Basics
+kw: survey quotas, quota sampling, nested quotas, quota management
+desc: Quotas make survey samples match the population. Learn simple, interlocked and nested quotas and how to manage them during fieldwork.
+---
+Quotas are limits that make sure a survey sample has the right mix of people. Without them, the fastest responders – often one age group or city – would fill the whole study.
+
+## Simple quotas
+Each characteristic is controlled separately: 50% men and 50% women, and separately 25% in each of four regions.
+
+## Interlocked or nested quotas
+Characteristics are combined into cells: for example women aged 18–34 in the North. Nested quotas are more precise but much harder to fill, because each cell closes on its own.
+
+## Soft and hard quotas
+- **Hard quota** – the cell closes as soon as it is full; extra respondents get the quota full redirect.
+- **Soft quota** – a target range that can be exceeded slightly with client approval.
+
+## Managing quotas during fieldwork
+1. Ask for live quota counts from the client or survey platform each day.
+2. Target invitations toward cells that are behind.
+3. Stop sending traffic that will only hit quota full – it wastes respondents' time and your vendors' goodwill.
+4. Raise hard-to-fill cells early, before the deadline is close.
+
+## Optimistic quotas
+Some teams set an "optimistic" number slightly above the target per link to cover expected rejections. PrimeBzr lets you store both the target and an optimistic quota per survey link so the plan is always visible.
+
+## FAQ
+Q: What happens if a cell cannot be filled?
+A: Discuss with the client: relax the quota, extend the field period, or weight the data later.
+
+=== What Is a Sample Provider and How Do They Make Money?
+cat: Market Research Basics
+kw: sample provider, sample vendor, online sample company, survey sample supplier
+desc: Sample providers supply survey respondents to research agencies. Learn the business model, margins and what clients expect from them.
+---
+A sample provider is a company that delivers survey respondents. Some own panels, some buy from other panels, and many do both.
+
+## Types of sample providers
+- **Panel owners** – recruit and manage their own members.
+- **Aggregators** – connect many panels through technology and route respondents automatically.
+- **Fieldwork resellers** – manage projects and buy sample from trusted vendors, adding project management and quality control.
+
+## The business model
+The provider charges the client a CPI per complete. Costs include respondent incentives, recruitment, vendor payments and the team. Margin depends on:
+- buying sample at a good price,
+- keeping rejections low,
+- running many projects with a small team.
+
+## What clients expect
+1. Honest feasibility before the project starts.
+2. Clean redirects and correct counts.
+3. Quick responses during fieldwork.
+4. Strong quality checks and replacements for rejected completes.
+
+## Where operations break down
+Resellers often manage dozens of projects with several vendors each. Without a system, the count of completes per vendor becomes a weekly argument. A dashboard that issues each vendor a unique link and records every redirect removes the arguments.
+
+## FAQ
+Q: Do I need my own panel to be a sample provider?
+A: No. Many successful providers start as resellers with strong vendor relationships.
+
+=== Panel Company vs Fieldwork Agency vs Research Agency: Who Does What
+cat: Market Research Basics
+kw: panel company, fieldwork agency, research agency difference, market research industry
+desc: The market research industry has three main players. Learn how panel companies, fieldwork agencies and research agencies work together.
+---
+If you are new to market research, the different company types can be confusing. Here is a simple map of who does what.
+
+## Research agency
+The research agency designs the study for the end client (a brand, government body or consultant). It writes the questionnaire, analyses data and presents insights. It buys sample and fieldwork from others.
+
+## Fieldwork agency
+The fieldwork agency manages data collection. It sets up the project, sources respondents, runs quality checks and delivers completes on time. Many fieldwork agencies work across several countries and vendors.
+
+## Panel company
+The panel company owns a community of respondents and invites them to surveys. It may sell directly to research agencies or through fieldwork agencies.
+
+## How they connect
+A typical chain: brand → research agency → fieldwork agency → several panel companies → respondents. Each link adds value and takes a margin.
+
+## Where small businesses fit
+Many Indian businesses start as fieldwork agencies serving international research agencies, because the setup cost is low and expertise matters more than infrastructure. The key needs are reliable vendors and a clean way to track every project – exactly what PrimeBzr is built for.
+
+## FAQ
+Q: Can one company play all three roles?
+A: Large firms do, but most small companies focus on one or two.
+
+=== Why Surveys Use Unique Respondent IDs and How They Travel in Links
+cat: Market Research Basics
+kw: respondent id survey, rid uid in survey link, survey link parameters, unique id tracking
+desc: Unique respondent IDs connect survey entries with results. Learn how IDs are passed in links and why a missing ID loses completes.
+---
+Every survey entry should carry a unique respondent ID. It is the thread that connects the panel, the survey platform and the final result.
+
+## Why IDs are needed
+- To match each redirect (complete, terminate) with the right person.
+- To pay the right respondent and the right vendor.
+- To remove duplicates and fraud.
+- To reconcile counts with the client.
+
+## How an ID travels
+1. The vendor sends the respondent to your entry link with their ID, for example `?uid=V123`.
+2. Your system records the entry and creates its own ID for the client.
+3. The client's survey receives that ID and stores it.
+4. On redirect, the survey sends the ID back: `.../success?uid=X987`.
+5. Your system finds the original entry and forwards the respondent to the vendor's redirect with `V123`.
+
+## What goes wrong
+- The vendor forgets the ID placeholder, so every entry looks identical.
+- The client's survey uses a different parameter name.
+- IDs contain spaces or special characters that break URLs.
+
+## Best practice
+Always generate your own IDs for the client rather than passing vendor IDs straight through. It protects your vendors' identities and avoids clashes. PrimeBzr does this automatically: each entry gets a fresh ID and the original vendor ID is restored on the way back.
+
+## FAQ
+Q: Can two vendors send the same ID?
+A: Yes, which is why your system should create its own unique ID for every entry.
+
+=== CATI, CAPI and CAWI: Survey Modes Explained
+cat: Market Research Basics
+kw: cati capi cawi, survey modes, online survey vs phone survey
+desc: CATI, CAPI and CAWI are the three main survey modes. Learn what each means, the costs involved and when to choose which.
+---
+Surveys can be collected in different ways, called modes. The three most common have their own acronyms.
+
+## CAWI – Computer-Assisted Web Interviewing
+The respondent fills in the survey online on a phone or computer.
+- Fast and the lowest cost per complete
+- Best for internet users and most urban audiences
+- Needs strong fraud checks
+
+## CATI – Computer-Assisted Telephone Interviewing
+An interviewer calls the respondent and enters answers on a computer.
+- Reaches people who are not online
+- Good for B2B and older audiences
+- Higher cost per complete and interviewer training needed
+
+## CAPI – Computer-Assisted Personal Interviewing
+An interviewer meets the respondent face to face with a tablet.
+- Best for rural audiences and complex topics
+- Highest cost and slowest
+- Strong data quality when interviewers are supervised
+
+## Mixed mode
+Many projects combine modes – for example CAWI for urban respondents and CAPI for rural areas – to cover the whole population.
+
+## Tracking across modes
+CAWI projects depend heavily on link and redirect tracking. For CATI and CAPI, teams often still use online survey links on the interviewer's device, so the same dashboard can track completes per interviewer team as if they were vendors.
+
+## FAQ
+Q: Which mode is most popular today?
+A: CAWI, because of speed and cost, but CATI and CAPI remain important for specific audiences.
+
+=== How to Read a Survey Bid Request Like a Pro
+cat: Market Research Basics
+kw: survey bid request, rfq market research, how to bid survey projects, feasibility check
+desc: A survey RFQ contains everything you need to decide whether to bid and at what price. Learn which details to check and what to ask.
+---
+Bid requests (RFQs) arrive every day, often with short deadlines. Reading them carefully is the difference between profitable projects and painful ones.
+
+## The essentials to find
+- **Country and language**
+- **Target audience** and any exclusions
+- **Sample size (N)** and quotas
+- **IR** and **LOI**
+- **Field dates** and deadline
+- **Target CPI** if the client shares one
+- **Device** requirements (mobile-friendly or desktop only)
+
+## Questions to ask before you price
+1. Is the IR based on real data or an estimate?
+2. Are quotas nested or simple?
+3. Are there any special requirements such as video, uploads or a follow-up wave?
+4. What quality checks will the client apply, and what is the rejection policy?
+5. What are the payment terms?
+
+## Building your answer
+Check feasibility with your vendors, calculate cost, add margin and reply with:
+- feasible N per country,
+- CPI,
+- timeline,
+- any assumptions (for example "CPI valid for IR ≥ 20%").
+
+## Learn from past projects
+The best predictor of feasibility is your own history. When all your projects, links, CPIs and completes live in one dashboard, you can look up similar past jobs in seconds instead of searching emails.
+
+## FAQ
+Q: Should I always bid on every RFQ?
+A: No. Bidding on jobs you cannot deliver hurts your reputation more than declining.

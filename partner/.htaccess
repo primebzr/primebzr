@@ -1,0 +1,38 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # --- 1. Block private files ---
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule \.(sql|md|log|bak|old|ini|sh|bat|lock|dist|yml|yaml)$ - [F,L,NC]
+
+    # --- 2. Old partner subdomains now live at primebzr.com/partner ---
+    RewriteCond %{HTTP_HOST} ^(www\.)?partner\.primebzr\.(in|com)$ [NC]
+    RewriteRule ^(.*)$ https://primebzr.com/partner/$1 [R=301,L]
+
+    # --- 3. Clean URLs (/all-projects -> all-projects.php) ---
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^([^\.]+)$ $1.php [L]
+
+    # --- 4. Everything else that does not exist -> 404 ---
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ - [R=404,L]
+</IfModule>
+
+# --- PWA: the service worker must always be fresh; manifests are JSON ---
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

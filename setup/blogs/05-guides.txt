@@ -1,0 +1,330 @@
+=== Getting Started With PrimeBzr: From Sign-Up to Your First Complete
+cat: PrimeBzr Guides
+kw: primebzr guide, survey dashboard tutorial, getting started primebzr
+desc: A step-by-step beginner guide to PrimeBzr: create your account, add a vendor, create a project, assign it and record your first complete.
+---
+PrimeBzr is built so that someone new to survey operations can run a real project on day one. This guide takes you from sign-up to your first recorded complete.
+
+## 1. Create your free account
+[Sign up](/dashboard/register) with your name and email. New accounts get the Pro features free for a trial period, then continue on the Free plan with no payment needed.
+
+## 2. Add your first vendor
+Go to **Add Vendor** and enter the vendor's name, email and their four redirect URLs (complete, terminate, quota full, security terminate). Use `{uid}` where the vendor's respondent ID should go.
+
+## 3. Create a project
+Go to **Add Project**. Enter the client name, project name and a description. Add one or more survey links, each with country, CPI, target and optimistic quota.
+
+## 4. Assign the project
+Open **All Projects**, click the assign button and choose the vendor. PrimeBzr creates a unique entry link for that vendor. Send it to them.
+
+## 5. Give your redirects to the client
+Your four redirect URLs are on the home screen. Copy them with one click and send them to the client to program into the survey.
+
+## 6. Watch results arrive
+As respondents finish, their status appears in **Leads** and on your home dashboard charts.
+
+## Next steps
+Invite a team member or client as a partner, set up more vendors and explore the activity log.
+
+## FAQ
+Q: Do I need technical skills?
+A: No. If you can copy and paste a link, you can use PrimeBzr.
+
+=== How to Add Vendors in PrimeBzr and Generate Their Links
+cat: PrimeBzr Guides
+kw: add vendor primebzr, vendor setup survey dashboard, vendor redirect setup
+desc: Learn how to add sample vendors in PrimeBzr with their redirect URLs so every project you assign gets correct links automatically.
+---
+Vendors are the sources that send respondents to your surveys. Setting them up once saves time on every project.
+
+## What you need from the vendor
+- Their company name and contact email
+- Four redirect URLs: complete, terminate, quota full and security terminate
+- The placeholder they use for respondent IDs
+
+## Adding the vendor
+1. Open **Add Vendor**.
+2. Enter the name and email.
+3. Paste the four redirect URLs. Put `{uid}` where the respondent ID should appear.
+4. Save. PrimeBzr assigns a vendor ID.
+
+## Using the vendor
+When you assign any project to this vendor, their entry link is generated and their redirects are used automatically. You can also adjust redirects for a single project if needed.
+
+## Edit or remove
+Use **My Vendors** to update URLs or remove vendors you no longer work with.
+
+## FAQ
+Q: How many vendors can I add?
+A: The Free plan includes 5 vendors; Basic and Pro include more. See [pricing](/pricing).
+
+=== Creating a Project With Multiple Survey Links
+cat: PrimeBzr Guides
+kw: multiple survey links project, multi country project setup, primebzr project
+desc: One project can hold many survey links for different countries or quotas. Learn how to set them up in PrimeBzr.
+---
+Many projects need more than one survey link: different countries, languages or quota groups. PrimeBzr keeps them together in one project.
+
+## Adding links
+On **Add Project**, use the add-row button to add as many survey links as you need. For each link enter:
+- **Survey link** from the client, with the ID placeholder
+- **Country**
+- **CPI** for that link
+- **Target** completes
+- **Optimistic quota** if you plan for extra to cover rejections
+
+## Why separate links matter
+Each link has its own counts, so you can see that India is at 80% while the UK is at 40% and act on it.
+
+## Editing later
+Open the project with the edit button to change links, CPIs or targets. Vendor entry links stay the same, so vendors never need to update anything.
+
+## FAQ
+Q: Can different vendors work on different links?
+A: Yes. Assign vendors per survey link to match their strengths.
+
+=== Assigning Projects to Vendors and Sharing Entry Links
+cat: PrimeBzr Guides
+kw: assign project vendor, survey entry link, primebzr assign
+desc: Learn how assignment works in PrimeBzr, what the vendor entry link looks like and how respondents are tracked.
+---
+Assignment connects a project's survey link with a vendor. It is the step that creates the link you send to the vendor.
+
+## How to assign
+1. Open **All Projects** and click the assign icon.
+2. Choose the vendor and survey link.
+3. Check the redirect URLs (taken from the vendor by default).
+4. Save.
+
+## The entry link
+The vendor receives a link with an encoded project reference and a `uid` parameter. The vendor replaces the `uid` value with their own respondent ID.
+
+## What happens on entry
+PrimeBzr records the entry, checks for duplicate IPs, checks the project status and target, then forwards the respondent to the client's survey with a fresh unique ID.
+
+## What happens on return
+When the client's survey redirects back, PrimeBzr records the result and sends the respondent to the vendor's matching page with their original ID.
+
+## FAQ
+Q: Can I remove an assignment?
+A: Yes. Removing it stops new entries from that vendor on that link.
+
+=== Reading the Leads Report: Filters, Results and Export
+cat: PrimeBzr Guides
+kw: survey leads report, vendor report survey, export survey results
+desc: The leads report shows every respondent with project, vendor and result. Learn how to filter it and export data for recon.
+---
+The leads report is where you see every respondent who entered your projects.
+
+## What each row shows
+- Project ID and name
+- Vendor
+- Respondent and assignment IDs
+- Result: complete, terminate, quota full, security terminate or in progress
+- IP address and time
+
+## Filtering
+Type a project ID, vendor or result in the search box to narrow the table and answer questions like "How many completes did vendor A deliver on project X?" You can also paste a comma-separated list of assignment IDs to look up exactly the respondents a client asked about.
+
+## Export
+On paid plans you can export to Excel, PDF or print directly from the table. On the Free plan the export button shows what you would unlock.
+
+## Using it for recon
+Paste the client's list of IDs, export the matching rows, compare them with the client's accepted list, and share rejections with vendors.
+
+## FAQ
+Q: How long is data kept?
+A: Your leads stay in your account as long as the project exists.
+
+=== Giving Your Team Partner Access With the Right Permissions
+cat: PrimeBzr Guides
+kw: partner access dashboard, team permissions survey, client login dashboard
+desc: Partners let team members, vendors or clients log in with limited access. Learn how to create partners and set permissions in PrimeBzr.
+---
+Not everyone needs full access. Partner logins let you share exactly what each person needs.
+
+## Who partners are for
+- **Team members** who manage projects
+- **Clients** who want to see progress
+- **Vendors** who want to see their own numbers
+
+## Creating a partner
+Go to **Add Partner**, enter a name and choose permissions. PrimeBzr generates a Partner ID the person uses to log in on the partner panel.
+
+## Permission options
+- **Modules:** reports, vendors, projects, leads, redirects
+- **Actions:** assign, view, edit, delete, export, share
+- **Columns:** choose which lead and project fields are visible, such as CPI or client name
+- **Scope:** limit to specific project IDs or vendor IDs
+
+## Examples
+- A client sees only their projects, without CPI.
+- A vendor sees only their own leads.
+- A PM can add and edit projects but not delete them.
+
+## FAQ
+Q: Can I disable a partner?
+A: Yes, edit or remove the partner at any time.
+
+=== Using Project Status: Live, Paused and Closed
+cat: PrimeBzr Guides
+kw: project status survey dashboard, pause survey project, close survey project
+desc: Project status in PrimeBzr controls whether new respondents can enter. Learn what each status does.
+---
+Every project in PrimeBzr has a status that controls traffic.
+
+## Live
+Respondents can enter normally.
+
+## Paused
+New respondents are sent back to their vendor as quota full immediately. Use it for temporary stops.
+
+## Closed
+Works the same way for traffic, but tells your team the project is finished.
+
+## How to change status
+On **All Projects**, use the status selector in each row. The change is instant and recorded in your activity log.
+
+## Why it matters
+Without a status control you would have to ask every vendor to stop sending traffic and hope they react quickly. With it, you stop traffic yourself in one click.
+
+## FAQ
+Q: Do existing respondents get cut off?
+A: No. Respondents already in the survey can still finish and be recorded.
+
+=== Understanding PrimeBzr Plans: Free, Basic and Pro
+cat: PrimeBzr Guides
+kw: primebzr pricing, survey dashboard free plan, primebzr plans
+desc: Compare PrimeBzr's Free, Basic and Pro plans and learn which one fits a beginner, a growing team or an agency.
+---
+PrimeBzr has three plans so you can start free and upgrade only when your work grows.
+
+## Free – for getting started
+Free forever with limits on projects, vendors and partners. Ideal for freelancers and new fieldwork businesses learning the ropes.
+
+## Basic – for growing teams
+More projects, vendors and partners, plus export to Excel and PDF. Billed monthly.
+
+## Pro – for agencies
+Unlimited projects, vendors and partners, export and priority support. Billed yearly for the best value.
+
+## Trial
+New accounts get Pro features free for a trial period. When it ends, the account moves to Free automatically – no data is deleted.
+
+## Your surveys never stop
+Monthly lead counts are a soft limit. Live surveys keep running even if you pass it; you simply see a reminder to upgrade.
+
+See current prices on the [pricing page](/pricing).
+
+## FAQ
+Q: Can I downgrade?
+A: Yes. When a paid plan ends you return to Free and keep your data.
+
+=== Client View-Only Access: Share Progress Without Spreadsheets
+cat: PrimeBzr Guides
+kw: client portal survey progress, view only access, share survey progress
+desc: Give clients live, view-only access to their survey progress instead of sending daily spreadsheets.
+---
+Clients want progress updates; you want to stop building daily spreadsheets. A view-only partner login solves both.
+
+## Setting it up
+1. Create a partner for the client.
+2. Allow the **projects** and **reports** modules.
+3. Allow only the **view** action.
+4. Hide columns such as CPI and vendor names.
+5. Limit the partner to the client's project IDs.
+
+## What the client sees
+Their projects, live completes and result mix – always current.
+
+## Benefits
+- Fewer emails
+- Faster decisions on quotas
+- A more professional impression
+
+## FAQ
+Q: Can the client see other clients' projects?
+A: No. Limiting by project ID keeps each client in their own space.
+
+=== How PrimeBzr Protects Your Data
+cat: PrimeBzr Guides
+kw: survey dashboard security, data protection primebzr, secure survey tool
+desc: An overview of the security practices that protect your projects, vendors and respondent data in PrimeBzr.
+---
+Your projects and vendor relationships are your business. Here is how PrimeBzr protects them.
+
+## Account security
+- Passwords stored with strong one-way hashing
+- Login rate limiting against guessing attacks
+- Sessions protected against hijacking
+- Forms protected against cross-site request forgery
+
+## Access control
+- Partner logins with fine-grained permissions
+- Partners limited to specific projects and vendors
+- Activity log of logins and changes
+
+## Data handling
+- Survey links validated before use
+- Uploaded files checked by type
+- Rich text cleaned to remove scripts
+
+## Your part
+Use a strong password, give partners only the access they need and review your activity log regularly.
+
+## FAQ
+Q: Can I see who logged in to my account?
+A: Yes, the activity log and your profile page list recent logins with IP and device.
+
+=== Activity Logs: See Who Did What in Your Account
+cat: PrimeBzr Guides
+kw: activity log dashboard, audit log survey tool, team activity tracking
+desc: The activity log records logins and changes in your PrimeBzr account. Learn how to use it for accountability and troubleshooting.
+---
+When several people work in one account, questions come up: who closed this project? When was this vendor changed? The activity log answers them.
+
+## What is recorded
+- Logins and logouts, including partner logins
+- Projects created, updated, deleted and status changes
+- Vendors added, updated and deleted
+- Assignments added and removed
+- Partner changes, password and profile changes
+
+## Using filters
+Filter by action, date range or search text. A chart shows activity over the last two weeks.
+
+## Practical uses
+- Find out why a project stopped receiving traffic.
+- Check that a new team member followed the process.
+- Spot unknown logins quickly.
+
+## FAQ
+Q: Can entries be deleted?
+A: No. The log is a reliable record of what happened.
+
+=== Exporting Survey Data to Excel and PDF
+cat: PrimeBzr Guides
+kw: export survey data excel, survey report pdf, export leads
+desc: Learn how to export projects, vendors and leads from PrimeBzr to Excel, PDF or print for reports and reconciliation.
+---
+Sometimes you need data outside the dashboard: for recon, invoices or a client report.
+
+## What you can export
+Tables such as all projects, vendors and leads, with the columns you see on screen.
+
+## Formats
+- **Copy** to clipboard
+- **Excel** for analysis and recon
+- **PDF** for sharing reports
+- **Print**
+
+## How
+Open the table, filter or search to the rows you need, then use the export buttons above the table. Export is included in the Basic and Pro plans.
+
+## Tips
+- Filter first to keep files small.
+- Use Excel exports for ID matching with client lists.
+
+## FAQ
+Q: Can partners export?
+A: Only if you give them the export permission and the account plan includes export.

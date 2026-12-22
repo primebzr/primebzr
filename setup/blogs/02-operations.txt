@@ -1,0 +1,483 @@
+=== How to Set Up Redirect Links for a New Survey in 10 Minutes
+cat: Survey Operations
+kw: set up survey redirects, survey redirect setup, survey link setup, redirect links fieldwork
+desc: A fast, repeatable process to set up survey entry and redirect links for a new project, with checks that prevent lost completes.
+---
+Setting up links is the first thing you do after a project is awarded, and it is where most avoidable mistakes happen. With a fixed routine it takes about ten minutes.
+
+## Step 1: Collect the inputs
+- The client's live survey link with the respondent ID placeholder
+- Target, CPI and country for each link
+- The list of vendors you will use
+
+## Step 2: Create the project
+Add the project with the client name and a clear project name. Add one survey link per country or quota group, each with its own CPI and target.
+
+## Step 3: Share your redirects with the client
+Send your four redirect URLs: complete, terminate, quota full and security terminate. Ask the client to confirm they are programmed and to send a test link.
+
+## Step 4: Assign vendors
+Assign the project to each vendor. Each vendor receives a unique entry link that identifies them, and you set their own redirect URLs so respondents return to the right place.
+
+## Step 5: Test every path
+Enter the test link through a vendor link and finish once as complete, once as terminate and once as quota full. Confirm that:
+1. your dashboard records each status,
+2. the respondent lands on the vendor's matching page,
+3. the ID is passed correctly at each step.
+
+## Step 6: Go live
+Swap the test link for the live link if they differ and start a soft launch.
+
+## Doing it in PrimeBzr
+In PrimeBzr steps 2 to 4 are three short forms: [add project](/dashboard/add-project), add vendor and assign. Entry links and redirects are generated for you, so step 5 is the only manual check left.
+
+## FAQ
+Q: Do I need a new redirect set for every project?
+A: No. Your four redirect URLs stay the same; the respondent ID tells the system which project and vendor it belongs to.
+
+=== Testing a Survey Link Before Launch: A 12-Point Checklist
+cat: Survey Operations
+kw: survey testing checklist, test survey link, survey qa, pre launch survey check
+desc: A 12-point checklist for testing survey links before launch, covering redirects, IDs, devices, quotas and timing.
+---
+A survey that fails in the first hour can burn sample, annoy vendors and damage your relationship with the client. Use this checklist on every project.
+
+## Links and IDs
+1. The entry link opens on mobile and desktop.
+2. The respondent ID appears in the client's survey URL.
+3. The ID is unique per entry.
+4. The live link and test link are not mixed up.
+
+## Redirects
+5. A complete lands on the complete page and is recorded as complete.
+6. A screen-out lands on terminate.
+7. A quota full lands on quota full.
+8. A security terminate lands on the security page.
+9. Each redirect passes the ID back correctly.
+
+## Survey content
+10. The real LOI is close to the brief. Time yourself at a normal reading speed.
+11. Screener logic matches the audience described in the RFQ.
+
+## Vendor side
+12. The vendor's own redirect URLs are entered correctly for their link.
+
+## Write down the result
+Note who tested, when and what passed. If a dispute comes up later, this record helps.
+
+## FAQ
+Q: Should I test after the client changes the survey?
+A: Yes, always. Even a small change in the survey platform can reset redirects.
+
+=== Soft Launch in Surveys: Why the First 10% Matters
+cat: Survey Operations
+kw: soft launch survey, survey soft launch, fieldwork launch, pilot survey
+desc: A soft launch releases a survey to a small share of the sample first. Learn what to check during soft launch and when to move to full launch.
+---
+A soft launch means opening a survey to a small part of the sample – often 5 to 10% – before sending everyone. It is the cheapest insurance in fieldwork.
+
+## What you learn in a soft launch
+- The real incidence rate
+- The real length of interview
+- Whether redirects and IDs work at volume
+- Early data quality: speeders, straight-liners, open-end quality
+- Device problems, such as a grid that breaks on small screens
+
+## How to run it
+1. Invite a small batch from one or two reliable vendors.
+2. Wait for roughly 20–50 completes, or the number the client asks for.
+3. Share a quick summary with the client: completes, terminates, quota full, median LOI.
+4. Wait for the client's go-ahead before full launch.
+
+## Red flags
+- Live IR is less than half of the brief.
+- LOI is much longer than promised.
+- Many quota fulls on day one, meaning quotas were set wrong.
+- Unusual numbers of security terminates from one source.
+
+## Why clients appreciate it
+A soft launch shows professionalism. It protects the client's budget and gives everyone a chance to fix issues while they are cheap.
+
+## FAQ
+Q: Can I skip the soft launch on simple studies?
+A: For repeat trackers with stable numbers, yes. For anything new, it is worth the extra hours.
+
+=== How to Handle Over-Quota and Field Closures Without Upsetting Vendors
+cat: Survey Operations
+kw: over quota survey, survey quota full handling, closing survey field, vendor communication
+desc: Quota fulls and sudden closures frustrate vendors. Learn how to communicate, pause traffic and protect relationships when cells close.
+---
+Every vendor has seen it: they send traffic and most respondents return as quota full. Handled badly, it damages the relationship. Handled well, vendors stay keen to work with you.
+
+## Why it happens
+- A cell filled faster than expected.
+- The client closed the survey without notice.
+- The vendor was not told which quotas were still open.
+
+## Prevent it
+1. Share open quotas with vendors at the start of each day.
+2. Send targeted invitations only for open cells.
+3. Ask the client to warn you before closing the field.
+
+## When a cell closes
+- Tell vendors immediately which groups to stop sending.
+- Pause the project or the vendor's link if the whole study is closing.
+- Record the time of closure so you can explain counts later.
+
+## Paying for over-quota
+Agree in advance how quota fulls are treated. Many fieldwork companies pay vendors only for completes but avoid sending traffic into closed cells, so quota fulls stay low.
+
+## Use project status
+In PrimeBzr you can set a project to **Paused** or **Closed** in one click. New respondents are then sent straight back to the vendor as quota full instead of entering the survey, so nobody wastes time.
+
+## FAQ
+Q: How fast should vendors be told about a closure?
+A: Within minutes if possible. A short message to all vendors avoids hours of wasted traffic.
+
+=== Daily Field Reports: What to Track and How to Share Them
+cat: Survey Operations
+kw: daily field report, survey progress report, fieldwork reporting, survey status report
+desc: A good daily field report shows progress, quality and problems in one glance. Here is what to include and how to automate it.
+---
+Clients and managers want to know one thing every morning: are we on track? A clear daily field report answers that in seconds.
+
+## What to include
+- **Completes vs target** per survey link or country
+- **Terminates, quota fulls and security terminates**
+- **Live IR** and **median LOI**
+- **Completes by vendor** (internal only)
+- **Open and closed quotas**
+- **Issues and next steps** in one or two lines
+
+## Keep it short
+A good report fits on one screen. Use the same layout every day so readers know exactly where to look.
+
+## Who needs which view
+- **Client:** totals, quotas, issues. Not your vendors or costs.
+- **Your team:** everything, including vendor performance.
+- **Vendors:** their own numbers only.
+
+## Automate it
+Manual reports take an hour a day per project manager. With live dashboards, the report is always up to date. In PrimeBzr you can give a client a view-only partner login limited to their projects, and give each vendor access to their own numbers only.
+
+## FAQ
+Q: How often should reports go out?
+A: Daily for most projects; several times a day for urgent or high-value studies.
+
+=== How to Reconcile Completes With Your Client at Month End
+cat: Survey Operations
+kw: survey reconciliation, reconcile completes, recon market research, survey invoice reconciliation
+desc: Reconciliation is where fieldwork gets paid. Learn a clean process to agree valid completes with clients and vendors every month.
+---
+Reconciliation (recon) is the step where you and the client agree on the number of valid completes before invoicing. A clean recon means fast payment; a messy one means weeks of emails.
+
+## What you need
+- The list of completes with respondent IDs from your system
+- The client's list of accepted and rejected IDs
+- The CPI per link
+
+## The process
+1. Export your completes per project and link.
+2. Compare IDs with the client's list.
+3. Mark rejected IDs and the reason (speeder, duplicate, fraud).
+4. Agree final counts and CPIs.
+5. Pass the rejections to the vendors who sent them.
+6. Invoice the client and approve vendor invoices.
+
+## Common disputes
+- Completes recorded by you but missing at the client: often a redirect issue during the first hours.
+- Large rejections from one vendor: review that vendor's quality.
+- CPI disagreements when IR changed mid-field: keep emails about CPI changes with the project.
+
+## Make it painless
+Keep every entry and redirect with timestamps and IDs. With PrimeBzr's leads report you can filter by project, vendor and result and export the list in seconds (export is included in paid plans).
+
+## FAQ
+Q: How long should recon take?
+A: With good records, less than a day per client per month.
+
+=== Managing 50+ Live Projects Without Spreadsheets
+cat: Survey Operations
+kw: manage survey projects, survey project management tool, replace spreadsheets survey, fieldwork dashboard
+desc: Spreadsheets break when you run dozens of live surveys. Here is how growing fieldwork teams move to a dashboard without disrupting work.
+---
+Spreadsheets work for five projects. At fifty, they become a full-time job: copied links, outdated counts and nobody sure which version is right.
+
+## Signs you have outgrown spreadsheets
+- Counts differ between the sheet and the client's report.
+- Only one person understands the master sheet.
+- Vendors ask for numbers and you need an hour to answer.
+- Links are copied wrongly and completes are lost.
+
+## What a dashboard gives you
+- Live counts per project, link and vendor
+- Generated entry links for each vendor
+- Automatic redirect recording
+- Access for team members and clients with limits
+- History of every change
+
+## How to switch without chaos
+1. Start with new projects only; let old ones finish in the sheet.
+2. Add your regular vendors once with their redirect URLs.
+3. Train the team on three actions: add project, assign vendor, read report.
+4. After two weeks, retire the sheet.
+
+## Keep the good habits
+Naming conventions, daily reports and testing checklists still matter. The dashboard removes copying and counting, not thinking.
+
+[Try PrimeBzr free](/dashboard/register) – the free plan includes 5 live projects so you can test it on real work before deciding.
+
+## FAQ
+Q: Can I import old projects?
+A: You can add them manually if you need history; most teams start fresh with new projects.
+
+=== Survey Link Placeholders Explained: {uid}, [%RID%] and Others
+cat: Survey Operations
+kw: survey link placeholder, rid placeholder, uid parameter survey, dynamic survey link
+desc: Survey platforms use different placeholders for respondent IDs. Learn the common formats and how to avoid broken links.
+---
+Each survey platform and panel uses its own way to insert the respondent ID into a link. Mixing formats is a classic reason for lost completes.
+
+## Common formats
+- `{uid}` or `{rid}` – curly braces
+- `[%RID%]` – square brackets with percent signs
+- `XXXX` or `xxxx` – plain placeholder text to be replaced
+- `#ID#` – hash signs
+
+## Where placeholders appear
+1. **In the client's survey link** – where your system inserts the ID it sends.
+2. **In your redirect URLs** – where the client's platform inserts the ID it returns.
+3. **In vendor redirect URLs** – where you insert the vendor's original ID.
+
+## Avoiding errors
+- Ask the client which placeholder their platform expects.
+- Use one standard format for your own links.
+- After setup, check a real test entry and look at the URL in the address bar.
+- Never leave a placeholder unreplaced in a live link.
+
+## How PrimeBzr handles it
+PrimeBzr's redirect URLs use the `uid` parameter, and vendor redirect URLs accept a `{uid}` placeholder that is replaced with the vendor's original ID on the way back.
+
+## FAQ
+Q: Is the parameter name case-sensitive?
+A: Often yes. `UID` and `uid` can be treated differently, so copy exactly.
+
+=== What to Do When a Client Changes the Survey Link Mid-Field
+cat: Survey Operations
+kw: survey link change, update survey link, change survey url fieldwork
+desc: Clients sometimes replace the survey link during fieldwork. Here is how to switch links safely without losing completes or confusing vendors.
+---
+It happens more often than it should: halfway through fieldwork, the client sends a new survey link. Maybe they fixed a bug or split a quota. Here is how to switch safely.
+
+## Ask three questions
+1. Is the old link closing immediately or can it finish current respondents?
+2. Do redirects stay the same in the new link?
+3. Should completes on the old link count toward the same target?
+
+## The switch
+- Update the survey link in your project; vendor entry links should stay the same so vendors do not need to change anything.
+- Test the new link with each redirect.
+- Note the time of change in the project.
+
+## After the switch
+Watch the first completes on the new link. If counts look strange, pause quickly and check with the client.
+
+## Why stable vendor links matter
+If every client change forced vendors to update their links, mistakes would multiply. In PrimeBzr vendor entry links point to your project, not directly to the client's survey, so you can edit the survey link and vendors keep sending traffic without any change.
+
+## FAQ
+Q: What about respondents already inside the old survey?
+A: Ask the client to keep the old link open for an hour so they can finish.
+
+=== Pausing vs Closing a Survey Project: Which One and When
+cat: Survey Operations
+kw: pause survey, close survey project, survey project status, stop survey traffic
+desc: Pausing and closing a survey both stop new respondents, but they mean different things. Learn when to use each.
+---
+Stopping traffic is one of the most common actions in fieldwork. Choosing the right status keeps your team and vendors aligned.
+
+## Pause
+Use pause when the stop is temporary:
+- The client is fixing a bug.
+- A quota check is needed.
+- A vendor's quality needs review.
+- Budget approval for extra completes is pending.
+
+## Close
+Use close when the project is finished:
+- The target is reached.
+- The client ended the field period.
+- The project was cancelled.
+
+## What respondents should see
+When a project is paused or closed, new respondents should be returned to the vendor quickly, usually as quota full. Sending them into a dead survey wastes their time and hurts your vendors' panels.
+
+## Communicate
+Tell vendors whenever you pause or close and when you reopen. A short message with the project ID is enough.
+
+## In PrimeBzr
+Every project has a status selector: **Live**, **Paused** or **Closed**. Changing it takes one click, is logged in the activity log, and immediately stops new entries.
+
+## FAQ
+Q: Can a closed project be reopened?
+A: Yes. Set it back to Live, for example if the client asks for extra completes.
+
+=== Building a Project Naming Convention Your Team Will Actually Follow
+cat: Survey Operations
+kw: project naming convention, survey project names, organize survey projects
+desc: A simple naming convention makes survey projects easy to find, report and invoice. Here is a format that works for fieldwork teams.
+---
+When a project manager searches for "Healthcare study" and finds seven of them, time is lost. A naming convention fixes this.
+
+## A format that works
+`Client – Country – Topic – Month`
+
+Examples:
+- `Kestrel – IN – Smartphone Usage – Jan`
+- `Northwind – US/UK – IT Security B2B – Feb`
+
+## Rules
+1. Same order every time.
+2. Short country codes (IN, US, UK, DE).
+3. No internal jokes or vague names like "New project".
+4. Add a wave number for trackers: `W3`.
+
+## Keep IDs separate
+Use the system-generated project ID for links and invoices, and the name for humans. Never rely on the name alone in client communication – always include the ID.
+
+## Make it stick
+Put the convention in your SOP and correct new names in the first week. After that, people follow it naturally.
+
+## FAQ
+Q: Should vendors see the project name?
+A: Usually not. Share only the project ID with vendors to protect the client's identity.
+
+=== Common Redirect Mistakes That Cost You Completes
+cat: Survey Operations
+kw: survey redirect mistakes, lost completes, redirect errors survey
+desc: Seven redirect mistakes that silently lose completes, and simple checks to prevent each of them.
+---
+Lost completes are lost revenue. Most come from a handful of repeat mistakes in redirect setup.
+
+## 1. Complete and terminate links swapped
+The client copies URLs into the wrong fields. Always test each outcome.
+
+## 2. Missing ID parameter
+The redirect returns without the respondent ID, so the result cannot be matched.
+
+## 3. Wrong parameter name
+Your system expects `uid` but the client sends `rid`.
+
+## 4. Test link left live
+Respondents complete the test version, which does not save data.
+
+## 5. HTTP instead of HTTPS
+Some browsers block or warn on insecure redirects.
+
+## 6. Vendor redirects not updated
+Respondents land on another vendor's page or an old URL.
+
+## 7. Quota full mapped to terminate
+The client sees a lower IR than reality and may dispute CPI.
+
+## The fix
+A five-minute test for every outcome before launch, and a quick look at the first ten results after launch. A system that records the status of every entry makes mistakes visible immediately instead of at month end.
+
+## FAQ
+Q: Can lost completes be recovered?
+A: Sometimes, if the client's platform has the IDs. Clean logs on your side make recovery much easier.
+
+=== How to Estimate Feasibility Before You Say Yes to a Project
+cat: Survey Operations
+kw: survey feasibility, feasibility check market research, sample feasibility estimate
+desc: Feasibility tells you how many completes you can realistically deliver. Learn a simple method using panel size, IR and response rates.
+---
+Saying yes to a project you cannot deliver is worse than saying no. A quick feasibility estimate protects your reputation.
+
+## The basic formula
+Feasible completes ≈ reachable audience × response rate × incidence rate
+
+Example: 20,000 matching panelists × 15% response × 30% IR = about 900 completes.
+
+## Inputs to check
+- **Reachable audience** – panelists who match the basic profile across all your vendors.
+- **Response rate** – from your recent projects with similar audiences.
+- **IR** – from the brief, adjusted by your experience.
+- **Time** – B2B audiences respond more slowly.
+
+## Add a safety margin
+Promise 70–80% of your calculated maximum. Rejections, closed quotas and slow responders always reduce the final number.
+
+## Ask vendors
+For audiences you do not know well, ask two or three vendors for their feasibility. Their history is often more accurate than any formula.
+
+## Use your history
+Looking at past projects with similar audiences is the fastest check. A dashboard with all past projects, links and completes makes this a two-minute task.
+
+## FAQ
+Q: What if the client needs more than I can deliver?
+A: Offer what you can deliver honestly and suggest a partner for the rest.
+
+=== The Project Manager's Morning Routine for Survey Fieldwork
+cat: Survey Operations
+kw: survey project manager routine, fieldwork management tips, project manager checklist
+desc: A practical 30-minute morning routine for survey project managers that catches problems early and keeps clients informed.
+---
+The first 30 minutes of the day decide how calm the rest of it will be. Here is a routine many fieldwork project managers use.
+
+## 1. Check overnight numbers (5 minutes)
+Open the dashboard and look at completes, terminates and quota fulls since yesterday. Look for sudden changes.
+
+## 2. Look for quality signals (5 minutes)
+- Spikes in security terminates
+- One vendor with far more terminates than others
+- Very short completion times
+
+## 3. Update quotas (5 minutes)
+Compare client quota counts with your plan. Tell vendors which cells are open.
+
+## 4. Handle urgent emails (10 minutes)
+Answer client and vendor questions with numbers, not guesses.
+
+## 5. Plan the day (5 minutes)
+List projects that need extra traffic, projects close to target and any to pause.
+
+## Tools help
+The routine works only if numbers are available instantly. A live dashboard with a home screen showing today's leads, the result mix and top vendors makes the first steps a matter of minutes.
+
+## FAQ
+Q: What if I manage different time zones?
+A: Do a second short check before the main market of the day opens.
+
+=== Handling Multi-Country Surveys: Links, Quotas and Time Zones
+cat: Survey Operations
+kw: multi country survey, international survey fieldwork, multi market project
+desc: Multi-country surveys multiply links, quotas and vendors. Learn how to organise them so every market stays on track.
+---
+Multi-country projects are common in international research. They bring more revenue and more complexity.
+
+## Organise by link
+Create one survey link per country, each with its own target, CPI and quotas. Never mix countries in one link if you need separate counts.
+
+## Vendors per country
+Not every vendor is strong everywhere. Assign vendors country by country based on their real performance.
+
+## Time zones
+- Launch each country in its local morning.
+- Schedule your checks around the busiest market.
+- Share a combined report with the client once a day.
+
+## Currency and CPI
+Keep CPI in the currency the client pays you. Note vendor costs separately.
+
+## Common issues
+- One country fills fast, another stalls.
+- Translation errors cause screen-outs in one language.
+- Local holidays slow responses.
+
+## In PrimeBzr
+A project can hold many survey links, each with its own country, CPI, target and optimistic quota, and you can assign different vendors to each link.
+
+## FAQ
+Q: Should each country have its own project?
+A: Usually no. One project with several links keeps reporting and invoicing together.

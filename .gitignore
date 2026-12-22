@@ -1,0 +1,17 @@
+# Local configuration (contains database password)
+/config.php
+
+# Logs
+/logs/*
+!/logs/.htaccess
+!/logs/.gitkeep
+
+# Database dumps
+*.sql
+!/setup/schema.sql
+
+# User uploads (logos, payment screenshots) - live on the server only
+/dashboard/storage/*
+!/dashboard/storage/.htaccess
+/partner/storage/*
+!/partner/storage/.htaccess

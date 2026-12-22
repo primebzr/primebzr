@@ -1,0 +1,62 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # --- 1. Block private files and folders ---
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(includes|setup|logs)(/|$) - [F,L,NC]
+    RewriteRule ^config(\.sample)?\.php$ - [F,L,NC]
+    RewriteRule \.(sql|md|log|bak|old|ini|sh|bat|lock|dist|yml|yaml)$ - [F,L,NC]
+
+    # --- 2. One address for the whole site: https://primebzr.com ---
+    # http://, www. and the old primebzr.in all move here with a permanent (301) redirect,
+    # so Google moves the old rankings to the .com address.
+    RewriteCond %{HTTP_HOST} ^(www\.)?primebzr\.(in|com)$ [NC]
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} !^primebzr\.com$ [NC]
+    RewriteRule ^(.*)$ https://primebzr.com/$1 [R=301,L]
+
+    # --- 3. Sitemap / RSS feed and blog slug to blog-detail.php ---
+    RewriteCond %{REQUEST_URI} ^(.*/)about-us/?$
+    RewriteRule ^about-us/?$ %1about [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)contact-us/?$
+    RewriteRule ^contact-us/?$ %1contact [R=301,L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^feed\.xml$ feed.php [L]
+    # Blog list: /blog, /blog/page/2, /blog/category/<slug>, /blog/category/<slug>/page/2
+    RewriteRule ^blog/?$ blogs.php [L,QSA]
+    RewriteRule ^blog/page/([0-9]+)/?$ blogs.php?page=$1 [L,QSA]
+    RewriteRule ^blog/category/([a-z0-9-]+)/?$ blogs.php?cat=$1 [L,QSA]
+    RewriteRule ^blog/category/([a-z0-9-]+)/page/([0-9]+)/?$ blogs.php?cat=$1&page=$2 [L,QSA]
+    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.php?slug=$1 [L,QSA]
+
+    # Feature and solution pages: /features/<slug>, /solutions/<slug>
+    RewriteRule ^features/([a-z0-9-]+)/?$ feature.php?slug=$1 [L,QSA]
+    RewriteRule ^solutions/([a-z0-9-]+)/?$ solution.php?slug=$1 [L,QSA]
+
+    # --- 4. Clean URLs (/pricing -> pricing.php) ---
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^([^\.]+)$ $1.php [L]
+
+    # --- 5. Everything else that does not exist -> 404 page ---
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ 404.php [L]
+</IfModule>
+
+# --- PWA: the service worker must always be fresh; manifests are JSON ---
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

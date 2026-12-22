@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /partner/
+Allow: /dashboard/register
+Allow: /dashboard/login
+Allow: /dashboard/storage/
+Allow: /dashboard/assets/
+Disallow: /*?q=
+
+Sitemap: https://primebzr.com/sitemap.xml

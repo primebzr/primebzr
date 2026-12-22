@@ -1,0 +1,560 @@
+=== How to Onboard a New Sample Vendor: Documents, Test Links and Rules
+cat: Vendor Management
+kw: onboard sample vendor, vendor onboarding market research, new panel partner
+desc: A clear onboarding process for new sample vendors: what to collect, how to test their traffic and which rules to agree up front.
+---
+A new vendor can save a project – or ruin it. A short onboarding process lets you add capacity without adding risk.
+
+## Collect the basics
+- Company name, contact person and backup contact
+- Countries and audiences they cover, with panel sizes
+- Their four redirect URLs (complete, terminate, quota full, security terminate)
+- Payment terms and invoice details
+
+## Agree the rules
+1. How rejected completes are handled.
+2. Which quality checks you apply.
+3. How fast they must stop traffic when asked.
+4. Whether they may use sub-vendors.
+
+## Test before real work
+Send a small, low-risk project first. Watch conversion, LOI and the client's quality feedback.
+
+## Set up their links
+Add the vendor once in your system with their redirect URLs. From then on every project you assign to them gets a unique entry link automatically.
+
+## Review after 30 days
+Look at completes, terminates and rejections. Keep the good vendors close and pause the weak ones.
+
+## FAQ
+Q: How many vendors should a small fieldwork company have?
+A: Five to ten reliable vendors cover most needs. More is harder to manage well.
+
+=== Vendor Scorecards: Measuring Conversion, Quality and Speed
+cat: Vendor Management
+kw: vendor scorecard, sample vendor performance, panel vendor quality metrics
+desc: Score your sample vendors on conversion, quality and speed so you can send each project to the right partner.
+---
+Not all vendors are equal, and gut feeling is not a strategy. A simple scorecard shows who deserves more projects.
+
+## The metrics
+- **Conversion** – completes ÷ total entries. Low conversion can mean poor targeting.
+- **Termination rate** – high terminates waste respondents and may signal wrong profiling.
+- **Security terminate rate** – a quality warning sign.
+- **Client rejection rate** – the share of completes rejected at recon.
+- **Speed** – completes delivered in the first 24 hours.
+- **Responsiveness** – how fast they react to pause or quota messages.
+
+## Scoring
+Give each metric a score of 1–5 and review monthly. Vendors at the top get first access to new projects; those at the bottom get a conversation.
+
+## Keep it fair
+Compare vendors on similar audiences. A B2B vendor will always have lower conversion than a consumer one.
+
+## Automate the data
+PrimeBzr's home dashboard shows a vendor performance table with leads, completes and quality per vendor for the last 30 days, so the scorecard is mostly done for you.
+
+## FAQ
+Q: Should I share scores with vendors?
+A: Sharing their own score helps good vendors improve and sets clear expectations.
+
+=== How to Negotiate CPI With Vendors Without Losing Them
+cat: Vendor Management
+kw: negotiate cpi vendor, vendor pricing survey, sample cost negotiation
+desc: Practical tips to negotiate vendor CPI that protects your margin while keeping good vendors motivated.
+---
+Your margin is the difference between what the client pays and what vendors charge. Negotiating well protects it – but squeezing vendors too hard drives the best ones away.
+
+## Know your numbers
+Before you negotiate, know the client CPI, your target margin and the vendor's past performance.
+
+## Offer something in return
+- Volume: more projects or larger quotas.
+- Speed of payment: vendors value fast payment highly.
+- Clear briefs and fewer last-minute changes.
+
+## Use data
+Show the vendor their conversion and rejection rates. Higher quality earns a better rate; lower quality explains a lower one.
+
+## Avoid these mistakes
+1. Changing CPI after fieldwork has started.
+2. Comparing a B2B vendor's price with a consumer one.
+3. Promising volume you cannot deliver.
+
+## Build long-term deals
+Monthly rate cards for common audiences save time on every bid.
+
+## FAQ
+Q: What margin is normal?
+A: Many fieldwork companies aim for 25–40%, depending on the effort they add.
+
+=== Why Every Vendor Needs Its Own Redirect URLs
+cat: Vendor Management
+kw: vendor redirect urls, unique vendor links, survey vendor tracking
+desc: Giving each vendor its own entry link and redirects is the only reliable way to count their completes and protect your data.
+---
+Some teams send all vendors the same link and hope to sort things out later. It never works well.
+
+## Problems with shared links
+- You cannot tell which vendor sent which complete.
+- Respondents return to the wrong vendor's page.
+- Vendors dispute counts at month end.
+- A fraudulent source cannot be stopped without stopping everyone.
+
+## Unique links solve this
+Each vendor gets an entry link that identifies them. When the respondent finishes, your system knows the vendor and sends the respondent to that vendor's own complete, terminate or quota full page.
+
+## Benefits
+1. Exact counts per vendor.
+2. Pause one vendor without touching others.
+3. Clear evidence for recon and payment.
+4. Vendor performance data for future projects.
+
+## Set it up once
+Store each vendor's redirect URLs once. In PrimeBzr you can also override redirects for a specific project if a vendor asks.
+
+## FAQ
+Q: Does this take more setup time?
+A: Not with a dashboard: assigning a project to a vendor generates their link instantly.
+
+=== Paying Vendors on Time: Simple Invoicing for Survey Fieldwork
+cat: Vendor Management
+kw: pay survey vendors, vendor invoicing, fieldwork payments, vendor payment process
+desc: A simple, fair process to approve and pay vendor invoices based on reconciled completes.
+---
+Fast, accurate payments make you a preferred partner. Vendors prioritise clients who pay on time.
+
+## The monthly cycle
+1. Close the month's projects and reconcile with clients.
+2. Send each vendor their accepted completes and rejected IDs.
+3. Ask for an invoice matching the accepted count.
+4. Pay within the agreed terms.
+
+## Avoid surprises
+- Share rejections with reasons, not just numbers.
+- Pay undisputed amounts first and discuss disputed ones separately.
+
+## Keep records
+Store invoice numbers, amounts and payment dates per vendor. A clean history helps in disagreements and for tax purposes.
+
+## Cash flow tip
+Clients may pay you 60–90 days after the project. If you pay vendors in 30, plan your cash flow or agree matching terms.
+
+## FAQ
+Q: Should vendors be paid for quota fulls?
+A: Usually no, unless agreed. Clear terms avoid arguments.
+
+=== Red Flags That a Sample Vendor Is Sending Bad Traffic
+cat: Vendor Management
+kw: bad survey traffic, sample fraud signs, vendor quality red flags
+desc: Seven warning signs that a vendor's traffic is low quality or fraudulent, and what to do when you see them.
+---
+Bad traffic leads to client rejections and unpaid completes. Spot the signs early.
+
+## Warning signs
+1. **Conversion far above other vendors** on the same project.
+2. **Very short completion times** compared with the median LOI.
+3. **Many entries from the same IP address** or network.
+4. **Traffic at odd hours** for the target country.
+5. **Spikes of completes** in a few minutes.
+6. **High security terminate counts.**
+7. **Repeated or patterned open-ended answers.**
+
+## What to do
+- Pause the vendor's link immediately.
+- Share the evidence with the vendor and ask for an explanation.
+- Inform the client if completes may be affected.
+- Resume only with clear improvements.
+
+## Prevention
+Duplicate-IP checks, security terminate redirects and per-vendor tracking catch many problems automatically. PrimeBzr records the IP of every entry and sends repeat IPs on the same project back as a terminate.
+
+## FAQ
+Q: Is one bad project enough to drop a vendor?
+A: Not always. Ask for a root cause. Repeated issues, however, are a clear signal.
+
+=== How Many Vendors Should One Project Have?
+cat: Vendor Management
+kw: number of vendors per project, sample blending, multiple panel vendors
+desc: One vendor is simple, many vendors are safe. Learn how to choose the right number of vendors for each survey project.
+---
+There is no single right answer, but there are clear guidelines.
+
+## One vendor
+Good for small, easy projects with a trusted partner. Simple to manage, but risky if the vendor slows down.
+
+## Two to four vendors
+The sweet spot for most projects. You get speed, backup and a fair comparison of quality.
+
+## Five or more
+Needed for large samples, low IR or hard B2B audiences. Requires active management of quotas and closures.
+
+## How to decide
+- **Sample size** – bigger N needs more sources.
+- **IR** – low IR needs more reach.
+- **Deadline** – tight timelines need parallel sources.
+- **Representativeness** – blending sources reduces panel bias.
+
+## Manage them well
+With many vendors, live counts per vendor are essential. Assign each vendor to the specific survey links they serve and watch their numbers daily.
+
+## FAQ
+Q: Do clients mind multiple vendors?
+A: Most accept it, but some require disclosure. Check the contract.
+
+=== Building Long-Term Relationships With Panel Partners
+cat: Vendor Management
+kw: panel partner relationship, vendor relationship market research, long term vendor partnership
+desc: Strong vendor relationships mean better prices, faster fieldwork and help when projects get difficult. Here is how to build them.
+---
+In fieldwork, your vendors are your capacity. Treat them as partners and they will go further for you when it matters.
+
+## What vendors value
+- Clear, accurate briefs
+- Fast decisions on quotas and closures
+- Fair handling of rejections
+- On-time payment
+- A steady flow of projects
+
+## Habits that build trust
+1. Share feedback, good and bad, with data.
+2. Warn them early about upcoming large projects.
+3. Avoid sending traffic into closed cells.
+4. Give them visibility into their own numbers.
+
+## Transparency without oversharing
+Vendors want to see their own completes and status, but not your client or other vendors. A partner login limited to their own projects and data solves this neatly.
+
+## FAQ
+Q: Should I meet vendors in person?
+A: For key partners, a call or meeting once or twice a year strengthens the relationship.
+
+=== How to Share Live Numbers With Vendors Without Sharing Everything
+cat: Vendor Management
+kw: share survey data vendors, vendor portal, partner access survey dashboard
+desc: Vendors want live numbers; you want to protect client and cost data. Learn how limited partner access solves both.
+---
+Vendors constantly ask: "How many completes do we have?" Answering by email takes time, but giving full access exposes your client and pricing.
+
+## What vendors should see
+- Their own projects and links
+- Their own completes, terminates and quota fulls
+- Project status (live, paused, closed)
+
+## What they should not see
+- Client names (often)
+- Your CPI and margins
+- Other vendors' data
+
+## Partner access
+A partner login with permissions solves this. You choose which modules, columns and projects each partner can access. In PrimeBzr you can restrict a partner to specific project IDs and vendor IDs and hide columns such as CPI or client name.
+
+## Benefits
+- Fewer status emails
+- Vendors react faster to quota changes
+- Trust grows because numbers are transparent
+
+## FAQ
+Q: Can a partner change my settings?
+A: Only if you allow it. View-only access is the safest start.
+
+=== Vendor Blending: Mixing Sample Sources for Better Data
+cat: Vendor Management
+kw: sample blending, vendor blending, mixed sample sources, panel bias
+desc: Blending sample from several vendors reduces panel bias and speeds up fieldwork. Learn how to blend responsibly.
+---
+Every panel has its own character: some lean younger, some more urban, some more engaged. Blending sources balances these differences.
+
+## Why blend
+- Reduce the bias of any single panel
+- Reach more people in hard audiences
+- Finish faster
+
+## How to blend well
+1. Decide target shares per vendor before launch.
+2. Keep quotas per vendor if consistency matters for trackers.
+3. Watch each source's data quality separately.
+4. Keep the same blend across waves of a tracker.
+
+## Risks
+- Duplicate respondents who are members of several panels
+- Uneven quality between sources
+
+Duplicate checks across sources are essential. Tracking IP addresses per project across all vendors helps catch duplicates.
+
+## FAQ
+Q: Do clients need to know the blend?
+A: Many trackers require a stable, documented blend. Ask the client.
+
+=== Survey Fraud Today: Bots, Click Farms and Duplicate Respondents
+cat: Data Quality & Fraud
+kw: survey fraud, survey bots, click farms surveys, fraudulent respondents
+desc: Survey fraud is growing. Learn the main types – bots, click farms and duplicates – and practical defences for panels and fieldwork teams.
+---
+Where there are incentives, there is fraud. Online surveys are a target because rewards can be earned from anywhere.
+
+## Main types of fraud
+- **Bots** – scripts that fill surveys automatically.
+- **Click farms** – groups of people taking surveys at scale, often with VPNs.
+- **Duplicates** – the same person entering many times through different panels or accounts.
+- **Profile lying** – claiming to be a doctor or CEO to qualify for high-paying surveys.
+
+## Layers of defence
+1. **Entry checks** – IP, device and location checks before the survey.
+2. **In-survey checks** – trap questions, timing and open-end review.
+3. **Post-survey checks** – data cleaning and client review.
+4. **Source management** – pausing vendors with repeated issues.
+
+## Why it matters to you
+Fraudulent completes are rejected by clients. You lose the CPI, pay for handling and risk your reputation.
+
+## Practical first step
+Record the IP address of every entry and block repeat entries on the same project. PrimeBzr does this automatically and offers a security terminate redirect for flagged respondents.
+
+## FAQ
+Q: Can fraud be fully stopped?
+A: No, but layered checks reduce it to a manageable level.
+
+=== Duplicate IP Checks: How They Protect Your Survey Data
+cat: Data Quality & Fraud
+kw: duplicate ip check survey, ip deduplication, survey duplicate respondents
+desc: Duplicate IP checks stop the same person from taking a survey twice. Learn how they work and their limits.
+---
+The simplest fraud check is also one of the most effective: one IP address, one entry per project.
+
+## How it works
+When a respondent enters, the system records their IP. If the same IP enters the same project again, they are sent out before reaching the survey, usually as a terminate.
+
+## What it catches
+- People retaking a survey for a second reward
+- Simple bots running from one server
+- Accidental double entries
+
+## Limits
+- Shared networks (offices, colleges) can block genuine respondents.
+- Mobile networks may change IPs often.
+- VPNs can hide repeat entries.
+
+## Use it with other checks
+Combine IP checks with timing, trap questions and vendor monitoring for strong protection.
+
+## In PrimeBzr
+Every entry stores the IP, and a second entry from the same IP on the same project is redirected to the result of the earlier attempt, so duplicates never reach the client's survey.
+
+## FAQ
+Q: Should IP checks be project-wide or link-wide?
+A: Project-wide is safer, especially for multi-country projects.
+
+=== Speeders and Straight-Liners: Spotting Low-Quality Responses
+cat: Data Quality & Fraud
+kw: speeders survey, straight lining, survey data quality checks
+desc: Speeders and straight-liners lower data quality. Learn how to define them, detect them and reduce them.
+---
+Not every bad response is fraud. Sometimes real people simply rush. Two common patterns are speeding and straight-lining.
+
+## Speeders
+A speeder finishes far faster than is possible while reading. A common rule flags anyone faster than one third of the median LOI.
+
+## Straight-liners
+A straight-liner gives the same answer to every row of a grid question, such as "Agree" to all twenty statements.
+
+## How to reduce them
+1. Keep surveys short and mobile friendly.
+2. Break long grids into smaller ones.
+3. Add one or two attention checks.
+4. Pay fair incentives for the time asked.
+
+## How to handle them
+- Remove flagged responses before delivering data.
+- Share patterns by source with vendors.
+- Replace removed completes if the client requires it.
+
+## FAQ
+Q: Is every fast respondent a speeder?
+A: No. Experienced respondents can be quick. Use a combination of signals before removing anyone.
+
+=== What Is a Security Terminate and When Should It Fire?
+cat: Data Quality & Fraud
+kw: security terminate, quality terminate survey, fraud redirect
+desc: A security terminate removes suspicious respondents from a survey. Learn when to use it and how to track it per vendor.
+---
+The security terminate (sometimes "quality term") is the fourth redirect, used when a respondent is removed for quality or fraud reasons.
+
+## When it fires
+- Failed attention or trap questions
+- Speeding detected in the survey
+- Duplicate or suspicious device detected by the survey platform
+- Inconsistent answers, such as an impossible age and job combination
+
+## Why it is separate from terminate
+A normal terminate means "did not qualify". A security terminate means "not trustworthy". Keeping them separate lets you see which vendors send low-quality traffic.
+
+## What to do with the data
+Watch security terminates per vendor daily. A rise is a reason to pause and talk.
+
+## Setup
+Give the client your security terminate URL along with the other three, and set each vendor's security redirect. PrimeBzr records security terminates as their own status in every report.
+
+## FAQ
+Q: Are security terminates paid?
+A: No. They are excluded from payment for both client and vendor.
+
+=== Digital Fingerprinting vs IP Checks: Pros and Cons
+cat: Data Quality & Fraud
+kw: digital fingerprinting survey, device fingerprint, ip check vs fingerprint
+desc: IP checks and digital fingerprinting both detect duplicates. Compare their strengths, weaknesses and privacy considerations.
+---
+Two techniques dominate duplicate detection: IP address checks and digital fingerprinting.
+
+## IP checks
+- **Pros:** simple, fast, no extra scripts.
+- **Cons:** shared networks cause false positives; VPNs avoid them.
+
+## Digital fingerprinting
+Fingerprinting combines browser, device and system details into an identifier.
+- **Pros:** recognises the same device across IPs.
+- **Cons:** needs scripts, can be blocked, raises privacy questions.
+
+## Which to use
+Most fieldwork businesses start with IP checks at entry, while survey platforms or specialist tools add fingerprinting inside the survey. Together they cover most cases.
+
+## Privacy
+Tell respondents in your privacy policy that technical data is used to prevent fraud, and keep the data only as long as needed.
+
+## FAQ
+Q: Is fingerprinting allowed in India?
+A: It is used widely, but you should disclose it and follow data protection principles.
+
+=== Attention Check Questions That Actually Work
+cat: Data Quality & Fraud
+kw: attention check questions, trap questions survey, red herring questions
+desc: Attention checks catch inattentive respondents, but bad ones annoy genuine people. Here are examples that work.
+---
+Attention checks catch respondents who are not reading. Done well, they are fair and effective.
+
+## Good examples
+- "To show you are reading, please select 'Somewhat disagree' for this row."
+- A fake brand in a list of brands ("Which of these have you bought?").
+- A simple consistency check, such as asking age early and birth year later.
+
+## Bad examples
+- Tricky wording that confuses honest people.
+- Too many checks, which feel insulting.
+- Checks that depend on knowledge rather than attention.
+
+## How many to use
+One or two in a 15-minute survey is enough. Flag respondents who fail one; remove those who fail both or combine a failure with other signals.
+
+## Measure
+Track failures by vendor. It helps you compare source quality over time.
+
+## FAQ
+Q: Should failing respondents be terminated immediately?
+A: Many surveys send them to the security terminate redirect so they are excluded and tracked.
+
+=== Why Clients Reject Completes and How to Reduce Rejections
+cat: Data Quality & Fraud
+kw: client rejections survey, reduce survey rejections, rejected completes
+desc: Client rejections reduce your revenue. Learn the main causes and a practical plan to cut rejection rates.
+---
+Every rejected complete is work you are not paid for. Reducing rejections is one of the fastest ways to improve margins.
+
+## Main causes
+1. Speeding and straight-lining
+2. Gibberish or copied open-ended answers
+3. Duplicates across sources
+4. Location mismatch (VPN traffic)
+5. Inconsistent profile answers
+
+## Reduction plan
+- Track rejections per vendor and per project.
+- Share specific examples with vendors.
+- Pause sources with repeated problems.
+- Use duplicate IP checks and security terminates.
+- Keep surveys mobile friendly to reduce frustration.
+
+## Agree the rules
+Ask clients for their rejection criteria in advance and a deadline for sending rejections. Late rejections are hard to pass on to vendors.
+
+## FAQ
+Q: What rejection rate is normal?
+A: It varies by audience, but many teams aim to stay well under 10%.
+
+=== Geo-Location Mismatch: Why VPN Traffic Hurts Your Project
+cat: Data Quality & Fraud
+kw: vpn survey fraud, geo location survey, location mismatch respondents
+desc: Respondents using VPNs or proxies to appear in another country are a common source of rejections. Learn how to detect and prevent them.
+---
+High-paying markets attract respondents from elsewhere who use VPNs to look local. Clients detect this and reject the completes.
+
+## Signs of VPN traffic
+- IP location differs from the stated country.
+- Time zone of the device does not match.
+- Many entries from data-centre IP ranges.
+- Language settings that do not fit the country.
+
+## Prevention
+1. Check IP country at entry.
+2. Ask vendors about their own geo checks.
+3. Watch entries per hour for odd patterns.
+
+## Handling suspects
+Send them to the security terminate redirect and share patterns with the vendor.
+
+## FAQ
+Q: Are all VPN users fraudulent?
+A: No, some use VPNs for privacy. But for country-specific surveys, location must be verified.
+
+=== Building a Quality Policy for Your Panel Business
+cat: Data Quality & Fraud
+kw: panel quality policy, data quality policy market research, survey quality standards
+desc: A written quality policy shows clients you take data seriously and gives your team clear rules. Here is what to include.
+---
+Clients increasingly ask: "What is your quality process?" A one-page policy answers with confidence.
+
+## What to include
+1. **Respondent recruitment** – how panelists join and are verified.
+2. **Entry checks** – IP and duplicate controls.
+3. **In-survey checks** – attention checks, speed checks.
+4. **Vendor management** – onboarding, monitoring, pausing.
+5. **Rejection handling** – how rejections are shared and replaced.
+6. **Data protection** – how personal data is stored and deleted.
+
+## Make it real
+A policy only matters if it is followed. Train the team, review monthly numbers and update the policy when new fraud patterns appear.
+
+## Use it in sales
+Attach the policy to bids. It sets you apart from competitors who promise quality without explaining it.
+
+## FAQ
+Q: Do I need certification?
+A: ISO 20252 exists for market research, but a clear documented process is a good start for small businesses.
+
+=== Open-Ended Answer Checks: Catching Gibberish and Copy-Paste
+cat: Data Quality & Fraud
+kw: open ended answers quality, gibberish survey responses, copy paste answers
+desc: Open-ended answers reveal low-quality respondents quickly. Learn simple manual and automatic checks.
+---
+Open-ended questions ("Why did you choose this brand?") are where poor respondents give themselves away.
+
+## Patterns to look for
+- Random letters: "asdfgh"
+- Single characters or "nothing" everywhere
+- The same answer copied across questions
+- Answers copied from the internet
+- Identical answers from different respondents
+
+## Manual review
+For small samples, read a few open ends per respondent. It is quick and very effective.
+
+## Automatic checks
+- Minimum length rules
+- Duplicate detection across respondents
+- Language detection
+
+## Fair handling
+Short answers are not always bad. Combine open-end checks with other signals before removing someone.
+
+## FAQ
+Q: Should vendors be told about open-end problems?
+A: Yes, with examples. It helps them clean their panels.
