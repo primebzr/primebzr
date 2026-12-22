@@ -403,6 +403,20 @@ function pb_migrate(mysqli $db, $out)
             $out("Removed old index $old.");
         }
     }
+    // E-mails typed on the sign-up form, so a half-finished sign-up can get one reminder.
+    $db->query('CREATE TABLE IF NOT EXISTS `signup_leads` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `email` varchar(190) NOT NULL,
+        `name` varchar(100) NOT NULL DEFAULT \'\',
+        `ip` varchar(64) NOT NULL DEFAULT \'\',
+        `created_at` int(11) NOT NULL,
+        `updated_at` int(11) NOT NULL,
+        `completed_at` int(11) NOT NULL DEFAULT 0,
+        `mailed_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_signup_email` (`email`),
+        KEY `idx_signup_due` (`completed_at`, `mailed_at`, `created_at`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     $db->query('CREATE TABLE IF NOT EXISTS `pb_cache` (
         `k` varchar(120) NOT NULL,
         `v` mediumtext NOT NULL,

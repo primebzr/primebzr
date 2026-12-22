@@ -145,7 +145,7 @@ $pbAppBase = app_base();
                     <?php else: ?>
                     <?php if ($refCode !== '' && setting('referral_enabled') === '1'): ?><input type="hidden" name="ref" value="<?= e($refCode) ?>"><div class="pb-note" style="margin-bottom:10px">🎁 You were invited by a <?= e($site) ?> user.</div><?php endif; ?>
                     <label class="pb-field"><span>Your name</span><input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Full name"></label>
-                    <label class="pb-field"><span>Work email</span><input type="email" name="email" required maxlength="190" autocomplete="email" placeholder="you@company.com"></label>
+                    <label class="pb-field"><span>Work email</span><input type="email" name="email" required maxlength="190" autocomplete="email" placeholder="you@company.com" value="<?= e(filter_var((string) ($_GET['email'] ?? ''), FILTER_VALIDATE_EMAIL) ?: '') ?>"></label>
                     <label class="pb-field"><span>Password</span>
                         <div class="pb-pass"><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters" id="regPass">
                             <button type="button" class="pb-eye" aria-label="Show password">Show</button></div>
@@ -153,7 +153,7 @@ $pbAppBase = app_base();
                     <label class="pb-field"><span>Confirm password</span><input type="password" name="confirm_password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Type it again"></label>
                     <input type="hidden" name="tz" class="js-tz"><input type="hidden" name="lang" class="js-lang">
                     <button type="submit" class="pb-btn"><span>Create free account</span></button>
-                    <p class="pb-terms">By creating an account you agree to the <a href="<?= e(main_url()) ?>/terms-and-conditions">Terms</a> and <a href="<?= e(main_url()) ?>/privacy-policy">Privacy Policy</a>.</p>
+                    <p class="pb-terms">By creating an account you agree to the <a href="<?= e(main_url()) ?>/terms-and-conditions">Terms</a> and <a href="<?= e(main_url()) ?>/privacy-policy">Privacy Policy</a>. If you stop half way, we may send one reminder to the e-mail you typed.</p>
                     <?php endif; ?>
                     <p class="pb-alt">Already have an account? <a href="<?= e($urls['login']) ?>" data-go="login">Log in</a></p>
                 </form>
@@ -281,6 +281,31 @@ $pbAppBase = app_base();
                 .catch(function () { msg.innerHTML = '<p class="alert alert-danger">Could not connect. Please check your internet and try again.</p>'; done(false); });
         });
     });
+
+    // Sign-up form: the e-mail is saved as soon as it is typed, so a sign-up left half way can get one reminder.
+    (function () {
+        var form = document.getElementById('p-register');
+        if (!form || !form.elements.email) { return; }
+        var last = '';
+        var save = function () {
+            var em = String(form.elements.email.value || '').trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em === last) { return; }
+            last = em;
+            fetch(form.getAttribute('data-token'), { credentials: 'same-origin', cache: 'no-store' })
+                .then(function (r) { return r.json(); })
+                .then(function (t) {
+                    var d = new FormData();
+                    d.set('email', em);
+                    d.set('name', form.elements.name ? form.elements.name.value : '');
+                    d.set('csrf_token', t.token);
+                    return fetch(<?= json_encode(main_url() . '/dashboard/login/signup-start.php') ?>, { method: 'POST', body: d, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-Token': t.token } });
+                })
+                .catch(function () {});
+        };
+        form.elements.email.addEventListener('change', save);
+        form.elements.email.addEventListener('blur', save);
+        if (form.elements.password) { form.elements.password.addEventListener('focus', save); }
+    })();
 
     show(<?= json_encode($authTab) ?>, false);
     document.documentElement.classList.add('ready');

@@ -654,7 +654,7 @@ function razorpay_activate($orderId, $paymentId)
     if (db_exec("UPDATE payments SET status = 1, payment_id = ? WHERE id = ? AND status = 5", 'si', [(string) $paymentId, (int) $pay['id']]) === 0) {
         return 0;
     }
-    $user = db_rows('SELECT id FROM loginadmin WHERE email = ?', 's', [$pay['email']]);
+    $user = db_rows('SELECT id, name FROM loginadmin WHERE email = ?', 's', [$pay['email']]);
     if (!$user) {
         return 0;
     }
@@ -663,8 +663,8 @@ function razorpay_activate($orderId, $paymentId)
     $exp = grant_plan($uid, $plan, plan_days_for($plan));
     log_activity('payment_online', 'Razorpay ' . $paymentId . ' · ' . fmt_money($pay['amount'], $pay['currency'] ?: 'INR'), $uid);
     referral_reward($uid);
-    pb_send_mail($pay['email'], 'Your ' . plan_names()[$plan] . ' plan is active',
-        '<p>Hi,</p><p>We received your online payment <b>' . e($paymentId) . '</b> of <b>' . e(fmt_money($pay['amount'], $pay['currency'] ?: 'INR')) . '</b>. Your <b>' . e(plan_names()[$plan]) . '</b> plan is active until <b>' . e(fmt_date($exp)) . '</b>.</p><p>Thank you for choosing ' . e(setting('site_name')) . '!</p>');
+    mail_context(['type' => 'payment', 'user_id' => $uid]);
+    pb_send_mail($pay['email'], 'Your ' . plan_names()[$plan] . ' plan is active', mail_plan_active_html($user[0]['name'] ?? '', $plan, $exp, (string) $paymentId));
     $admin = (string) (setting('payment_alert_email') ?: setting('login_alert_email'));
     if (filter_var($admin, FILTER_VALIDATE_EMAIL)) {
         pb_send_mail($admin, 'Online payment: ' . fmt_money($pay['amount'], $pay['currency'] ?: 'INR') . ' ' . ucfirst($plan) . ' from ' . $pay['email'],

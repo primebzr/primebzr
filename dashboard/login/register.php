@@ -73,6 +73,11 @@ $stmt->execute();
 $newId = (int) $stmt->insert_id;
 $stmt->close();
 log_activity('register', $email, $newId);
+// The sign-up was finished: no "you did not finish" reminder for this address.
+try {
+    db_exec('UPDATE signup_leads SET completed_at = ? WHERE email = ?', 'is', [time(), $email]);
+} catch (Throwable $e) {
+}
 $refCode = (string) ($_POST['ref'] ?? ($_COOKIE['pb_ref'] ?? ''));
 if ($refCode !== '' && $newId > 0) {
     referral_attach($newId, substr($refCode, 0, 16), $email);

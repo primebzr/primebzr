@@ -11,7 +11,11 @@
 function mail_types()
 {
     return [
+        'signup' => ['Unfinished sign-up', 'ri-user-add-line', 'warning'],
+        'welcome' => ['Welcome', 'ri-hand-heart-line', 'success'],
         'setup' => ['Setup reminder', 'ri-list-check-2', 'info'],
+        'upgrade' => ['Upgrade to Pro', 'ri-vip-crown-line', 'primary'],
+        'festival' => ['Festival greeting', 'ri-cake-2-line', 'danger'],
         'ending' => ['Plan ending soon', 'ri-time-line', 'warning'],
         'expired' => ['Plan ended', 'ri-calendar-close-line', 'danger'],
         'review' => ['Review request', 'ri-star-smile-line', 'success'],
@@ -32,16 +36,90 @@ function mail_types()
     ];
 }
 
-/** The automatic mails: type => [setting key, when it goes]. */
+/** The automatic mails: type => [setting key, who gets it, how often]. */
 function mail_auto_types()
 {
     return [
-        'setup' => ['mail_auto_setup', 'New accounts that have not added a vendor, created a project or assigned it yet: 1 day and 4 days after sign-up (accounts up to 14 days old).'],
-        'ending' => ['mail_auto_ending', 'Paid plan or free trial ends in 3 days or less: a reminder to renew.'],
-        'expired' => ['mail_auto_expired', 'Paid plan or trial ended in the last 3 days: the account is on Free now, with a renew button.'],
-        'review' => ['mail_auto_review', 'Active accounts (logged in within 30 days) at least 14 days old with at least one complete: asks for a Google review, once.'],
-        'referral' => ['mail_auto_referral', 'Active accounts at least 21 days old with a project: invites them to refer a friend, once. Only while the referral programme is on.'],
+        'signup' => ['mail_auto_signup', 'Someone typed their e-mail on the sign-up form but did not finish creating the account.', 'Once, about 1 hour later (only for the last 7 days).'],
+        'welcome' => ['mail_auto_welcome', 'Every new account: a short welcome with the first step.', 'Once, a few minutes after sign-up.'],
+        'setup' => ['mail_auto_setup', 'New accounts that have not added a vendor, created a project or assigned it yet.', 'At most 2 times: day 1 and day 4 after sign-up, only while setup is not done.'],
+        'upgrade' => ['mail_auto_upgrade', 'Free accounts at least 7 days old that use the product (have a project) but never paid: invites them to Pro.', 'Once per account.'],
+        'ending' => ['mail_auto_ending', 'Paid plan or free trial ends in 3 days or less: a reminder to renew.', 'Once each time a plan is about to end.'],
+        'expired' => ['mail_auto_expired', 'Paid plan or trial ended in the last 3 days: the account is on Free now.', 'Once each time a plan ends.'],
+        'review' => ['mail_auto_review', 'Active accounts at least 14 days old with at least one complete: asks for a Google review.', 'Once per account.'],
+        'referral' => ['mail_auto_referral', 'Active accounts at least 21 days old with a project: invites them to refer a friend. Only while the referral programme is on.', 'Once per account.'],
+        'festival' => ['mail_auto_festival', 'A short greeting to every active customer on festival days (dates below).', 'Once per festival, on the day, from 9 AM – about 10 mails a year.'],
     ];
+}
+
+/** Festivals: slug => [name, fixed month-day or '' (date changes every year), greeting line]. */
+function mail_festivals()
+{
+    return [
+        'new_year' => ['New Year', '01-01', 'Happy New Year! We wish you and your team a year full of new projects and smooth fieldwork.'],
+        'republic' => ['Republic Day', '01-26', 'Happy Republic Day! Warm wishes to you and your team.'],
+        'holi' => ['Holi', '', 'Happy Holi! May your year be as bright and colourful as the festival.'],
+        'eid' => ['Eid', '', 'Wishing you and your family peace, joy and success this Eid.', 'Eid Mubarak'],
+        'independence' => ['Independence Day', '08-15', 'Happy Independence Day! Warm wishes to you and your team.'],
+        'raksha' => ['Raksha Bandhan', '', 'Happy Raksha Bandhan! Warm wishes to you and your family.'],
+        'ganesh' => ['Ganesh Chaturthi', '', 'Happy Ganesh Chaturthi! May Bappa bring you good luck and new beginnings.'],
+        'dussehra' => ['Dussehra', '', 'Happy Dussehra! Wishing you success in everything you take on.'],
+        'diwali' => ['Diwali', '', 'Happy Diwali! May the festival of lights bring you and your team happiness and many good projects.'],
+        'christmas' => ['Christmas', '12-25', 'Wishing you a joyful Christmas with your family and team.', 'Merry Christmas'],
+    ];
+}
+
+/** Dates of the festivals whose day changes every year (set in Super Admin > Customer mails). */
+function mail_festival_saved()
+{
+    $saved = json_decode((string) setting('festival_dates'), true);
+    $defaults = ['holi' => '2027-03-22', 'eid' => '2027-03-10', 'raksha' => '2027-08-17', 'ganesh' => '2027-09-04', 'dussehra' => '2027-10-09', 'diwali' => '2027-10-29'];
+    return array_merge($defaults, is_array($saved) ? $saved : []);
+}
+
+/** Next date (Y-m-d, today counts) of a festival, or '' when no date is set. */
+function mail_festival_date($slug)
+{
+    $f = mail_festivals()[$slug] ?? null;
+    if (!$f) {
+        return '';
+    }
+    $today = date('Y-m-d');
+    if ($f[1] !== '') {
+        $d = date('Y') . '-' . $f[1];
+        return $d >= $today ? $d : (date('Y') + 1) . '-' . $f[1];
+    }
+    $d = (string) (mail_festival_saved()[$slug] ?? '');
+    return preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) ? $d : '';
+}
+
+/** The festival of today (after 9 AM), or ''. */
+function mail_festival_today()
+{
+    if ((int) date('G') < 9) {
+        return '';
+    }
+    foreach (array_keys(mail_festivals()) as $slug) {
+        if (mail_festival_date($slug) === date('Y-m-d')) {
+            return $slug;
+        }
+    }
+    return '';
+}
+
+/** The next festival (for previews). */
+function mail_festival_next()
+{
+    $best = '';
+    $bestDate = '9999-99-99';
+    foreach (array_keys(mail_festivals()) as $slug) {
+        $d = mail_festival_date($slug);
+        if ($d !== '' && $d < $bestDate) {
+            $best = $slug;
+            $bestDate = $d;
+        }
+    }
+    return $best;
 }
 
 /** Mails whose content must never be stored or sent again (one-time private links). */
@@ -167,7 +245,7 @@ function mail_has_paid($email)
     return (int) db_value('SELECT COUNT(*) FROM payments WHERE email = ? AND status = 1', 's', [(string) $email]) > 0;
 }
 
-/** Subject and HTML of an automatic mail for one account, or null if it does not apply. */
+/** Subject and HTML of an automatic mail for one account, or null if it does not apply. Kept to 2-3 short lines. */
 function mail_build($type, array $u)
 {
     $site = (string) setting('site_name');
@@ -175,30 +253,43 @@ function mail_build($type, array $u)
     $first = strtok(trim((string) $u['name']), ' ') ?: 'there';
     $hi = '<p>Hi ' . e($first) . ',</p>';
     $dash = main_url() . '/dashboard/';
-    $planName = plan_names()[strtolower((string) $u['plan'])] ?? 'Pro';
+    $planName = plan_names()[strtolower((string) ($u['plan'] ?? ''))] ?? 'Pro';
     switch ($type) {
+        case 'signup':
+            return ['Your ' . $site . ' account is almost ready',
+                mail_layout('You are one step away', $hi
+                    . '<p>You started creating your ' . e($site) . ' account but did not finish. It takes less than a minute and the Free plan needs no card.</p>'
+                    . '<p style="color:#6b7280;font-size:13px">Was this not you? Just ignore this mail – we will not write again.</p>',
+                    'Finish sign-up', main_url() . '/dashboard/register?email=' . rawurlencode((string) $u['email']), 0, false)];
+        case 'welcome':
+            return ['Welcome to ' . $site . ', ' . $first,
+                mail_layout('Welcome to ' . e($site) . '!', $hi
+                    . '<p>Your account is ready. Start by adding your first vendor, then create a project with your client\'s survey link – every complete, terminate and quota full is tracked for you.</p>'
+                    . '<p>Need help? Just reply to this mail.</p>',
+                    'Add my first vendor', $dash . 'add-vendor', $uid, true)];
         case 'setup':
             $usage = plan_usage($uid);
             $assigned = (int) db_value('SELECT COUNT(*) FROM redirecturl WHERE login_id = ?', 'i', [$uid]);
             $steps = [
-                ['Add your first vendor', $usage['vendors'] > 0, 'add-vendor'],
-                ['Create a project with a survey link', $usage['projects'] > 0, 'add-project'],
-                ['Assign the project to a vendor', $assigned > 0, 'all-projects'],
+                ['add your first vendor', $usage['vendors'] > 0, 'add-vendor', 'Add a vendor'],
+                ['create a project with a survey link', $usage['projects'] > 0, 'add-project', 'Create a project'],
+                ['assign your project to a vendor', $assigned > 0, 'all-projects', 'Assign it'],
             ];
-            $left = array_filter($steps, function ($s) { return !$s[1]; });
+            $left = array_values(array_filter($steps, function ($s) { return !$s[1]; }));
             if (!$left) {
                 return null;
             }
-            $list = '';
-            foreach ($steps as $s) {
-                $list .= '<li style="margin:4px 0">' . ($s[1] ? '<s style="color:#6b7280">' . e($s[0]) . '</s> ✅' : '<a href="' . e($dash . $s[2]) . '" style="color:#0057fc">' . e($s[0]) . '</a>') . '</li>';
-            }
-            return ['Your ' . $site . ' account is ready – ' . count($left) . ' quick step' . (count($left) > 1 ? 's' : '') . ' left',
-                mail_layout('Finish setting up in about 10 minutes', $hi
-                    . '<p>Thanks for creating your ' . e($site) . ' account. You are a few steps away from tracking every complete, terminate and quota full in one place:</p>'
-                    . '<ol style="padding-left:20px">' . $list . '</ol>'
-                    . '<p>Stuck somewhere? Just reply to this mail and we will help you set it up.</p>',
-                    'Open my dashboard', $dash, $uid, true)];
+            return ['Next step in ' . $site . ': ' . $left[0][0],
+                mail_layout('Just ' . count($left) . ' step' . (count($left) > 1 ? 's' : '') . ' left', $hi
+                    . '<p>Your next step is to <b>' . e($left[0][0]) . '</b>. It takes about 2 minutes.</p>'
+                    . '<p>Stuck? Reply to this mail and we will help you set it up.</p>',
+                    $left[0][3], $dash . $left[0][2], $uid, true)];
+        case 'upgrade':
+            return ['Get more out of ' . $site . ' with Pro',
+                mail_layout('Ready for Pro?', $hi
+                    . '<p>You are on the Free plan. Pro gives you higher limits plus fraud shield, vendor scorecard, client links and alerts.</p>'
+                    . '<p>See the plans and pick what fits your team.</p>',
+                    'See Pro plans', $dash . 'billing', $uid, true)];
         case 'ending':
             $days = max(0, (int) ceil(((int) $u['plan_expires'] - time()) / 86400));
             $trial = !mail_has_paid($u['email']);
@@ -206,28 +297,25 @@ function mail_build($type, array $u)
             $what = $trial ? 'free ' . $planName . ' trial' : $planName . ' plan';
             return ['Your ' . $what . ' ends ' . $when,
                 mail_layout('Your ' . e($what) . ' ends ' . e($when), $hi
-                    . '<p>Your ' . e($site) . ' ' . e($what) . ' ends on <b>' . e(fmt_date((int) $u['plan_expires'])) . '</b>.</p>'
-                    . '<p>After that your account moves to the Free plan. Nothing is deleted and live surveys keep running, but Free limits apply to new projects, vendors and partners.</p>'
+                    . '<p>Your ' . e($what) . ' ends on <b>' . e(fmt_date((int) $u['plan_expires'])) . '</b>. After that the account moves to Free – nothing is deleted, but Free limits apply.</p>'
                     . '<p>' . ($trial ? 'Choose a plan to keep everything you use today.' : 'Renew now to keep your plan without a break.') . '</p>',
                     $trial ? 'Choose a plan' : 'Renew my plan', $dash . 'billing', $uid, false)];
         case 'expired':
             $trial = !mail_has_paid($u['email']);
             $what = $trial ? 'free ' . $planName . ' trial' : $planName . ' plan';
-            return ['Your ' . $what . ' has ended – you are on Free now',
+            return ['Your ' . $what . ' has ended',
                 mail_layout('Your ' . e($what) . ' has ended', $hi
-                    . '<p>Your ' . e($site) . ' ' . e($what) . ' ended on <b>' . e(fmt_date((int) $u['plan_expires'])) . '</b>, so the account is on the Free plan now.</p>'
-                    . '<p>Your projects, vendors and reports are all still there and live surveys keep running. Upgrade any time to get your limits back.</p>',
+                    . '<p>Your account is on the Free plan now. Your projects, vendors and reports are all still there and live surveys keep running.</p>'
+                    . '<p>Upgrade any time to get your limits back.</p>',
                     $trial ? 'See plans' : 'Renew my plan', $dash . 'billing', $uid, false)];
         case 'review':
             $url = trim((string) setting('google_review_url'));
             if ($url === '') {
                 return null;
             }
-            $completes = (int) db_value('SELECT COUNT(*) FROM assign WHERE login_id = ? AND result = 1', 'i', [$uid]);
             return ['Quick favour: how is ' . $site . ' working for you?',
                 mail_layout('Could you spare one minute?', $hi
-                    . '<p>You have been using ' . e($site) . ' for a while' . ($completes > 0 ? ' and tracked <b>' . number_format($completes) . ' completes</b> with it' : '') . '. Thank you!</p>'
-                    . '<p>If it makes your survey work easier, a short Google review would help other panel and research teams find us. It takes about a minute.</p>'
+                    . '<p>If ' . e($site) . ' makes your survey work easier, a short Google review would help other research teams find us.</p>'
                     . '<p>Something not working well? Reply to this mail instead – we read every message.</p>',
                     'Write a Google review', $url, $uid, true)];
         case 'referral':
@@ -235,15 +323,35 @@ function mail_build($type, array $u)
                 return null;
             }
             $days = (int) setting('referral_days');
-            $link = referral_link($uid);
             return ['Know another survey team? Get ' . $days . ' days of Pro free',
                 mail_layout('Share ' . e($site) . ', get ' . $days . ' days of Pro', $hi
-                    . '<p>Know a panel company, fieldwork team or researcher who still tracks surveys in spreadsheets? Send them your invite link.</p>'
-                    . '<p>When an account you invited makes its first payment, you get <b>' . $days . ' days of Pro</b> free.</p>'
-                    . '<p style="background:#f3f6fb;border-radius:8px;padding:10px 12px;word-break:break-all">Your link: <a href="' . e($link) . '" style="color:#0057fc">' . e($link) . '</a></p>',
-                    'See my invites', $dash . 'referrals', $uid, true)];
+                    . '<p>Send your invite link to a panel company or research team. When they make their first payment, you get <b>' . $days . ' days of Pro</b> free.</p>',
+                    'Get my invite link', $dash . 'referrals', $uid, true)];
+        case 'festival':
+            $slug = (string) ($u['festival'] ?? '') ?: (mail_festival_today() ?: mail_festival_next());
+            $f = mail_festivals()[$slug] ?? null;
+            if (!$f) {
+                return null;
+            }
+            $title = $f[3] ?? 'Happy ' . $f[0];
+            return [$title . ' from ' . $site,
+                mail_layout(e($title) . '!', $hi
+                    . '<p>' . e($f[2]) . '</p>'
+                    . '<p>Thank you for being with ' . e($site) . '.</p>',
+                    '', '', $uid, true)];
     }
     return null;
+}
+
+/** Mail sent when a payment is approved or paid online (plan is active). */
+function mail_plan_active_html($name, $plan, $expires, $paymentId)
+{
+    $first = strtok(trim((string) $name), ' ') ?: 'there';
+    $planName = plan_names()[$plan] ?? ucfirst((string) $plan);
+    return mail_layout('Your ' . e($planName) . ' plan is active', '<p>Hi ' . e($first) . ',</p>'
+        . '<p>Thank you! We received your payment' . ($paymentId !== '' ? ' <b>' . e($paymentId) . '</b>' : '') . '. Your <b>' . e($planName) . '</b> plan is active until <b>' . e(fmt_date((int) $expires)) . '</b>.</p>'
+        . '<p>Questions about your plan or invoice? Just reply to this mail.</p>',
+        'Open my dashboard', main_url() . '/dashboard/', 0, false);
 }
 
 /* ---------------------------- Automatic mails ---------------------------- */
@@ -259,6 +367,23 @@ function mail_due($type, $limit = 50)
         return (int) db_value('SELECT COUNT(*) FROM alert_log WHERE user_id = ? AND akey = ?', 'is', [(int) $uid, $key]) > 0;
     };
     switch ($type) {
+        case 'signup':
+            // Sign-up forms left half way: no account with that e-mail, started 1 hour to 7 days ago, never mailed.
+            $rows = db_rows("SELECT s.id lead_id, 0 id, s.name, s.email, 'free' plan, 0 plan_expires, s.created_at joined, 0 last_login FROM signup_leads s
+                WHERE s.completed_at = 0 AND s.mailed_at = 0 AND s.created_at BETWEEN ? AND ?
+                AND NOT EXISTS (SELECT 1 FROM loginadmin l WHERE l.email = s.email) ORDER BY s.id LIMIT 200", 'ii', [$now - 7 * 86400, $now - 3600]);
+            foreach ($rows as $u) {
+                $out[] = [$u, 'signup:' . (int) $u['lead_id']];
+            }
+            break;
+        case 'welcome':
+            $rows = db_rows($base . ' AND CAST(timestamp AS UNSIGNED) BETWEEN ? AND ? ORDER BY id', 'ii', [$now - 2 * 86400, $now - 300]);
+            foreach ($rows as $u) {
+                if (!$sent($u['id'], 'mail:welcome')) {
+                    $out[] = [$u, 'mail:welcome'];
+                }
+            }
+            break;
         case 'setup':
             $rows = db_rows($base . ' AND CAST(timestamp AS UNSIGNED) BETWEEN ? AND ?
                 AND (NOT EXISTS (SELECT 1 FROM vendors v WHERE v.login_id = loginadmin.id) OR NOT EXISTS (SELECT 1 FROM project p WHERE p.login_id = loginadmin.id)
@@ -273,6 +398,17 @@ function mail_due($type, $limit = 50)
                         continue;
                     }
                     $out[] = [$u, $key];
+                }
+            }
+            break;
+        case 'upgrade':
+            // On Free (or a plan that ended over a week ago), 7+ days old, active in the last 30 days, uses the product, never paid.
+            $rows = db_rows($base . " AND (plan = 'free' OR plan = '' OR plan_expires < ?) AND CAST(timestamp AS UNSIGNED) <= ? AND last_login >= ?
+                AND EXISTS (SELECT 1 FROM project p WHERE p.login_id = loginadmin.id)
+                AND NOT EXISTS (SELECT 1 FROM payments y WHERE y.email = loginadmin.email AND y.status = 1) ORDER BY id", 'iii', [$now - 7 * 86400, $now - 7 * 86400, $now - 30 * 86400]);
+            foreach ($rows as $u) {
+                if (!$sent($u['id'], 'mail:upgrade') && mail_tips_on($u['id'])) {
+                    $out[] = [$u, 'mail:upgrade'];
                 }
             }
             break;
@@ -315,6 +451,21 @@ function mail_due($type, $limit = 50)
                 }
             }
             break;
+        case 'festival':
+            $slug = mail_festival_today();
+            if ($slug === '') {
+                break;
+            }
+            $key = 'mail:fest:' . $slug . ':' . date('Y');
+            // Customers who logged in within the last 180 days (or joined recently).
+            $rows = db_rows($base . ' AND (last_login >= ? OR CAST(timestamp AS UNSIGNED) >= ?) ORDER BY id', 'ii', [$now - 180 * 86400, $now - 180 * 86400]);
+            foreach ($rows as $u) {
+                if (!$sent($u['id'], $key) && mail_tips_on($u['id'])) {
+                    $u['festival'] = $slug;
+                    $out[] = [$u, $key];
+                }
+            }
+            break;
     }
     return array_slice($out, 0, $limit);
 }
@@ -341,6 +492,14 @@ function mail_auto_run($max = 20, $only = '')
         foreach (mail_due($type, $max - $sent) as $d) {
             if ($sent >= $max) {
                 break 2;
+            }
+            if ($type === 'signup') {
+                // No account yet: the sign-up row itself remembers that it was mailed.
+                if (db_exec('UPDATE signup_leads SET mailed_at = ? WHERE id = ? AND mailed_at = 0', 'ii', [time(), (int) $d[0]['lead_id']]) > 0) {
+                    mail_send_to_user($type, $d[0]);
+                    $sent++;
+                }
+                continue;
             }
             if (alert_once((int) $d[0]['id'], $d[1])) {
                 mail_send_to_user($type, $d[0]);

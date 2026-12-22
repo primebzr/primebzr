@@ -78,6 +78,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
         $url = trim((string) ($_POST['google_review_url'] ?? ''));
         setting_save('google_review_url', preg_match('#^https://#i', $url) ? $url : '');
+        $fest = mail_festival_saved();
+        foreach ((array) ($_POST['fest'] ?? []) as $slug => $d) {
+            if (isset(mail_festivals()[$slug]) && mail_festivals()[$slug][1] === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)) {
+                $fest[$slug] = (string) $d;
+            }
+        }
+        setting_save('festival_dates', json_encode($fest));
         log_activity('mail_auto_settings');
         flash('success', 'Automatic mails saved.');
     } elseif ($act === 'run_auto') {
@@ -88,7 +95,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $t = input($_POST, 'type', 20);
         $email = trim((string) ($_POST['email'] ?? ''));
         $u = db_rows("SELECT id, name, email, plan, plan_expires, CAST(timestamp AS UNSIGNED) AS joined, last_login FROM loginadmin WHERE email = ? AND role = 2 LIMIT 1", 's', [$email]);
-        if (!isset($auto[$t]) || !$u) {
+        if (!isset($auto[$t]) || $t === 'signup' || !$u) {
             flash('error', 'No customer with that e-mail.');
         } else {
             $ok = mail_send_to_user($t, $u[0], $me);
@@ -284,7 +291,20 @@ include __DIR__ . '/../header.php';
                             <h5 class="mb-0 fs-15"><?= $badge($t) ?></h5>
                             <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" name="on[<?= e($t) ?>]" value="1" id="mail-on-<?= e($t) ?>" <?= $on ? 'checked' : '' ?>><label class="form-check-label small" for="mail-on-<?= e($t) ?>"><?= $on ? 'On' : 'Off' ?></label></div>
                         </div>
-                        <p class="small text-muted mb-2"><?= e($info[1]) ?></p>
+                        <p class="small text-muted mb-1"><?= e($info[1]) ?></p>
+                        <p class="small mb-2"><i class="ri-repeat-line text-primary"></i> <b>How often:</b> <?= e($info[2]) ?></p>
+                        <?php if ($t === 'festival'): ?>
+                            <div class="small mb-2">
+                                <?php foreach (mail_festivals() as $slug => $fv): $fd = mail_festival_date($slug); ?>
+                                <div class="d-flex align-items-center justify-content-between gap-2 py-1 border-bottom">
+                                    <span><?= e($fv[0]) ?></span>
+                                    <?php if ($fv[1] !== ''): ?><span class="text-muted"><?= e(date('d M Y', strtotime($fd))) ?></span>
+                                    <?php else: ?><input type="date" name="fest[<?= e($slug) ?>]" value="<?= e($fd) ?>" class="form-control form-control-sm<?= $fd !== '' && $fd < date('Y-m-d') ? ' is-invalid' : '' ?>" style="max-width:150px" title="<?= $fd !== '' && $fd < date('Y-m-d') ? 'This date has passed: set next year\'s date' : 'Date changes every year' ?>"><?php endif; ?>
+                                </div>
+                                <?php endforeach; ?>
+                                <div class="text-muted mt-1">Holi, Eid, Raksha Bandhan, Ganesh Chaturthi, Dussehra and Diwali move every year: please check these dates once a year (red = date has passed).</div>
+                            </div>
+                        <?php endif; ?>
                         <?php if ($t === 'review'): ?>
                             <label class="form-label small mb-1">Google review link</label>
                             <input type="url" name="google_review_url" class="form-control form-control-sm mb-2" value="<?= e(setting('google_review_url')) ?>" placeholder="https://g.page/r/.../review">
@@ -306,7 +326,7 @@ include __DIR__ . '/../header.php';
             <input type="hidden" name="type" value="">
             <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
                 <button class="btn btn-primary"><i class="ri-save-3-line"></i> Save</button>
-                <span class="small text-muted">Switched-on mails go out by themselves (checked every 5 minutes, each customer gets each mail once). Setup, review and referral mails carry a "Stop these mails" link.</span>
+                <span class="small text-muted">Switched-on mails go out by themselves: the site checks every 5 minutes and sends at most 10 per check. How often each one goes is written on its card. Tips, offers and greetings carry a "Stop these mails" link.</span>
             </div>
         </form>
 
@@ -315,8 +335,8 @@ include __DIR__ . '/../header.php';
             <p class="small text-muted">For example the renew reminder after a call, or the review request to a happy customer. It goes even if they got it before.</p>
             <form method="post" class="row g-2 align-items-end">
                 <input type="hidden" name="action" value="auto_one">
-                <div class="col-md-4"><label class="form-label small mb-1">Mail</label><select name="type" class="form-select"><?php foreach ($auto as $t => $info): ?><option value="<?= e($t) ?>"><?= e($types[$t][0]) ?></option><?php endforeach; ?></select></div>
-                <div class="col-md-5"><label class="form-label small mb-1">Customer e-mail</label><input type="email" name="email" class="form-control" list="pb-mail-customers" required placeholder="name@company.com"></div>
+                <div class="col-md-4"><label class="form-label small mb-1">Mail</label><select name="type" class="form-select"><?php foreach ($auto as $t => $info): if ($t === 'signup') { continue; } ?><option value="<?= e($t) ?>"><?= e($types[$t][0]) ?></option><?php endforeach; ?></select></div>
+                <div class="col-md-5"><label class="form-label small mb-1">Customer</label><select name="email" class="form-select" data-search required><option value="">Pick a customer…</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select></div>
                 <div class="col-md-3"><button class="btn btn-success w-100"><i class="ri-send-plane-line"></i> Send</button></div>
             </form>
         </div></div>
@@ -342,8 +362,8 @@ include __DIR__ . '/../header.php';
                                 </select>
                             </div>
                             <div class="col-12" id="pb-mail-one"<?= $draft['audience'] === 'one' ? '' : ' hidden' ?>>
-                                <label class="form-label small mb-1">Customer e-mail</label>
-                                <input type="email" name="email" class="form-control" list="pb-mail-customers" value="<?= e($draft['email']) ?>" placeholder="name@company.com">
+                                <label class="form-label small mb-1">Customer</label>
+                                <select name="email" class="form-select" data-search><option value="">Pick a customer…</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"<?= $draft['email'] === $cu['email'] ? ' selected' : '' ?>><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select>
                             </div>
                         </div>
                         <label class="form-label small mb-1">Subject</label>
@@ -378,7 +398,6 @@ include __DIR__ . '/../header.php';
         </div>
         <?php endif; ?>
 
-        <datalist id="pb-mail-customers"><?php foreach ($customers as $c): ?><option value="<?= e($c['email']) ?>"><?= e($c['name']) ?></option><?php endforeach; ?></datalist>
     </div>
 </div>
 

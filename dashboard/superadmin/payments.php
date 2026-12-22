@@ -41,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         safe_redirect($self);
     }
     $pay = $pay[0];
-    $user = db_rows('SELECT id FROM loginadmin WHERE email = ?', 's', [$pay['email']]);
+    $user = db_rows('SELECT id, name FROM loginadmin WHERE email = ?', 's', [$pay['email']]);
     $uid = $user ? (int) $user[0]['id'] : 0;
     if ($action === 'approve') {
         if (!$uid) {
@@ -53,8 +53,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $conn->query('UPDATE payments SET status = 1 WHERE id = ' . $pid);
         log_activity('payment_approved', $pay['payment_id'] . ' · ' . fmt_money($pay['amount'], $pay['currency'] ?: 'INR'), $uid);
         referral_reward($uid);
-        pb_send_mail($pay['email'], 'Your ' . plan_names()[$plan] . ' plan is active',
-            '<p>Hi,</p><p>We received your payment <b>' . e($pay['payment_id']) . '</b>. Your <b>' . e(plan_names()[$plan]) . '</b> plan is active until <b>' . fmt_date($exp) . '</b>.</p><p>Thank you for choosing ' . e(setting('site_name')) . '!</p>');
+        mail_context(['type' => 'payment', 'user_id' => $uid]);
+        pb_send_mail($pay['email'], 'Your ' . plan_names()[$plan] . ' plan is active', mail_plan_active_html($user[0]['name'] ?? '', $plan, $exp, (string) $pay['payment_id']));
         flash('success', 'Payment approved. ' . plan_names()[$plan] . ' active till ' . fmt_date($exp) . '.');
     } elseif ($action === 'reject') {
         $conn->query('UPDATE payments SET status = 2 WHERE id = ' . $pid);
