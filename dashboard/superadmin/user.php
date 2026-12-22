@@ -33,12 +33,16 @@ if (!$isSa) {
     <div class="container-fluid">
         <?php ui_title($u['name'], $u['email'] . ' · joined ' . ($u['timestamp'] ? fmt_date($u['timestamp']) : $u['created_at']) . ' · last login ' . time_ago($u['last_login']) . ($u['last_ip'] ? ' from ' . $u['last_ip'] : ''), $actions); ?>
 
+        <?php if ($isSa): ?>
+        <div class="alert alert-info small">This is a Super Admin account. It runs the platform and does not use plans, projects or leads, so only account details and activity are shown.</div>
+        <?php else: ?>
         <div class="row">
             <div class="col-6 col-xl-3"><?php ui_kpi('Total leads', $totals['leads'], 'ri-line-chart-line', 'primary'); ?></div>
             <div class="col-6 col-xl-3"><?php ui_kpi('Completes', $totals['completes'], 'ri-checkbox-circle-line', 'success'); ?></div>
             <div class="col-6 col-xl-3"><?php ui_kpi('Quota full', $totals['quotafull'], 'ri-error-warning-line', 'warning'); ?></div>
             <div class="col-6 col-xl-3"><?php ui_kpi('Terminates', $totals['terminates'], 'ri-close-circle-line', 'danger'); ?></div>
         </div>
+        <?php endif; ?>
 
         <div class="row">
             <div class="col-xl-5">
@@ -60,17 +64,23 @@ if (!$isSa) {
                                     <option value="1" <?= $isSa ? 'selected' : '' ?>>Super Admin</option>
                                 </select></div>
                             <div class="col-6"><label class="form-label">New password</label><input name="password" class="form-control" placeholder="Leave empty to keep" autocomplete="new-password"></div>
+                            <?php if ($isSa): ?>
+                            <input type="hidden" name="plan" value="<?= e($u['plan']) ?>">
+                            <input type="hidden" name="plan_expires" value="<?= (int) $u['plan_expires'] > 0 ? date('Y-m-d', (int) $u['plan_expires']) : '' ?>">
+                            <?php else: ?>
                             <div class="col-6"><label class="form-label">Plan</label>
                                 <select name="plan" class="form-select">
                                     <?php foreach (plan_names() as $k => $v): ?><option value="<?= $k ?>" <?= $u['plan'] === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach; ?>
                                 </select></div>
                             <div class="col-6"><label class="form-label">Plan valid till</label>
                                 <input type="date" name="plan_expires" value="<?= (int) $u['plan_expires'] > 0 ? date('Y-m-d', (int) $u['plan_expires']) : date('Y-m-d', strtotime('+30 days')) ?>" class="form-control"></div>
+                            <?php endif; ?>
                             <div class="col-12"><button class="btn btn-primary w-100"><i class="ri-save-3-line"></i> Save changes</button></div>
                         </form>
                     </div>
                 </div>
 
+                <?php if (!$isSa): ?>
                 <div class="card">
                     <div class="card-header"><h5 class="card-title mb-0">Plan usage · <?= e(plan_names()[$plan]) ?></h5></div>
                     <div class="card-body">
@@ -84,6 +94,7 @@ if (!$isSa) {
                         <div class="small text-muted">Export: <?= (int) $limits['export'] === 1 ? 'allowed' : 'not on this plan' ?></div>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <?php if ($id !== current_user_id()): ?>
                 <div class="card border-danger">
@@ -112,6 +123,7 @@ if (!$isSa) {
             </div>
 
             <div class="col-xl-7">
+                <?php if (!$isSa): ?>
                 <?php ui_chart('userLeads', 'Leads in the last 30 days', [
                     'chart' => ['type' => 'bar', 'stacked' => true], 'series' => $chart['series'], 'colors' => $chart['colors'],
                     'xaxis' => ['categories' => $chart['labels'], 'tickAmount' => 10], 'dataLabels' => ['enabled' => false],
@@ -168,6 +180,7 @@ if (!$isSa) {
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <div class="card">
                     <div class="card-header d-flex align-items-center"><h5 class="card-title mb-0 flex-grow-1">Recent activity</h5>

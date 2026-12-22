@@ -40,7 +40,7 @@ function setting_defaults()
         'smtp_pass'            => '',
         'smtp_secure'          => 'tls',
         'login_alert_enabled'  => '1',
-        'login_alert_email'    => 'mrbarthwalji103@gmail.com',
+        'login_alert_email'    => 'primebzr@gmail.com',
         'payment_alert_email'  => (string) app_config('admin_email', ''),
         'announcement'         => '',
         'announcement_type'    => 'info',
