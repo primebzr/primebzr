@@ -1,0 +1,365 @@
+=== Test Completes: Keeping Them Out of Your Final Counts
+cat: Survey Operations
+kw: test completes survey, remove test data, survey link testing data, clean test respondents
+desc: Every link test creates test records. How to mark and remove them so final counts and invoices stay correct.
+date: 2027-03-05
+---
+Before launch, your team and the client test the survey many times. Each test can create an entry or a complete. If they are not removed, counts and invoices will be wrong.
+
+## Why it matters
+- Test completes can count towards quotas and close groups too early.
+- Vendors may be credited with completes they did not send.
+- Clients notice test data in the final file.
+
+## Simple habits
+1. Use clear test IDs, such as "TEST1", "TEST2".
+2. Test before vendors receive their links.
+3. Write down how many tests were done and by whom.
+4. Remove or mark tests before going live, and check again at close.
+
+## Tell the client
+Ask the client to clear test data on their survey too, so both sides start from zero.
+
+## FAQ
+Q: Can I test after launch?
+A: Yes, but use test IDs and remove the records afterwards.
+Q: Who is responsible for removing test data?
+A: Agree it clearly. Usually each side cleans its own system.
+
+=== Pilot Testing a Questionnaire Before Fieldwork
+cat: Survey Design
+kw: pilot test questionnaire, pretest survey, questionnaire testing, survey pilot study
+desc: A small pilot finds confusing questions before they cost money. How to run a quick pilot that actually helps.
+date: 2027-03-06
+---
+A pilot is a small test of the questionnaire with real people before full fieldwork. It is different from a soft launch: the goal is to improve the questions, not just check the link.
+
+## What a pilot finds
+- Questions people misunderstand.
+- Answer lists with missing options.
+- Sections that take too long.
+- Routing that sends people to the wrong place.
+
+## How to run one
+1. Ask 5 to 20 people from the target audience to take the survey.
+2. Watch the timing and drop-off points.
+3. Read open answers for confusion.
+4. If possible, ask a few people what they found unclear.
+
+## After the pilot
+Fix the problems, update the length estimate and share the changes with the client.
+
+## FAQ
+Q: Is a pilot always needed?
+A: For new or complex questionnaires, it is worth it. For repeated trackers, usually not.
+Q: Do pilot answers count as completes?
+A: Usually not, because the questionnaire changes afterwards.
+
+=== Online vs Face-to-Face Surveys in India: When Each Works Best
+cat: Market Research Basics
+kw: online vs face to face survey india, offline survey india, rural survey research, online panel india coverage
+desc: Online surveys are fast, but they do not reach everyone. When online works well in India and when face-to-face is still needed.
+date: 2027-03-07
+---
+Online surveys have grown quickly in India, but the country is diverse. Choosing the right method decides whether the results represent the people the client cares about.
+
+## Where online works well
+- Urban consumers who use smartphones regularly.
+- Professionals and business decision makers.
+- Quick studies with simple questions.
+
+## Where face-to-face still matters
+- Rural audiences with limited internet use.
+- Older people and those less comfortable with apps.
+- Studies needing product trials or long explanations.
+
+## Mixed methods
+Many studies combine both: online for urban groups and face-to-face for others. The two parts must use the same questions and be compared carefully.
+
+## Questions to ask the client
+1. Who exactly is the target audience?
+2. Does the audience use the internet regularly?
+3. Is speed or coverage more important?
+
+## FAQ
+Q: Is online always cheaper?
+A: Usually, but not if the audience is hard to reach online.
+Q: Can phone surveys help?
+A: Yes. Phone interviews reach people who do not answer online surveys.
+
+=== B2B Survey Quality: Checking That Respondents Are Who They Say
+cat: Data Quality & Fraud
+kw: b2b survey fraud, verify job title survey, b2b respondent quality, it decision maker survey quality
+desc: B2B surveys pay more, which attracts fake respondents. Practical checks to confirm job roles and company details.
+date: 2027-03-08
+---
+B2B respondents earn higher incentives, so some people pretend to be managers or IT decision makers. A few checks catch most of them.
+
+## Warning signs
+- Claims to hold many senior roles at once.
+- Company size and role that do not fit together.
+- Fast completes on long, technical surveys.
+- Vague open answers about their work.
+
+## Practical checks
+1. **Knowledge questions:** ask something a real professional would know.
+2. **Consistency checks:** ask about company size or industry twice in different ways.
+3. **Open questions about their job:** real people describe it naturally.
+4. **Source review:** compare quality across vendors.
+
+## Work with good vendors
+Specialist B2B panels often verify members when they join. Ask vendors how they check identities.
+
+## FAQ
+Q: Should B2B incentives be lower to reduce fraud?
+A: No. Fair incentives attract real professionals. Use checks instead.
+Q: How many checks are too many?
+A: Two or three well-placed checks are enough for most surveys.
+
+=== Building a Bench of Backup Vendors
+cat: Vendor Management
+kw: backup survey vendors, vendor redundancy, sample supply risk, alternative sample vendors
+desc: When your main vendor cannot deliver, a ready backup saves the project. How to build and keep a reliable bench.
+date: 2027-03-09
+---
+Every vendor has slow weeks. If your projects depend on one or two sources, a single problem can miss a deadline. A bench of backup vendors protects you.
+
+## What a backup vendor is
+A vendor you have already onboarded and tested, who can start quickly when needed.
+
+## Building the bench
+1. Identify your key countries and audiences.
+2. Onboard at least one backup for each.
+3. Give them small projects so the relationship stays active.
+
+## Keep them ready
+- Keep their links, rates and contacts up to date.
+- Share feedback on their projects.
+- Pay them on time, even for small jobs.
+
+## When to call on them
+- A main vendor runs out of feasible respondents.
+- Quality problems force you to pause a source.
+- A deadline moves earlier.
+
+## FAQ
+Q: Will backup vendors accept occasional work?
+A: Many do, especially if you pay reliably and communicate well.
+Q: How do I compare backups with my main vendors?
+A: Use the same scorecard numbers for every vendor.
+
+=== Double Opt-In: Why Panel Sign-Up Quality Matters
+cat: Panel & Sampling
+kw: double opt in panel, panel registration quality, panel sign up verification, survey panel recruitment quality
+desc: The quality of a panel starts at sign-up. How double opt-in and simple checks keep fake members out.
+date: 2027-03-10
+---
+Many quality problems begin the moment someone joins a panel. Checking new members carefully is easier than cleaning bad data later.
+
+## What double opt-in means
+A new member signs up and then confirms through a link sent to their e-mail or phone. This proves the contact details are real and the person agreed to join.
+
+## Other sign-up checks
+- Limit sign-ups from the same device or network.
+- Check that the location matches the country of the panel.
+- Ask a few profile questions and look for impossible combinations.
+
+## Welcome new members properly
+Explain how surveys and rewards work. Members who understand the rules give better data.
+
+## Watch the first surveys
+A new member's first few surveys show a lot. Review their quality before inviting them to valuable studies.
+
+## FAQ
+Q: Does double opt-in reduce sign-ups?
+A: Slightly, but the members you keep are real.
+Q: Is double opt-in required by law?
+A: Consent rules vary by country. Clear consent is always good practice.
+
+=== Hiring Interns for Survey Operations
+cat: Careers & Skills
+kw: market research internship, hire interns fieldwork, survey operations intern, research ops training
+desc: Interns can help a busy fieldwork team and become future hires. How to plan an internship that works for both sides.
+date: 2027-03-11
+---
+A good internship gives students real experience and gives your team useful help. It needs a little planning.
+
+## Good intern tasks
+- Testing survey links before launch.
+- Preparing daily field reports.
+- Updating vendor contact lists.
+- Checking open answers for quality.
+
+## Tasks to avoid at first
+- Talking to clients alone.
+- Changing live project settings.
+- Approving vendor payments.
+
+## Give limited access
+Give interns their own login with view-only or limited permissions. Never share a manager's password.
+
+## Teach, then check
+Explain the basics in the first week, then review their work daily until they are confident.
+
+## FAQ
+Q: How long should an internship last?
+A: Two to six months is common.
+Q: Can interns become full-time staff?
+A: Yes. Many good project managers start as interns.
+
+=== Finding Problems Fast With Leads Filters in PrimeBzr
+cat: PrimeBzr Guides
+kw: primebzr leads filters, find respondent id, survey leads report filters, check reconciliation list
+desc: The leads report shows every respondent. How to use its filters to find a respondent, a problem vendor or a bad day in seconds.
+date: 2027-03-12
+image: screens/mobile-filters.webp
+---
+When something looks wrong, the answer is usually in the leads report. Its filters help you find it quickly.
+
+## Click a result tile
+The report shows tiles for each result, such as completes and terminates. Click a tile to see only those leads.
+
+## Filter by date, project or vendor
+Choose today, 7 days, 30 days, this month or any range. Add a project or vendor to narrow it down. Only the table reloads, so your place on the page stays.
+
+## Find any respondent
+Search by respondent ID or IP address. You can also paste many IDs at once, which is useful for checking a client's reconciliation list.
+
+## On a phone
+Every lead becomes a compact card with the same details as on a laptop.
+
+## Export when needed
+Export to CSV for up to 92 days at a time. The [pricing page](/pricing) shows which plans include export.
+
+See [live reports](/features/live-reports) for more.
+
+## FAQ
+Q: Can I see only one vendor's terminates?
+A: Yes. Choose the vendor and click the terminate tile.
+Q: Why is export limited to 92 days?
+A: It keeps each file fast to build and easy to open.
+
+=== Tracking a Budget for Each Survey Project
+cat: Growth & Business
+kw: survey project budget, fieldwork cost tracking, project margin tracking, research project budgeting
+desc: A simple project budget shows early when a project is losing money. What to track and when to act.
+date: 2027-03-13
+image: screens/desktop-profit.webp
+---
+Many projects lose money quietly: extra vendors at higher prices, more rejections than expected, or a longer survey. A simple budget catches this early.
+
+## What to include
+- **Income:** client CPI times the completes agreed.
+- **Sample cost:** vendor CPI times the completes each vendor delivers.
+- **Other costs:** translation, incentives, extra work.
+- **Expected margin:** income minus costs.
+
+## Check during fieldwork
+Compare the real cost per complete with the budget every day or two. If a new vendor at a higher price is needed, note the effect on margin.
+
+## Act early
+- Ask the client about a price change if the length or incidence was wrong.
+- Move traffic to vendors that deliver at better cost.
+
+## Learn after close
+Compare the final margin with the budget. Use the lessons in your next quote.
+
+## FAQ
+Q: Is a spreadsheet enough?
+A: For a few projects, yes. As projects grow, a tool that shows margin per project saves time.
+Q: What margin is healthy?
+A: It varies widely. Track your own average and aim to improve it.
+
+=== Customer Feedback Surveys for Small Businesses
+cat: Market Research Basics
+kw: customer feedback survey small business, simple customer survey, feedback questions, small business research
+desc: Small businesses can learn a lot from a short customer survey. How to plan one and act on the answers.
+date: 2027-03-14
+---
+You do not need a big budget to learn what customers think. A short, well-planned survey can guide real decisions.
+
+## Decide what you want to learn
+Pick one or two goals: why customers come back, what they dislike, or what they want next.
+
+## Keep it short
+Five to ten questions is enough. Mix simple ratings with one or two open questions.
+
+## Good questions to start with
+- How satisfied are you with your last visit or purchase?
+- How likely are you to recommend us to a friend?
+- What is one thing we could do better?
+
+## Reach customers
+Share the link by e-mail, on receipts, by message or with a QR code at the counter.
+
+## Act on the results
+Read every open answer. Fix one or two things quickly and tell customers you listened.
+
+## FAQ
+Q: Should I offer a reward?
+A: A small discount or prize draw can raise responses.
+Q: How often should I survey customers?
+A: Once or twice a year, or after major changes.
+
+=== Finding Where Respondents Drop Out of a Survey
+cat: Survey Design
+kw: survey drop off points, where respondents quit survey, survey abandonment, improve survey completion
+desc: Drop-offs usually happen at a few specific questions. How to find those points and fix them.
+date: 2027-03-15
+---
+When people leave a survey, they usually leave at the same few places. Finding those places is the fastest way to improve completion.
+
+## Where drop-offs often happen
+- The first screen, if it looks long or confusing.
+- Large grids.
+- Questions asking for personal details.
+- Open questions that require long answers.
+- Pages that load slowly or break on phones.
+
+## How to find them
+Ask the client or programmer for a drop-off report by question. Most survey platforms can show where people stopped.
+
+## Fixes that help
+1. Shorten or split the problem question.
+2. Move sensitive questions later, with a short explanation.
+3. Make optional what does not need to be required.
+4. Test the page on a slow phone connection.
+
+## FAQ
+Q: What drop-off rate is normal?
+A: It depends on length and audience. Compare with similar surveys you have run.
+Q: Do drop-offs affect vendors?
+A: Yes. Their respondents spend time without a reward, which hurts the vendor's panel.
+
+=== Setting Up a Simple Client Tracker for a Research Business
+cat: Growth & Business
+kw: crm for research business, client tracker market research, manage research clients, sales pipeline fieldwork
+desc: Growing research businesses need to remember every client, bid and follow-up. How to set up a simple tracker.
+date: 2027-03-16
+---
+As your business grows, bids and follow-ups get lost in e-mail. A simple client tracker keeps everything in one place.
+
+## What to track for each client
+- Company name and main contacts.
+- Types of projects they send.
+- Bids sent, won and lost, with reasons.
+- Payment terms and payment history.
+- Next follow-up date.
+
+## Keep it simple
+A shared spreadsheet or a basic CRM tool is enough at first. The habit of updating it matters more than the tool.
+
+## Use it weekly
+Once a week, check:
+1. Bids waiting for an answer.
+2. Clients you have not heard from in a while.
+3. Invoices that are due soon.
+
+## Learn from lost bids
+Record why you lost: price, timeline or feasibility. Patterns show what to improve.
+
+## FAQ
+Q: Which CRM should I use?
+A: Start with whatever your team will actually update.
+Q: Should project data go in the CRM?
+A: Keep project details in your fieldwork system and link to them from the CRM.
