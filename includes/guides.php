@@ -2,6 +2,8 @@
 /**
  * Built-in guides: parses setup/blogs/*.txt and inserts / updates them in the blogs table (by slug).
  * Used by setup/seed-blogs.php and by the automatic update in includes/core.php. Nothing is deleted.
+ * Optional headers per article: "date: YYYY-MM-DD" (a future date schedules it: it stays hidden until then)
+ * and "image: screens/<name>.webp" (a real dashboard screenshot from assets/img/screens).
  */
 if (!defined('PB_CORE_LOADED')) {
     http_response_code(403);
@@ -117,7 +119,7 @@ function guide_parse_file($file)
         }
         list($head, $body) = array_pad(explode("\n---\n", $chunk, 2), 2, '');
         $headLines = explode("\n", trim($head));
-        $a = ['title' => trim(array_shift($headLines)), 'cat' => '', 'kw' => '', 'desc' => '', 'slug' => ''];
+        $a = ['title' => trim(array_shift($headLines)), 'cat' => '', 'kw' => '', 'desc' => '', 'slug' => '', 'date' => '', 'image' => ''];
         foreach ($headLines as $hl) {
             if (preg_match('/^(\w+):\s*(.*)$/', trim($hl), $m)) {
                 $a[$m[1]] = trim($m[2]);
@@ -175,11 +177,22 @@ function import_guides()
     foreach ($articles as $slug => $a) {
         $date = date('Y-m-d', strtotime('-' . (($n - 1 - $i) * 2) . ' days'));
         $i++;
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $a['date'])) {
+            $date = $a['date']; // fixed or scheduled publish date
+        }
+        $image = preg_match('#^screens/[a-z0-9-]+\.webp$#', $a['image']) && is_file(PB_ROOT . '/assets/img/' . $a['image']) ? $a['image'] : '';
         $lead = '<p>' . guide_inline($a['lead']) . '</p>';
         $body = guide_html($a['body']);
         $excerpt = mb_substr($a['desc'] !== '' ? $a['desc'] : strip_tags($lead), 0, 320);
-        $existing = db_rows('SELECT id, date FROM blogs WHERE slug = ?', 's', [$slug]);
+        $existing = db_rows('SELECT id, date, image FROM blogs WHERE slug = ?', 's', [$slug]);
         if ($existing) {
+            // A dated article keeps its schedule in step with the file; a built-in screenshot fills an empty image.
+            if ($a['date'] !== '' && $existing[0]['date'] !== $date) {
+                db_exec('UPDATE blogs SET date = ? WHERE id = ?', 'si', [$date, (int) $existing[0]['id']]);
+            }
+            if ($image !== '' && (string) $existing[0]['image'] === '') {
+                db_exec('UPDATE blogs SET image = ? WHERE id = ?', 'si', [$image, (int) $existing[0]['id']]);
+            }
             $stmt = $conn->prepare('UPDATE blogs SET title = ?, editor1 = ?, editor2 = ?, category = ?, excerpt = ?, keywords = ?, read_minutes = ?, status = 1 WHERE id = ?');
             $id = (int) $existing[0]['id'];
             $stmt->bind_param('ssssssii', $a['title'], $lead, $body, $a['cat'], $excerpt, $a['kw'], $a['minutes'], $id);
@@ -191,7 +204,7 @@ function import_guides()
             $created = legacy_now();
             $stmt = $conn->prepare('INSERT INTO blogs (slug, title, image, image2, editor1, editor2, date, status, created_at, category, excerpt, keywords, read_minutes)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)');
-            $stmt->bind_param('sssssssssssi', $slug, $a['title'], $empty, $empty, $lead, $body, $date, $created, $a['cat'], $excerpt, $a['kw'], $a['minutes']);
+            $stmt->bind_param('sssssssssssi', $slug, $a['title'], $image, $empty, $lead, $body, $date, $created, $a['cat'], $excerpt, $a['kw'], $a['minutes']);
             $stmt->execute();
             $stmt->close();
             $added++;

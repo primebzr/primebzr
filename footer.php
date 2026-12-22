@@ -1,6 +1,6 @@
 <?php
 require_once PB_ROOT . '/includes/site-content.php';
-$pbFooterCats = $conn->query("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' GROUP BY category ORDER BY c DESC LIMIT 6")->fetch_all(MYSQLI_ASSOC);
+$pbFooterCats = db_rows("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' AND (date = '' OR date <= ?) GROUP BY category ORDER BY c DESC LIMIT 6", 's', [date('Y-m-d')]);
 $pbSocialLinks = array_filter([
     'linkedin-in' => setting('social_linkedin'), 'facebook-f' => setting('social_facebook'), 'instagram' => setting('social_instagram'),
     'twitter' => setting('social_twitter'), 'youtube' => setting('social_youtube'),

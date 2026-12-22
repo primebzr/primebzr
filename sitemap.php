@@ -32,7 +32,7 @@ foreach (array_keys(site_features()) as $slug) {
 foreach (array_keys(site_solutions()) as $slug) {
     $urls[] = [$base . '/solutions/' . $slug, $today, 'monthly', '0.8'];
 }
-foreach (db_rows("SELECT DISTINCT category FROM blogs WHERE status = 1 AND category <> ''") as $c) {
+foreach (db_rows("SELECT DISTINCT category FROM blogs WHERE status = 1 AND category <> '' AND (date = '' OR date <= ?)", 's', [$today]) as $c) {
     $urls[] = [$base . '/blog/category/' . trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($c['category'])), '-'), $today, 'weekly', '0.6'];
 }
 foreach (db_rows('SELECT slug, date FROM blogs WHERE status = 1 AND date <= ? ORDER BY date DESC', 's', [$today]) as $b) {

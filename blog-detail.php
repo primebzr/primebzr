@@ -7,7 +7,8 @@ require_once PB_ROOT . '/includes/site-content.php';
 $slug = input($_GET, 'slug', 255);
 $blog = null;
 if ($slug !== '') {
-    $rows = db_rows('SELECT * FROM blogs WHERE status = 1 AND slug = ? ORDER BY id DESC LIMIT 1', 's', [$slug]);
+    // Scheduled posts (date in the future) stay hidden until their day.
+    $rows = db_rows("SELECT * FROM blogs WHERE status = 1 AND slug = ? AND (date = '' OR date <= ?) ORDER BY id DESC LIMIT 1", 'ss', [$slug, date('Y-m-d')]);
     $blog = $rows ? $rows[0] : null;
 }
 if (!$blog) {
@@ -134,7 +135,7 @@ include __DIR__ . '/header.php';
                         <div class="row align-items-center g-3 position-relative">
                             <div class="col-md-8">
                                 <h2 class="h3 mb-2">Run your surveys the easy way</h2>
-                                <p class="mb-0">Unique vendor links, automatic redirects and live reports – free for your first 5 projects.</p>
+                                <p class="mb-0">Unique vendor links, automatic redirects and live reports – free for your first <?= (int) plan_limits('free')['projects'] ?: 5 ?> projects.</p>
                             </div>
                             <div class="col-md-4 text-md-end"><a href="<?= e(main_url()) ?>/dashboard/register" class="button pb-btn-white">Start free</a></div>
                         </div>
@@ -162,13 +163,13 @@ include __DIR__ . '/header.php';
                     <?php else: ?>
                     <div class="pb-toc mb-4">
                         <div class="fw-bold mb-1">New to <?= e(setting('site_name')) ?>?</div>
-                        <p class="small text-muted mb-3">Unique vendor links, automatic redirects and live reports. Free for your first 5 projects.</p>
+                        <p class="small text-muted mb-3">Unique vendor links, automatic redirects and live reports. Free for your first <?= (int) plan_limits('free')['projects'] ?: 5 ?> projects.</p>
                         <a href="<?= e(main_url()) ?>/dashboard/register" class="btn btn-primary w-100 text-white text-center mb-3">Try it free</a>
                         <div class="fw-bold mb-2">Related features</div>
                         <?php foreach ($pbBlogFeatures as $pbC): ?><a href="<?= e($pbC[3]) ?>"><i class="las <?= e($pbC[0]) ?> me-1"></i><?= e($pbC[1]) ?></a><?php endforeach; ?>
                         <hr>
                         <div class="fw-bold mb-2">Explore guides</div>
-                        <?php foreach (db_rows("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' GROUP BY category ORDER BY c DESC LIMIT 8") as $pbCat): ?>
+                        <?php foreach (db_rows("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' AND (date = '' OR date <= ?) GROUP BY category ORDER BY c DESC LIMIT 8", 's', [date('Y-m-d')]) as $pbCat): ?>
                             <a href="<?= e(blog_list_url($pbCat['category'])) ?>"><?= e($pbCat['category']) ?> <span class="text-muted small">(<?= (int) $pbCat['c'] ?>)</span></a>
                         <?php endforeach; ?>
                     </div>

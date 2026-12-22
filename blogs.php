@@ -7,7 +7,7 @@ $catSlug = input($_GET, 'cat', 80);
 $q = input($_GET, 'q', 80);
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $today = date('Y-m-d');
-$cats = db_rows("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' GROUP BY category ORDER BY c DESC");
+$cats = db_rows("SELECT category, COUNT(*) c FROM blogs WHERE status = 1 AND category <> '' AND (date = '' OR date <= ?) GROUP BY category ORDER BY c DESC", 's', [date('Y-m-d')]);
 
 // Clean URL /blog/category/<slug>: find the category name for the slug.
 if ($catSlug !== '') {

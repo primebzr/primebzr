@@ -1,0 +1,413 @@
+=== Cost per Complete vs CPI: Which Number Really Shows Your Profit?
+cat: Growth & Business
+kw: cost per complete, cpi vs cost per complete, survey project profit, fieldwork margin
+desc: CPI is what the client pays per complete. Cost per complete is what one complete really costs you. Learn the difference and how to track both.
+date: 2026-12-23
+image: screens/desktop-profit.webp
+---
+Most survey businesses quote and invoice in CPI, the price the client pays for one completed interview. But the number that decides whether a project made money is your **cost per complete**: everything you spent to get one usable complete.
+
+## Why the two numbers drift apart
+On paper, profit looks simple: client CPI minus vendor CPI. In real fieldwork, extra costs creep in.
+
+- **Rejected completes.** The client removes some completes after quality checks, but you may still owe the vendor.
+- **Over-quota traffic.** Respondents who arrive after a quota closes cost time and sometimes money.
+- **Vendor mix.** One project often uses three or four vendors at different CPIs.
+- **Re-fielding.** A late link change or a broken redirect can force you to buy extra sample.
+
+## How to work out the real cost
+1. Add up what you will pay every vendor on the project.
+2. Count the completes the client actually accepted.
+3. Divide total vendor cost by accepted completes.
+
+If the client pays ₹400 per complete and your real cost per complete is ₹310, your margin is ₹90, not the ₹150 you expected from the vendor rate card.
+
+## Track it per vendor, not just per project
+A project can be profitable overall while one vendor loses money on every complete. Looking at margin per vendor shows you who to give more traffic to next time. The [profit view](/features/profit-view) in PrimeBzr Pro shows client CPI minus vendor CPI per project and per vendor, so you see this without building a spreadsheet.
+
+## FAQ
+Q: Should I quote clients on cost per complete?
+A: No. Quote a CPI that covers your expected cost per complete plus a buffer for rejections and over-quota traffic.
+Q: How often should I check margins?
+A: At least once mid-field and again at month end, before you raise invoices.
+
+=== How to Write a Survey Project Brief Your Vendors Will Actually Read
+cat: Vendor Management
+kw: survey project brief, vendor brief, fieldwork brief template, sample vendor instructions
+desc: A clear brief gets you faster starts and fewer mistakes from sample vendors. Here is what to include and a simple template.
+date: 2026-12-24
+---
+Vendors work on dozens of projects at once. A long, unclear brief gets skimmed, and the details you care about most get missed. A short, structured brief fixes that.
+
+## What every brief needs
+- **Audience:** country, age, gender, any screening rules in plain words.
+- **Numbers:** completes needed per country and any quota splits.
+- **LOI and IR:** expected length of interview and incidence rate.
+- **CPI:** the rate you will pay per accepted complete.
+- **Timeline:** start date, soft-launch target and field close date.
+- **Links:** the vendor's own entry link and their redirect URLs.
+- **Quality rules:** what counts as a speeder, a duplicate or a security terminate.
+
+## Keep it to one screen
+Put the essentials at the top in short lines. Add longer notes only if the study really needs them. If a vendor has to scroll to find the CPI, the brief is too long.
+
+## Send each vendor their own links
+Never paste one shared link into a group message. Every vendor should get a unique entry link and their own redirect URLs, so you can count their completes separately. In PrimeBzr you [assign the project to a vendor](/features/survey-redirects) and the links are generated for you.
+
+## A simple template
+1. Project name and ID
+2. Audience and screening in two or three lines
+3. Completes and quotas
+4. LOI, IR and CPI
+5. Dates
+6. Entry link and redirects
+7. Quality rules and contact person
+
+## FAQ
+Q: Should I share the client name with vendors?
+A: Only if the client allows it. Many briefs use a project code instead.
+Q: What if the brief changes mid-field?
+A: Send a short update with only what changed, and log the time of the change.
+
+=== Survey Project Checklist: 20 Things to Check Before You Go Live
+cat: Survey Operations
+kw: survey launch checklist, before survey goes live, fieldwork checklist, survey qa
+desc: A practical 20-point checklist for survey project managers to run through before a project goes live with vendors.
+date: 2026-12-25
+image: screens/desktop-addproject.webp
+---
+Most fieldwork problems start in the first hour of a project. A short checklist before launch saves days of clean-up later.
+
+## Project setup
+1. Project name follows your naming convention.
+2. Client survey link is correct for each country.
+3. The respondent ID placeholder is in the right place in the link.
+4. CPI and target completes are entered for every country.
+5. Status is set correctly, and the project is not accidentally live early.
+
+## Redirects
+6. Complete, terminate, quota full and security terminate URLs are shared with the client.
+7. You have tested each redirect once with a test ID.
+8. The test leads are marked so they can be ignored in reports.
+
+## Vendors
+9. Each vendor has its own entry link.
+10. Each vendor's own redirect URLs are saved.
+11. Vendors have the brief, CPI and dates.
+12. Daily caps or quotas per vendor are agreed.
+
+## Quality
+13. Speeder threshold is agreed with the client.
+14. Duplicate rules (same ID, same IP) are clear.
+15. Attention checks are in the survey if the client wants them.
+
+## Reporting
+16. You know who receives the daily field report.
+17. The client knows how they will see progress.
+18. Soft-launch target (often 10%) is set.
+19. Someone is watching the first 30 minutes of traffic.
+20. The team knows who to call if something breaks.
+
+## Make it a habit
+Print the list or keep it next to your project screen. With PrimeBzr, steps 1 to 10 happen on one screen: [add a project](/features/project-management), add links per country and assign vendors.
+
+## FAQ
+Q: Is a soft launch always needed?
+A: Not always, but it is cheap insurance on new clients and new survey platforms.
+Q: Who should run the checklist?
+A: The project manager who owns the project, with a second person checking redirects.
+
+=== What Is a Quota Full Redirect and Why It Protects Your Budget
+cat: Market Research Basics
+kw: quota full redirect, quota full meaning, survey quota full, over quota
+desc: Quota full is the redirect a survey sends when a group is already complete. Learn why it matters for vendors, budgets and respondent experience.
+date: 2026-12-26
+---
+A **quota full** redirect is sent when a respondent qualifies for the survey, but the group they belong to has already reached its target. For example, the study needed 100 women aged 25 to 34 and already has 100.
+
+## Why it is different from a terminate
+A terminate means the person did not qualify. A quota full means they did qualify, but there is no room left. Many vendors are paid differently for the two, and some clients pay a small fee for quota fulls.
+
+## Why it matters for your budget
+- **Fewer wasted invites.** When you see quota fulls rising, you can ask vendors to stop sending that group.
+- **Fair vendor payments.** Counting quota fulls correctly avoids disputes at month end.
+- **Better feasibility next time.** A high quota full rate shows which groups fill fast.
+
+## What to do when quota fulls rise
+1. Check which quota is closed.
+2. Tell vendors to target only the open groups.
+3. If most quotas are closed, pause the project rather than burning traffic.
+
+## Track it per vendor
+Some vendors send traffic that mostly hits closed quotas because their targeting is loose. Watching quota full counts per vendor in your [leads report](/features/live-reports) helps you guide them.
+
+## FAQ
+Q: Do respondents get rewarded for quota full?
+A: Often yes, a small reward, because they spent time answering screener questions.
+Q: Who sets the quota full URL?
+A: You give the URL to the client, who adds it to the survey platform.
+
+=== Daily Summary Emails for Survey Projects: What to Include
+cat: Survey Operations
+kw: daily field report email, survey daily summary, fieldwork status email, project status report
+desc: What a good daily summary for survey projects contains, who should get it, and how to stop writing it by hand.
+date: 2026-12-27
+image: screens/desktop-alerts.webp
+---
+A daily summary keeps everyone calm during fieldwork. Clients know where things stand, vendors know what is needed, and your team spots problems early.
+
+## What to include
+- Completes today and in total, per project.
+- Progress against target, as a number and a percentage.
+- Terminates, quota fulls and security terminates.
+- Any vendor with an unusual terminate rate.
+- Projects close to their target.
+- One line on what happens tomorrow.
+
+## What to leave out
+Skip long tables and raw data. A summary should be readable on a phone in under a minute. Link to the full report instead of pasting it.
+
+## Who gets which summary
+- **Your team:** everything, every day.
+- **Clients:** their projects only, without vendor names or costs.
+- **Vendors:** their own numbers only.
+
+## Stop writing it by hand
+Copying numbers from three tools into an email every morning is slow and error-prone. PrimeBzr Pro sends a [daily summary email](/features/alerts-automation) on its own and can alert you when a project nears its target or a vendor sends too many terminates.
+
+## FAQ
+Q: What time should the summary go out?
+A: Before your client's working day starts, so they read it with their first coffee.
+Q: Should weekends get a summary?
+A: If projects are live on weekends, yes, even a short one.
+
+=== How to Choose the Right Incentive for B2B Survey Respondents
+cat: Panel & Sampling
+kw: b2b survey incentive, professional respondent incentive, b2b panel reward, survey incentive amount
+desc: Professionals expect more than a few rupees for their time. A guide to picking fair, effective incentives for B2B survey respondents.
+date: 2026-12-28
+---
+B2B respondents such as IT managers, HR heads or doctors are busy and well paid. A small consumer-style reward rarely gets their attention.
+
+## What drives response
+- **Time.** Pay should reflect the length of interview. A 20-minute survey needs more than a 5-minute one.
+- **Relevance.** Professionals answer when the topic matches their work.
+- **Ease.** Mobile-friendly surveys and fast payouts matter.
+
+## Common incentive types
+- Gift vouchers from popular brands.
+- Direct bank or UPI transfers.
+- Charity donations in the respondent's name.
+- Access to a summary of results.
+
+## How to set the amount
+1. Start from the respondent's approximate hourly value.
+2. Adjust for survey length.
+3. Check what other panels pay for similar audiences.
+4. Test on a small group and raise it if response is slow.
+
+## Keep it honest
+Pay what you promise, on time. Late or missing incentives damage your panel faster than anything else.
+
+## FAQ
+Q: Should B2B incentives be higher for longer surveys?
+A: Yes. Length is the biggest factor after audience rarity.
+Q: Can I offer points instead of cash?
+A: You can, but many professionals prefer simple, immediate rewards.
+
+=== Using a Vendor Scorecard to Decide Who Gets More Traffic
+cat: Vendor Management
+kw: vendor scorecard, rank sample vendors, vendor performance survey, panel supplier ranking
+desc: A vendor scorecard turns raw lead counts into a simple ranking. See which numbers to use and how to act on them.
+date: 2026-12-29
+image: screens/desktop-scorecard.webp
+---
+When you work with many vendors, gut feeling is not enough to decide who should get the next project. A scorecard puts every vendor on the same scale.
+
+## The numbers that matter
+- **Conversion:** completes as a share of all entries.
+- **Terminate rate:** high rates can mean poor targeting.
+- **Security terminates:** a warning sign for quality.
+- **Cost per complete:** what you really pay for one good complete.
+- **Speed:** how quickly completes arrive after launch.
+
+## Turning numbers into decisions
+1. Look at the last 30 or 90 days, not just one project.
+2. Rank vendors on conversion and quality first, cost second.
+3. Give top vendors first access to new projects.
+4. Talk to the bottom vendors with data, not complaints.
+
+## Avoid common traps
+- Do not judge a vendor on a single difficult project.
+- Do not reward only the cheapest vendor if their data gets rejected.
+- Review the scorecard monthly so it stays fair.
+
+## Let the dashboard do the maths
+PrimeBzr Pro has a [vendor scorecard](/features/vendor-scorecard) that ranks panel suppliers from your own lead data, so you can see quality and cost side by side.
+
+## FAQ
+Q: Should I share the scorecard with vendors?
+A: Share each vendor's own numbers. It encourages better performance.
+Q: How many projects before a score is fair?
+A: Three to five projects usually give a reasonable picture.
+
+=== Five Signs Your Survey Spreadsheet Has Outgrown You
+cat: Growth & Business
+kw: survey spreadsheet problems, replace excel survey tracking, survey management software, fieldwork tracking tool
+desc: Spreadsheets work for a few projects. These five signs show it is time to move survey tracking into a proper dashboard.
+date: 2026-12-30
+image: screens/desktop-home.webp
+---
+Almost every fieldwork business starts with a spreadsheet. It is free and flexible. But at some point it starts costing more than it saves.
+
+## 1. Numbers do not match the client's
+If your complete count and the client's count differ every month, you are losing money in disputes.
+
+## 2. Only one person understands the file
+When the sheet has hidden tabs, formulas and colour codes that only one person knows, the business depends on that person being available.
+
+## 3. Vendors ask you for their numbers
+If you spend time every day answering "how many completes do we have?", your tracking is not shared well.
+
+## 4. Links get mixed up
+Copying survey links and redirect URLs by hand leads to wrong links going to the wrong vendor.
+
+## 5. You cannot see what happened yesterday
+Spreadsheets rarely keep a history of who changed what. When something breaks, you cannot trace it.
+
+## What to do next
+Move one live project into a dashboard first and run it side by side with your sheet for a week. A tool like [PrimeBzr](/dashboard/register) has a free plan, so you can test the move without risk.
+
+## FAQ
+Q: Will I lose my old data?
+A: No. Keep the spreadsheet as an archive and start new projects in the dashboard.
+Q: How long does moving take?
+A: Most teams move live projects within a week.
+
+=== How to Spot Click Farms in Your Survey Traffic
+cat: Data Quality & Fraud
+kw: click farm survey, detect click farm, survey fraud ip cluster, fake survey respondents
+desc: Click farms send many fake completes from a small group of devices. Learn the signs and how to stop them before data goes to the client.
+date: 2026-12-31
+image: screens/desktop-fraud.webp
+---
+A click farm is a group of people, or scripts, paid to complete surveys quickly for rewards. Their answers are useless, and if the client finds them, they reject the completes and may stop working with you.
+
+## Warning signs
+- **Many completes from a narrow IP range.** Dozens of respondents sharing the first parts of an IP address.
+- **Very fast completes.** Interview times far below the median.
+- **Odd hours.** A burst of completes in the middle of the night for a local study.
+- **Same answers.** Identical patterns in grids and open ends.
+- **One vendor.** Most of the suspicious traffic comes from one source.
+
+## What to do
+1. Pause the vendor, not the whole project.
+2. Export the suspicious respondent IDs.
+3. Share them with the vendor and ask for an explanation.
+4. Remove the completes before sending data to the client.
+
+## Prevention beats clean-up
+Set a minimum interview time, check IP repeats, and watch new vendors closely in their first days. The [fraud shield](/features/fraud-shield) in PrimeBzr Pro flags speeders, IP changes, repeat respondents and IP clusters, so you see the pattern while the project is still live.
+
+## FAQ
+Q: Are all repeated IPs fraud?
+A: No. Offices and mobile networks share IPs. Look at several signs together.
+Q: Should I pay the vendor for removed completes?
+A: Agree on this in advance. Most contracts exclude completes removed for quality.
+
+=== Planning Your Fieldwork Calendar for the New Year
+cat: Growth & Business
+kw: fieldwork planning, market research calendar india, survey season planning, research business planning
+desc: Survey demand rises and falls through the year. A simple way to plan capacity, vendors and cash flow for the year ahead.
+date: 2027-01-01
+---
+A new year is a good time to look back at last year's fieldwork and plan the next twelve months.
+
+## Look at last year's pattern
+Count completes per month. Most businesses see busy months when clients plan budgets and quieter weeks around major holidays. Knowing your own pattern helps you staff and spend wisely.
+
+## Plan around Indian and client holidays
+Festivals such as Diwali and Holi slow down domestic fieldwork. If you work with international clients, their holidays, such as Christmas, matter too.
+
+## Set three simple goals
+1. A target number of completes per month.
+2. A target margin per complete.
+3. One new client type or region to try.
+
+## Prepare your vendor list
+Review last year's vendors. Keep the best, replace the weakest, and add one or two new ones for audiences you could not reach.
+
+## Plan cash flow
+International clients often pay in 60 to 90 days. Plan for vendor payments that fall due before client money arrives.
+
+## FAQ
+Q: How far ahead should I plan?
+A: Plan the year in broad strokes and each quarter in detail.
+Q: What if a big project arrives in a quiet month?
+A: That is the best time for it. Keep a list of vendors who can scale quickly.
+
+=== Respondent Experience: Why Redirect Pages Matter to Your Panel
+cat: Panel & Sampling
+kw: respondent experience, survey end page, panel member experience, survey redirect page
+desc: The page a respondent sees after a survey shapes whether they come back. How redirect and end pages affect your panel's health.
+date: 2027-01-02
+---
+Respondents rarely think about redirects, but they notice what happens at the end of a survey. A blank page, an error or a confusing message makes them less likely to take the next one.
+
+## What a good end page does
+- Thanks the respondent clearly.
+- Tells them whether they completed, did not qualify or hit a full quota.
+- Explains when and how they will be rewarded.
+- Links back to the panel for more surveys.
+
+## Why it affects your business
+Respondents who feel respected stay active. Active panelists respond faster, which means quicker fieldwork and lower recruitment costs.
+
+## Common problems
+- Redirect URLs with a typo that lead to an error page.
+- Missing respondent IDs, so rewards cannot be matched.
+- The same "thank you" for every outcome, which confuses people.
+
+## Test every outcome
+Before launch, test the complete, terminate, quota full and security terminate paths with a test ID, and check what the respondent sees on each.
+
+## FAQ
+Q: Who designs the end page?
+A: The panel or vendor owns it. Your job is to send respondents back with the right status and ID.
+Q: Should terminated respondents get a reward?
+A: Many panels give a small reward or points for the time spent screening.
+
+=== How to Run a Monthly Review With Your Fieldwork Team
+cat: Careers & Skills
+kw: fieldwork team meeting, monthly review survey operations, team review agenda, project manager meeting
+desc: A 45-minute monthly review keeps a fieldwork team improving. Here is a simple agenda and the numbers to bring.
+date: 2027-01-03
+image: screens/desktop-permissions.webp
+---
+Busy teams skip reviews because there is always another project to launch. But a short monthly review stops the same mistakes from happening again.
+
+## Bring these numbers
+- Completes delivered and accepted.
+- Margin per project.
+- Projects that closed late.
+- Vendors with the best and worst quality.
+- Client complaints or rejections.
+
+## A 45-minute agenda
+1. **Numbers (10 minutes):** what went up, what went down.
+2. **Wins (5 minutes):** one thing each person did well.
+3. **Problems (15 minutes):** the two biggest issues and their cause.
+4. **Fixes (10 minutes):** one change for next month, with an owner.
+5. **Vendors (5 minutes):** who to grow, who to warn.
+
+## Keep it blame-free
+Ask "what in our process allowed this?" rather than "who did this?". People share problems more openly when they are not afraid.
+
+## Use shared access
+When everyone can see the same numbers, the review starts from facts. Give team members their own [logins with the right permissions](/features/team-permissions) instead of sharing one password.
+
+## FAQ
+Q: Who should lead the review?
+A: The operations lead, but rotate who presents the numbers.
+Q: What if there is no time?
+A: Do a 15-minute version with just numbers and one fix.

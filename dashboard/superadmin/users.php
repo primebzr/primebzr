@@ -91,22 +91,23 @@ $base = e(main_url()) . '/dashboard/superadmin';
                         <tbody>
                         <?php if (!$list): ?><tr><td colspan="10" class="text-center text-muted py-4">No account matches your filters.</td></tr><?php endif; ?>
                         <?php foreach ($list as $u): $isSa = (int) $u['role'] === ROLE_SUPERADMIN; ?>
-                            <tr>
+                            <tr<?= $isSa ? ' class="sa-is-super"' : '' ?>>
                                 <td class="sa-acct" data-label="">
                                     <a href="<?= $base ?>/user?id=<?= (int) $u['id'] ?>" class="fw-semibold text-reset"><?= e($u['name']) ?></a>
                                     <div class="small text-muted"><?= e($u['email']) ?><?= $u['company'] !== '' ? ' · ' . e($u['company']) : '' ?></div>
                                 </td>
                                 <td class="sa-role"><span class="badge <?= $isSa ? 'bg-danger' : 'bg-info-subtle text-info' ?>"><?= e(role_label($u['role'])) ?></span></td>
                                 <td class="sa-plan">
-                                    <?php if ($isSa): ?><span class="text-muted">—</span><?php else: ?>
+                                    <?php if ($isSa): ?><span class="small text-muted">Runs the platform</span><?php else: ?>
                                     <span class="badge bg-<?= $u['active_plan'] === 'pro' ? 'success' : ($u['active_plan'] === 'basic' ? 'primary' : 'secondary') ?>"><?= e(plan_names()[$u['active_plan']]) ?></span>
                                     <?php if ($u['active_plan'] !== 'free'): ?><div class="small text-muted text-nowrap">till <?= fmt_date($u['plan_expires']) ?></div><?php endif; ?>
                                     <?php endif; ?>
                                 </td>
-                                <td class="text-center sa-num"><?= (int) $u['projects'] ?></td>
-                                <td class="text-center sa-num"><?= (int) $u['vendors'] ?></td>
-                                <td class="text-center sa-num"><?= (int) $u['partners'] ?></td>
-                                <td class="text-end sa-num"><?= number_format((int) $u['leads']) ?></td>
+                                <?php // A Super Admin has no projects, vendors, partners or leads of its own. ?>
+                                <td class="text-center sa-num"><?= $isSa ? '<span class="text-muted">—</span>' : (int) $u['projects'] ?></td>
+                                <td class="text-center sa-num"><?= $isSa ? '<span class="text-muted">—</span>' : (int) $u['vendors'] ?></td>
+                                <td class="text-center sa-num"><?= $isSa ? '<span class="text-muted">—</span>' : (int) $u['partners'] ?></td>
+                                <td class="text-end sa-num"><?= $isSa ? '<span class="text-muted">—</span>' : number_format((int) $u['leads']) ?></td>
                                 <td class="small sa-login text-nowrap"><?= e(time_ago($u['last_login'])) ?></td>
                                 <td class="sa-status" data-label=""><?= (int) $u['status'] === 1 ? '<span class="badge bg-success-subtle text-success">Active</span>' : '<span class="badge bg-danger-subtle text-danger">Blocked</span>' ?></td>
                                 <td class="text-end text-nowrap sa-act" data-label="">

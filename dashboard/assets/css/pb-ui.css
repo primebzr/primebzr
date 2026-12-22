@@ -710,6 +710,7 @@ html.pb-busy .main-content .page-content:has([data-pb-region].pb-region-busy){op
   /* Customers list: name + status, role + plan, 4 small number boxes, last login + actions */
   .pb-sa-users tbody tr:not(.pb-empty){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"acct acct acct status" "role plan plan plan" "n1 n2 n3 n4" "login login act act";column-gap:6px;row-gap:2px}
   .pb-sa-users td.sa-acct{grid-area:acct}
+  .pb-sa-users tr.sa-is-super td.sa-num{display:none!important}
   .pb-sa-users td.sa-status{grid-area:status;justify-content:flex-end!important;border-bottom:0!important}
   .pb-sa-users td.sa-role{grid-area:role}
   .pb-sa-users td.sa-plan{grid-area:plan}

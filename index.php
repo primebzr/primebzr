@@ -175,7 +175,7 @@ $features = [
                 <div class="col-lg-4"><div class="pb-level l3">
                     <div class="small text-uppercase fw-bold opacity-75 mb-1">Agency / Expert</div>
                     <h3 class="mb-3">Scale without chaos</h3>
-                    <ul><li>Unlimited projects, vendors and partners</li><li>Client view-only access limited to their projects</li><li>Multi-country links with separate CPIs</li><li>Earnings estimates and traffic insights</li></ul>
+                    <ul><li><?php $pro = plan_limits('pro'); echo ((int) $pro['projects'] === 0 && (int) $pro['vendors'] === 0 && (int) $pro['partners'] === 0) ? 'Unlimited projects, vendors and partners' : 'More projects, vendors and partners'; ?></li><li>Vendor scorecard, profit view and fraud shield (Pro)</li><li>Live progress links for clients</li><li>Multi-country links with separate CPIs</li></ul>
                 </div></div>
             </div>
         </div>

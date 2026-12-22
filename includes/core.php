@@ -171,7 +171,11 @@ function app_url($path = '')
 /** URL of an uploaded file (logos, blog images). Always served from the main site. */
 function storage_url($file)
 {
-    return main_url() . '/dashboard/storage/' . rawurlencode(basename((string) $file));
+    $file = (string) $file;
+    if (preg_match('#^screens/([a-z0-9-]+\.webp)$#', $file, $m)) {
+        return main_url() . '/assets/img/screens/' . $m[1]; // built-in dashboard screenshot (blog images)
+    }
+    return main_url() . '/dashboard/storage/' . rawurlencode(basename($file));
 }
 
 /* ------------------------------------------------------------------ */
