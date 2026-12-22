@@ -24,16 +24,18 @@ $faqs = [
 $page_name = 'Pricing';
 $page_title = 'Pricing – Free, Basic & Pro Plans | ' . $site;
 $page_description = 'Simple pricing for survey project management: Free forever plan, Basic at ' . fmt_money($prices['basic'], $cur) . '/month and Pro at ' . fmt_money($prices['pro'], $cur) . '/year. Pay in INR, USD, GBP or EUR. No hidden fees.';
-$offers = [['@type' => 'Offer', 'name' => 'Free', 'price' => '0', 'priceCurrency' => 'USD', 'url' => main_url() . '/pricing']];
+// Only paid plans go in the Product offers: Google wants a price above zero there. The Free plan is in the FAQ and on the page.
+$offers = [];
 foreach (sale_currencies() as $oc) {
     foreach (['basic' => 'Basic', 'pro' => 'Pro'] as $ok => $on) {
         if (plan_price($ok, $oc) > 0) {
-            $offers[] = ['@type' => 'Offer', 'name' => $on . ' (' . $oc . ')', 'price' => (string) plan_price($ok, $oc), 'priceCurrency' => $oc, 'url' => main_url() . '/pricing?currency=' . $oc];
+            $offers[] = ['@type' => 'Offer', 'name' => $on . ' (' . $oc . ')', 'price' => (string) plan_price($ok, $oc), 'priceCurrency' => $oc, 'availability' => 'https://schema.org/InStock', 'url' => main_url() . '/pricing?currency=' . $oc];
         }
     }
 }
 $page_jsonld = [[
     '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $site . ' Survey Dashboard', 'description' => $page_description,
+    'image' => pb_share_image('')[0], 'url' => main_url() . '/pricing',
     'brand' => ['@type' => 'Brand', 'name' => $site],
     'offers' => $offers,
 ], [
