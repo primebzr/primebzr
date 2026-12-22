@@ -37,7 +37,7 @@ include __DIR__ . '/header.php';
         </div>
     </section>
 
-    <?php if ($stats['leads'] >= 1000): ?>
+    <?php if ($stats['leads'] >= 10000): ?>
     <section class="pb-section alt py-5">
         <div class="container">
             <div class="row text-center g-4">

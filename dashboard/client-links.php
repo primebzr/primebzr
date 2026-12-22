@@ -59,7 +59,7 @@ $st = list_state([], '', 'desc');
                     <?php foreach ($rows as $r): $t = (int) $r['target']; $d = (int) $r['done']; $pct = $t > 0 ? min(100, (int) round($d * 100 / $t)) : 0; ?>
                         <tr>
                             <td data-label="" class="fw-semibold"><?= e($r['pname'] ?: 'Project') ?><div class="small text-muted"><?= e($r['pid']) ?><?= $r['cname'] ? ' · ' . e($r['cname']) : '' ?></div></td>
-                            <td data-label="Progress"><div class="d-flex justify-content-between small"><span><?= number_format($d) ?> / <?= $t > 0 ? number_format($t) : '–' ?></span><span class="text-muted"><?= $t > 0 ? $pct . '%' : '' ?></span></div><div class="pb-rank-bar mt-1"><i class="bg-<?= $pct >= 100 ? 'success' : 'primary' ?>" style="width:<?= max(3, $pct) ?>%"></i></div></td>
+                            <td data-label="Progress"><div class="d-flex justify-content-between gap-2 small"><span><?= number_format($d) ?> / <?= $t > 0 ? number_format($t) : '–' ?></span><span class="text-muted ms-2"><?= $t > 0 ? $pct . '%' : '' ?></span></div><div class="pb-rank-bar mt-1"><i class="bg-<?= $pct >= 100 ? 'success' : 'primary' ?>" style="width:<?= max(3, $pct) ?>%"></i></div></td>
                             <td data-label="Client link">
                                 <?php if ($r['share_token'] !== ''): $url = share_url($r['share_token']); ?>
                                     <div class="pb-cl-link">

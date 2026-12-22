@@ -91,7 +91,7 @@ $fieldErr = function ($k) use ($errors) {
                     <?php if ($wa !== ''): ?><a class="pb-contact-card" href="https://wa.me/<?= e($wa) ?>?text=<?= rawurlencode('Hi, I have a question about ' . $site . '.') ?>" target="_blank" rel="noopener"><i class="lab la-whatsapp"></i><div><b>WhatsApp</b><small>Chat with us</small></div></a><?php endif; ?>
                     <?php if ($hours !== ''): ?><div class="pb-contact-card"><i class="las la-clock"></i><div><b>Working hours</b><small><?= e($hours) ?></small></div></div><?php endif; ?>
                     <?php if ($addr !== ''): ?><div class="pb-contact-card"><i class="las la-map-marker"></i><div><b>Office</b><small><?= nl2br(e($addr)) ?></small></div></div><?php endif; ?>
-                    <div class="pb-card mt-4">
+                    <div class="pb-card mt-4 h-auto">
                         <h3 class="h6 fw-bold mb-2"><i class="las la-user-check"></i> Already a customer?</h3>
                         <p class="small mb-2">Open <b>Help &amp; Support</b> in your dashboard. Your question arrives with your account details and you can follow the reply there.</p>
                         <a href="<?= e(main_url()) ?>/dashboard/support" class="small fw-semibold">Go to Help &amp; Support <i class="las la-long-arrow-alt-right"></i></a>
