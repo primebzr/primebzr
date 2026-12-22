@@ -87,17 +87,27 @@ $features = [
         </div>
     </section>
 
-    <?php if ($stats['leads'] >= 1000): ?>
+    <?php // Platform totals appear only once they are big enough to mean something; until then, plain facts about the product.
+    $pbFacts = $stats['leads'] >= 10000 ? [
+        [number_format($stats['leads']) . '+', 'respondents tracked', $stats['leads']],
+        [number_format($stats['projects']) . '+', 'survey projects managed', $stats['projects']],
+        [number_format($stats['vendors']) . '+', 'vendors connected', $stats['vendors']],
+    ] : [
+        ['Free', 'forever plan, no card needed', 0],
+        ['4', 'survey results tracked automatically', 0],
+        [count(sale_currencies()), 'currencies: ' . implode(', ', sale_currencies()), 0],
+        ['Phone', 'app you can install on any phone', 0],
+    ];
+    $pbCol = count($pbFacts) === 4 ? 'col-6 col-md-3' : 'col-4'; ?>
     <section class="pb-section py-5">
         <div class="container">
             <div class="row text-center g-4">
-                <div class="col-4 pb-stat"><b data-count="<?= $stats['leads'] ?>" data-suffix="+"><?= number_format($stats['leads']) ?>+</b><span>respondents tracked</span></div>
-                <div class="col-4 pb-stat"><b data-count="<?= $stats['projects'] ?>" data-suffix="+"><?= number_format($stats['projects']) ?>+</b><span>survey projects managed</span></div>
-                <div class="col-4 pb-stat"><b data-count="<?= $stats['vendors'] ?>" data-suffix="+"><?= number_format($stats['vendors']) ?>+</b><span>vendors connected</span></div>
+                <?php foreach ($pbFacts as $f): ?>
+                <div class="<?= $pbCol ?> pb-stat"><b<?= $f[2] ? ' data-count="' . (int) $f[2] . '" data-suffix="+"' : '' ?>><?= e((string) $f[0]) ?></b><span><?= e($f[1]) ?></span></div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
-    <?php endif; ?>
 
     <section class="pb-section alt" id="features">
         <div class="container">
