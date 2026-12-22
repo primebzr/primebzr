@@ -1,0 +1,366 @@
+=== Open-Ended Questions: How Many Is Too Many?
+cat: Survey Design
+kw: open ended survey questions, how many open ends, open text questions survey, survey fatigue open questions
+desc: Open-ended questions give rich answers but tire respondents. How many to use and how to write them well.
+date: 2027-02-09
+---
+Open-ended questions let people answer in their own words. They often give the most interesting insights, but every open question adds effort for the respondent.
+
+## The cost of open ends
+- They take longer than choosing an option.
+- On phones, typing is slow and tiring.
+- Too many lead to short, lazy or copied answers.
+
+## A practical limit
+For a 10 to 15 minute survey, two or three open questions are usually enough. Put the most important one early, while people still have energy.
+
+## Writing good open questions
+- Ask one thing at a time: "What did you like most about the ad?"
+- Be specific: "Why did you choose this brand?" is better than "Any comments?"
+- Give a hint of length: "In a few words..."
+
+## Check the answers
+Open answers are also a quality check. Gibberish, copied text and one-letter answers are warning signs.
+
+## FAQ
+Q: Should open questions be mandatory?
+A: Only the key ones. Optional ones reduce frustration.
+Q: Are voice answers an option?
+A: Some survey tools support them. Check your client's platform.
+
+=== Translating Surveys: A Simple Quality Process
+cat: Survey Operations
+kw: survey translation process, translate questionnaire, multilingual survey quality, back translation survey
+desc: A poor translation can ruin a multi-language study. A simple process to get survey translations right.
+date: 2027-02-10
+---
+When a survey runs in several languages, each version must ask exactly the same thing. Small translation errors can change the meaning and the results.
+
+## A simple process
+1. **Translate:** use a translator who is a native speaker of the target language.
+2. **Review:** a second native speaker checks meaning, not just grammar.
+3. **Back-check key questions:** translate screeners and key questions back into English to confirm the meaning.
+4. **Test the live survey:** check every language version on a phone.
+
+## Common problems
+- Scales whose labels do not match across languages.
+- Brand names or terms that should not be translated.
+- Text that is too long for buttons on mobile.
+- Formal language that feels unnatural to respondents.
+
+## Plan the time
+Translation and review add days. Include them in the timeline from the start.
+
+## FAQ
+Q: Can machine translation be used?
+A: As a first draft, perhaps. A native speaker must still review it.
+Q: Who pays for translation?
+A: Agree this in the quote. Often the client provides it or pays separately.
+
+=== What Is a Sample Marketplace?
+cat: Panel & Sampling
+kw: sample marketplace, programmatic sample, panel exchange, buy survey sample online
+desc: Sample marketplaces connect buyers with many panels at once. How they work and what to watch for.
+date: 2027-02-11
+---
+A sample marketplace is a platform where buyers can reach respondents from many panels through one system. It is sometimes called programmatic sample or a panel exchange.
+
+## How it works
+1. The buyer sets the audience, quotas, length and price.
+2. Many panels can send respondents who match.
+3. The buyer pays per complete.
+
+## Benefits
+- Fast access to large numbers of people.
+- Easy to launch small and quick projects.
+- Prices are visible up front.
+
+## Things to watch
+- **Quality varies by source.** Check data carefully.
+- **Less control** over which panels are used.
+- **Blending changes** from day to day, which matters for trackers.
+
+## Where fieldwork teams fit
+Many teams use marketplaces alongside direct vendors. Keep each source on its own link so you can compare quality fairly.
+
+## FAQ
+Q: Are marketplaces cheaper?
+A: Sometimes, but rejections and poor quality can raise the real cost.
+Q: Are they good for B2B?
+A: For niche B2B audiences, direct specialist vendors often work better.
+
+=== Response Rate, Incidence and Conversion: Three Numbers Explained
+cat: Market Research Basics
+kw: response rate vs incidence rate, conversion rate survey, survey metrics explained, ir vs conversion
+desc: Response rate, incidence and conversion are often mixed up. A simple explanation with one example.
+date: 2027-02-12
+---
+Three numbers come up in almost every fieldwork conversation. They sound similar but measure different things.
+
+## Response rate
+Out of everyone invited, how many started the survey? If 1,000 people are invited and 200 click, the response rate is 20%.
+
+## Incidence rate (IR)
+Out of the people who answered the screener, how many qualified? If 200 start and 50 qualify, incidence is 25%.
+
+## Conversion rate
+Out of everyone who entered the survey, how many completed it? If 200 enter and 40 complete, conversion is 20%.
+
+## Why the difference matters
+- Low response rate: an invitation or panel problem.
+- Low incidence: the audience is rare, which affects price.
+- Low conversion with good incidence: drop-offs, survey problems or quota fulls.
+
+## FAQ
+Q: Which number decides the price?
+A: Mostly incidence and survey length.
+Q: Which number should vendors watch?
+A: Conversion, together with terminates and quality.
+
+=== How to Handle a Dispute With a Vendor Over Completes
+cat: Vendor Management
+kw: vendor dispute completes, survey vendor disagreement, reconcile vendor completes, vendor payment dispute
+desc: Vendors and fieldwork teams sometimes disagree on complete counts. A fair, calm way to settle it.
+date: 2027-02-13
+image: screens/desktop-leads.webp
+---
+At the end of a project, a vendor's count does not match yours. Handled badly, this can end a good relationship. Handled well, it builds trust.
+
+## Step 1: Compare records
+Ask the vendor for their list of respondent IDs and compare it with your completes for that vendor. Most gaps show up quickly.
+
+## Step 2: Find the cause
+- Respondents who completed but did not return through the redirect.
+- Completes removed by the client for quality.
+- Duplicates counted twice on one side.
+
+## Step 3: Explain with evidence
+Share the IDs in question and the reason for each. Avoid general statements.
+
+## Step 4: Agree and record
+Agree the final number in writing before invoicing.
+
+## Prevent disputes
+- Give each vendor their own redirect links.
+- Share removals with reasons during the project, not only at the end.
+- Have a written rule for client rejections.
+
+## FAQ
+Q: Who is right when records differ?
+A: Usually the record that can be matched to respondent IDs.
+Q: Should I pay for completes the client removed?
+A: That depends on your agreement. Write the rule down before the project.
+
+=== AI-Written Answers: A New Risk for Survey Quality
+cat: Data Quality & Fraud
+kw: ai survey fraud, chatgpt survey answers, ai generated open ends, survey bot detection
+desc: AI tools can write convincing survey answers. Signs to watch for and practical ways to protect data quality.
+date: 2027-02-14
+image: screens/desktop-fraud.webp
+---
+AI tools make it easy to write long, fluent answers to open questions. Some fraudsters use them to pass quality checks. Fieldwork teams need to know what to look for.
+
+## Warning signs
+- Very long, polished answers from people who rush the rest of the survey.
+- Answers that sound like a textbook rather than a person.
+- The same structure or phrases across many respondents.
+- Answers that do not match earlier choices in the survey.
+
+## Practical defences
+1. Combine checks: time taken, duplicates, attention checks and open answers.
+2. Ask questions about personal experience that are hard to answer generically.
+3. Compare suspicious answers across respondents for repeated wording.
+4. Watch sources: if one vendor shows many such answers, pause and investigate.
+
+## Do not overreact
+Some people simply write well. Look for several signs together before removing a complete.
+
+## FAQ
+Q: Can tools detect AI-written text perfectly?
+A: No. Treat any detector as one signal among many.
+Q: Do closed questions help?
+A: Yes. Consistency checks between closed questions are harder to fake.
+
+=== How to Organise Vendors by Country and Audience
+cat: Vendor Management
+kw: organise survey vendors, vendor list by country, sample vendor database, choose vendor by audience
+desc: A growing vendor list gets messy fast. A simple way to organise vendors so you pick the right one in seconds.
+date: 2027-02-15
+image: screens/desktop-vendors.webp
+---
+When you work with dozens of vendors, choosing the right one for a new project should not depend on memory.
+
+## Record the basics for each vendor
+- Countries they cover well.
+- Audiences: consumer, B2B, healthcare, niche groups.
+- Typical CPI range.
+- Contact person and response time.
+- Quality notes from past projects.
+
+## Group them
+Group vendors by country and audience so you can shortlist quickly when a bid arrives.
+
+## Keep notes current
+After each project, add one line: what went well and what did not. Over time, these notes become your most valuable data.
+
+## Review twice a year
+Remove vendors you no longer use and mark ones that improved or got worse.
+
+## FAQ
+Q: Where should this list live?
+A: In a shared system your team can access, not in one person's spreadsheet.
+Q: How many vendors per country is enough?
+A: Two or three reliable ones per main audience is a good start.
+
+=== Building a Research Business on Repeat Clients
+cat: Growth & Business
+kw: repeat clients research business, client retention fieldwork, market research client loyalty, grow research agency
+desc: New clients are expensive to win. How fieldwork businesses turn one project into years of steady work.
+date: 2027-02-16
+---
+Most steady research businesses run on repeat clients. Winning a new client takes time and effort; keeping one is mostly about doing simple things well.
+
+## What makes clients come back
+- **Reliability:** delivering what you promised, when you promised.
+- **Honesty:** telling them early when something is hard.
+- **Easy communication:** quick, clear replies.
+- **Clean data:** few rejections and no surprises.
+
+## Habits that help
+1. Send a short summary at the end of every project.
+2. Ask what could be better, and act on it.
+3. Remember their preferences: report format, update times, contacts.
+4. Check in between projects without pushing for work.
+
+## Measure it
+Track what share of your revenue comes from clients who have worked with you before. If it grows, you are building something lasting.
+
+## FAQ
+Q: Should repeat clients get lower prices?
+A: Sometimes a small volume discount makes sense, but reliability matters more to them than price.
+Q: What if a client stops sending work?
+A: Ask politely why. The answer is often useful.
+
+=== Final Data Delivery: A Quality Checklist
+cat: Data Quality & Fraud
+kw: survey data delivery checklist, final data quality check, survey data cleaning, deliver survey data client
+desc: The last check before sending data protects your reputation. A short checklist for clean final delivery.
+date: 2027-02-17
+---
+The final data file is what the client remembers. A few minutes of checking can prevent embarrassing questions later.
+
+## Check the counts
+- Total completes match the agreed number.
+- Each quota group is filled correctly.
+- Completes per vendor match your records.
+
+## Check the quality
+- Speeders and straight-liners have been reviewed.
+- Duplicate respondent IDs have been removed.
+- Open answers have been checked for gibberish.
+
+## Check the file
+- Correct file format and labels.
+- No personal data that the client should not receive.
+- A short note explaining any removals.
+
+## Get a second pair of eyes
+On important projects, ask a colleague to check the file before it goes out.
+
+## FAQ
+Q: Should I send removed completes too?
+A: Only if the client asks, clearly marked as removed.
+Q: How fast should data be delivered after close?
+A: Agree it in advance. Many clients expect it within one or two working days.
+
+=== Interview Questions for Survey Project Manager Roles
+cat: Careers & Skills
+kw: survey project manager interview questions, market research interview, fieldwork pm interview, research operations job
+desc: Common interview questions for survey project manager roles, with tips on how to answer them well.
+date: 2027-02-18
+---
+Whether you are hiring or applying, these questions come up often in interviews for fieldwork and survey project manager roles.
+
+## Basics
+- **What is the difference between a terminate and a quota full?** Show you understand redirects and quotas.
+- **How is CPI decided?** Mention incidence, length, audience and country.
+
+## Situations
+- **A project is behind schedule two days before the deadline. What do you do?** Talk about checking vendors, quotas and telling the client early.
+- **A vendor's data is poor. How do you handle it?** Explain pausing, checking evidence and talking to the vendor calmly.
+
+## Skills
+- **How do you organise many live projects?** Describe your routine and tools.
+- **How good are your Excel skills?** Be honest and give examples.
+
+## Tips for candidates
+Use real examples from your experience. Interviewers value honesty and clear thinking more than perfect answers.
+
+## FAQ
+Q: Do I need research experience to apply?
+A: Junior roles often accept people with strong organisation and communication skills.
+Q: What should I ask the interviewer?
+A: Ask about the team, tools and the types of projects they run.
+
+=== Managing Fieldwork From Your Phone With PrimeBzr
+cat: PrimeBzr Guides
+kw: manage survey projects on phone, fieldwork mobile app, primebzr mobile, survey dashboard phone
+desc: You are not always at your desk when fieldwork needs attention. How to check projects, vendors and leads from your phone.
+date: 2027-02-19
+image: screens/mobile-home.webp
+---
+Fieldwork does not stop when you leave your desk. PrimeBzr works on phones, so you can check what matters wherever you are.
+
+## Install it like an app
+Open PrimeBzr in your phone's browser and add it to your home screen. It then opens like an app, with its own icon.
+
+## What you can do on the phone
+- See today's leads, completes and terminates on the home screen.
+- Open a project and check its numbers.
+- Look through vendors and their results.
+- Filter the leads list to find a respondent or a problem quickly.
+
+## Designed for small screens
+Tables turn into easy cards on phones, and the main sections are in a bar at the bottom of the screen.
+
+## A good habit
+Check the numbers once in the morning and once in the evening. Small problems are easier to fix early.
+
+## FAQ
+Q: Do I need to download anything from an app store?
+A: No. It is added from the browser.
+Q: Is my data stored on the phone?
+A: Pages always load fresh from the server, so private data is not stored on the phone.
+
+=== Likert Scales: Five Points or Seven?
+cat: Survey Design
+kw: likert scale 5 or 7 points, rating scale survey, agree disagree scale, survey scale design
+desc: Rating scales appear in almost every survey. How to choose the number of points and label them clearly.
+date: 2027-02-20
+---
+A Likert scale asks how much people agree or disagree, or how satisfied they are. The number of points changes how people answer.
+
+## Five points
+- Simple and quick, especially on phones.
+- Easy to label every point.
+- Common for consumer surveys.
+
+## Seven points
+- Allows finer differences.
+- Can work well for experienced or professional audiences.
+- Harder to label clearly on small screens.
+
+## Labelling
+Label every point if you can, or at least both ends and the middle. Clear labels reduce confusion.
+
+## Keep it consistent
+Use the same scale throughout a survey, and the same scale across waves of a tracker. Changing it makes comparisons difficult.
+
+## Should there be a middle point?
+A neutral middle point lets people say they have no opinion. Removing it forces a choice, which some clients prefer. Agree it with the client.
+
+## FAQ
+Q: Is a 10-point scale better?
+A: It is common for scores like NPS, but long scales are tiring for agree/disagree grids.
+Q: Should the positive end be on the left or right?
+A: Either works. Keep it the same throughout the survey.
