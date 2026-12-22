@@ -16,5 +16,6 @@ if (PHP_SAPI !== 'cli') {
     }
 }
 @set_time_limit(120);
+setting_save('cron_last_at', (string) time()); // shown on Super Admin > Claude Help
 pro_tick(true);
 echo "OK " . date('c') . "\n";

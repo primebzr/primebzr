@@ -13,7 +13,7 @@ DirectoryIndex index.php index.html
 
     # --- 1. Block private files and folders ---
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
-    RewriteRule ^(includes|setup|logs)(/|$) - [F,L,NC]
+    RewriteRule ^(includes|setup|logs|private)(/|$) - [F,L,NC]
     RewriteRule ^config(\.sample)?\.php$ - [F,L,NC]
     RewriteRule \.(sql|md|log|bak|old|ini|sh|bat|lock|dist|yml|yaml)$ - [F,L,NC]
 

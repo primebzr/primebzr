@@ -15,3 +15,7 @@
 !/dashboard/storage/.htaccess
 /partner/storage/*
 !/partner/storage/.htaccess
+
+# Private uploads (Claude Help attachments)
+/private/*
+!/private/.htaccess

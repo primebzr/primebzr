@@ -218,6 +218,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['superadmin/payments', 'ri-bank-card-line', 'Payments & Plans'],
                                 ['superadmin/partners', 'ri-user-shared-line', 'Partner logins'],
                                 ['superadmin/activity', 'ri-shield-check-line', 'Activity & Security'],
+                                ['superadmin/claude-help', 'ri-robot-2-line', 'Claude Help', (int) db_value("SELECT COUNT(*) FROM claude_help WHERE status IN ('open', 'working')")],
                             ],
                             'Website' => [
                                 ['superadmin/settings', 'ri-settings-4-line', 'Site Settings'],

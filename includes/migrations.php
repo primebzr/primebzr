@@ -209,6 +209,24 @@ function pb_migrate(mysqli $db, $out)
         KEY `idx_enq_status` (`status`, `created_at`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
 
+    // Super Admin "Claude Help": problems / change requests for Claude to fix.
+    $db->query('CREATE TABLE IF NOT EXISTS `claude_help` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `title` varchar(160) NOT NULL,
+        `body` text NOT NULL,
+        `page_url` varchar(255) NOT NULL DEFAULT \'\',
+        `priority` varchar(10) NOT NULL DEFAULT \'normal\',
+        `status` varchar(12) NOT NULL DEFAULT \'open\',
+        `files` text NULL,
+        `claude_note` text NULL,
+        `created_by` int(11) NOT NULL DEFAULT 0,
+        `created_at` int(11) NOT NULL,
+        `updated_at` int(11) NOT NULL DEFAULT 0,
+        `fixed_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        KEY `idx_ch_status` (`status`, `id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+
     // 6. Plans, profile and login info on accounts; status on projects.
     $newColumns = [
         ['loginadmin', 'plan', "varchar(20) NOT NULL DEFAULT 'free'"],
