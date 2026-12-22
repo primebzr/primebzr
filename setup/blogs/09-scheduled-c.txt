@@ -1,0 +1,361 @@
+=== What Is Sample Blending and When Should You Use It?
+cat: Panel & Sampling
+kw: sample blending, blend survey sample sources, multiple panel sources, sample mix consistency
+desc: Sample blending means mixing respondents from several sources. When it helps, when it hurts, and how to keep results consistent.
+date: 2027-01-16
+---
+Sample blending is the practice of filling one survey from several panels or vendors. Almost every large project uses it, but few teams plan it carefully.
+
+## Why blend
+- One source rarely has enough people for big or niche studies.
+- Different sources reach different kinds of people.
+- If one vendor has a problem, others keep the project moving.
+
+## The risk
+Each source has its own respondents and habits. If the mix changes from wave to wave, results can shift even when the market has not changed.
+
+## How to blend well
+1. Decide the share for each source before launch.
+2. Keep the same mix for tracking studies.
+3. Check key answers by source during soft launch.
+4. Remove a source if its data looks very different without a clear reason.
+
+## Track every source separately
+Give each vendor their own entry link so you always know which completes came from where. Without that, you cannot check the blend at all.
+
+## FAQ
+Q: How many sources is too many?
+A: Most projects work well with two to five sources.
+Q: Should the client know the blend?
+A: Many clients ask for it. Being open builds trust.
+
+=== Why Your Completion Rate Suddenly Dropped (and How to Fix It)
+cat: Survey Operations
+kw: survey completion rate drop, conversion rate drop fieldwork, survey link problem, fix low completion rate
+desc: A sudden fall in completion rate usually has a simple cause. A step-by-step way to find it fast.
+date: 2027-01-17
+image: screens/desktop-leads.webp
+---
+You check the dashboard and the completion rate has halved since yesterday. Before blaming vendors, work through the likely causes in order.
+
+## 1. Is the survey link working?
+Open the link yourself on a phone and a laptop. Errors, slow pages or a closed survey explain many drops.
+
+## 2. Did a quota close?
+If a large group is full, more respondents end as quota full instead of complete.
+
+## 3. Did the client change the screener?
+A tighter screener means more terminates. Ask the client if anything changed.
+
+## 4. Is one vendor responsible?
+Filter the leads by vendor. If only one source dropped, the problem is their targeting or traffic.
+
+## 5. Is it time of day?
+Some audiences convert worse at night or on weekends.
+
+## Fix and record
+Once you find the cause, fix it and note what happened in the project log. Next time the same pattern appears, you will recognise it in minutes.
+
+## FAQ
+Q: What is a normal completion rate?
+A: It depends on incidence and length. Compare against the same project's earlier days, not a general number.
+Q: Should I pause the project?
+A: Pause the vendor or project if traffic is being wasted while you investigate.
+
+=== The Difference Between a Respondent ID and a Panelist ID
+cat: Market Research Basics
+kw: respondent id vs panelist id, rid survey, panelist identifier, survey id tracking
+desc: Respondent IDs and panelist IDs sound alike but serve different purposes. A simple explanation for new project managers.
+date: 2027-01-18
+---
+Survey links carry IDs, and new team members often confuse them. Getting them right is the key to accurate counts and fair rewards.
+
+## Panelist ID
+This is the vendor's own ID for a person in their panel. It stays the same across many surveys and lets the vendor reward the right person.
+
+## Respondent ID (RID)
+This is the ID used for one attempt at one survey. It travels through your entry link, into the client's survey and back through the redirect, so every outcome can be matched.
+
+## Why it matters
+- If the RID is lost, you cannot tell which vendor sent a complete.
+- If the same RID appears twice, it may be a duplicate attempt.
+- Vendors need the RID back to pay the respondent.
+
+## A simple rule
+Never edit or rebuild IDs by hand. Let your system create the entry link and pass the ID through unchanged.
+
+## FAQ
+Q: Can a respondent ID contain personal data?
+A: It should not. Use random or coded IDs only.
+Q: Who creates the RID?
+A: Usually the vendor or panel, sometimes your own system.
+
+=== How to Grow Margin Without Raising Your Prices
+cat: Growth & Business
+kw: improve fieldwork margin, survey business profit, reduce cost per complete, research business efficiency
+desc: Practical ways to earn more per project without asking clients for higher CPIs.
+date: 2027-01-19
+image: screens/desktop-profit.webp
+---
+Raising prices is hard in a competitive market. But many fieldwork businesses leave money on the table through waste they can control.
+
+## Send traffic to your best vendors first
+Vendors with high conversion and low rejection give you a lower real cost per complete. Rank them and give them priority.
+
+## Cut rejected completes
+Every removed complete is a cost with no income. Better quality checks during fieldwork pay for themselves.
+
+## Stop over-quota traffic early
+Watch quotas closely and slow vendors down before groups fill.
+
+## Reduce rework
+Clear briefs and launch checklists mean fewer broken links and re-fielded projects.
+
+## Know your margin per project
+You cannot improve what you do not measure. Check client CPI against vendor CPI for each project and vendor. The [profit view](/features/profit-view) in PrimeBzr Pro shows exactly this.
+
+## FAQ
+Q: Which change gives the biggest gain?
+A: For most teams, sending more traffic to high-quality vendors.
+Q: How fast will I see results?
+A: Usually within one or two months of tracking margin closely.
+
+=== Speeders: How Fast Is Too Fast?
+cat: Data Quality & Fraud
+kw: survey speeders, how fast is too fast survey, minimum completion time, speeding respondents
+desc: Speeders rush through surveys and give careless answers. How to set a fair time limit and handle them.
+date: 2027-01-20
+image: screens/desktop-fraud.webp
+---
+A speeder is a respondent who finishes much faster than a careful person could. Their answers are often random, and clients reject them.
+
+## Setting a threshold
+A common rule is to flag anyone who finishes in less than one third of the median time. For a 15-minute survey with a median of 12 minutes, that means under about 4 minutes.
+
+## Do not rely on time alone
+Some people are simply quick readers. Combine time with other signs:
+- Straight-lining in grids.
+- Nonsense in open answers.
+- Failed attention checks.
+
+## Watch by vendor
+If one vendor sends far more speeders than others, talk to them early. The [fraud shield](/features/fraud-shield) in PrimeBzr Pro flags speeders by comparing each lead's time with the project's normal time.
+
+## Agree the rule up front
+Write the speeder rule in the brief so vendors know what will be removed.
+
+## FAQ
+Q: Should speeders be paid?
+A: Usually not, if the rule was agreed beforehand.
+Q: Is the median better than the average for this?
+A: Yes. A few very slow respondents push the average up.
+
+=== Writing Screener Questions That Do Not Leak the Answer
+cat: Survey Design
+kw: screener question design, avoid leading screener, survey screening tips, qualify respondents honestly
+desc: Badly written screeners tell respondents what to say to qualify. How to write screeners that find the real audience.
+date: 2027-01-21
+---
+If a screener asks "Do you own a car? (We are looking for car owners)", everyone says yes. Good screeners hide what you are looking for.
+
+## Use lists, not yes or no
+Instead of "Do you own a car?", ask "Which of these do you own?" with several options. Only some lead to qualification.
+
+## Add decoy options
+Include items that are not relevant, so the target answer does not stand out.
+
+## Avoid revealing the topic too early
+Start with general questions before the key screener.
+
+## Check for impossible answers
+A respondent who claims to own every item on the list is probably not honest.
+
+## Test with the field team
+Ask a colleague to take the screener and guess what it is looking for. If they guess easily, rewrite it.
+
+## FAQ
+Q: Who writes the screener?
+A: Usually the client or agency, but fieldwork teams can suggest improvements.
+Q: Do good screeners raise terminates?
+A: They may, but the completes you keep are real, which reduces rejections later.
+
+=== Onboarding a New Project Manager in Their First Week
+cat: Careers & Skills
+kw: onboard project manager fieldwork, new survey project manager training, first week plan, train market research ops
+desc: A practical first-week plan to get a new survey project manager productive quickly and safely.
+date: 2027-01-22
+image: screens/desktop-projects.webp
+---
+New project managers make the most mistakes in their first weeks, usually because nobody showed them how things are really done. A simple plan helps.
+
+## Day 1: Basics
+Explain completes, terminates, quota fulls, CPI, IR and LOI with real examples.
+
+## Day 2: Tools
+Give them their own login with limited permissions. Walk through a live project from setup to report.
+
+## Day 3: Shadowing
+Let them watch an experienced colleague launch a project and handle vendors.
+
+## Day 4: Supervised work
+They set up a project; a senior checks it before launch.
+
+## Day 5: Review
+Go through what they learned and what was confusing. Update your SOPs with their questions.
+
+## Use permissions wisely
+Start new people with view access and add more as they grow. PrimeBzr lets you give each team member [their own login with exact permissions](/features/team-permissions).
+
+## FAQ
+Q: Should new PMs handle clients directly?
+A: After a few weeks, with a senior in copy at first.
+Q: What is the most common early mistake?
+A: Sending the wrong link to a vendor. Checklists prevent it.
+
+=== Handling Respondent Data Safely in a Small Fieldwork Team
+cat: Growth & Business
+kw: respondent data security, survey data privacy small team, protect respondent information, dpdp survey data
+desc: Small teams handle sensitive respondent data too. Simple, practical habits that keep it safe.
+date: 2027-01-23
+---
+You do not need a big IT department to protect respondent data. Most leaks come from simple habits that are easy to fix.
+
+## Collect less
+Only keep data you need. Respondent IDs and statuses are usually enough for fieldwork; personal details often are not needed.
+
+## Share less
+Do not paste respondent lists into group chats or personal email. Use shared tools with logins instead.
+
+## Separate access
+Each person should have their own login. When someone leaves, remove their access the same day.
+
+## Delete on schedule
+Agree with clients how long data is kept, and delete it after that.
+
+## Know the law
+India's Digital Personal Data Protection Act and, for European clients, GDPR set rules on consent and data handling. Read the basics and ask a professional for anything complex.
+
+## FAQ
+Q: Are IP addresses personal data?
+A: They can be. Treat them carefully and keep them only as long as needed for quality checks.
+Q: What should I do after a data leak?
+A: Contain it, inform affected clients quickly, and get legal advice.
+
+=== Should You Pay Vendors for Quota Fulls?
+cat: Vendor Management
+kw: pay vendors quota full, quota full payment, vendor compensation over quota, survey vendor fairness
+desc: Quota fulls cost vendors traffic and rewards. Common ways to handle payment fairly and avoid disputes.
+date: 2027-01-24
+---
+When a respondent qualifies but their group is full, the vendor has still spent effort. Whether you pay for that depends on your agreements, but the rule must be clear.
+
+## Common approaches
+- **No payment:** common when quota fulls are few.
+- **Small fixed fee:** often used when the client also pays one.
+- **Paid above a threshold:** only if quota fulls exceed a set share of entries.
+
+## Reduce quota fulls first
+The best approach is to have fewer of them:
+1. Share quota status with vendors daily.
+2. Ask vendors to target open groups.
+3. Pause sources when most groups are full.
+
+## Be consistent
+Apply the same rule to every vendor. Changing it from project to project causes arguments.
+
+## FAQ
+Q: Do clients pay for quota fulls?
+A: Some do, especially when their quotas were wrong. It is worth asking at bid time.
+Q: How do I prove quota full counts?
+A: Use your redirect records per vendor from the leads report.
+
+=== Five Signs a Client Will Pay Late (and What to Do)
+cat: Growth & Business
+kw: client late payment research, survey client payment terms, avoid bad debt fieldwork, invoice follow up
+desc: Late payments hurt small research businesses. Warning signs to watch for and simple steps to protect your cash flow.
+date: 2027-01-25
+---
+A profitable project is only profitable once the client pays. Some warning signs appear early.
+
+## Warning signs
+1. Vague answers about purchase orders.
+2. Payment terms that keep getting longer.
+3. Disputes over small amounts on every invoice.
+4. Different contacts each time you follow up.
+5. Requests to start new projects before old invoices are paid.
+
+## Protect yourself
+- Agree payment terms in writing before fieldwork.
+- Ask for an advance on large projects with new clients.
+- Invoice promptly after the project closes.
+- Follow up a few days before the due date, not after.
+
+## Keep vendors informed
+If a client pays late, tell vendors early rather than missing their payment without warning.
+
+## FAQ
+Q: Is asking for an advance unprofessional?
+A: No. It is common for new clients and large projects.
+Q: When should I stop working with a client?
+A: When unpaid invoices keep growing despite clear reminders.
+
+=== How to Close a Survey Project Cleanly
+cat: Survey Operations
+kw: close survey project, end fieldwork checklist, project closure survey, stop vendor traffic
+desc: Closing a project well protects your budget and your vendor relationships. A short checklist for the last day of fieldwork.
+date: 2027-01-26
+image: screens/desktop-projects.webp
+---
+Closing a project sounds simple, but traffic that keeps arriving after the target is reached wastes money and frustrates respondents.
+
+## Before you close
+1. Confirm the client has the completes they need.
+2. Check quotas are all met.
+3. Tell vendors the exact time traffic will stop.
+
+## At close
+- Change the project status to closed so new entries stop.
+- Ask the client to close the survey on their platform too.
+- Note the final counts per vendor.
+
+## After close
+- Reconcile completes with the client.
+- Share final numbers with each vendor.
+- Archive the brief and any notes.
+
+## Pause or close?
+Pause when you may need more completes later. Close when the project is finished.
+
+## FAQ
+Q: What happens to respondents who arrive after closing?
+A: They should see a clear message that the survey is closed.
+Q: Should I keep project data after closing?
+A: Keep what you need for invoicing and agreed retention, then delete the rest.
+
+=== A Beginner's Guide to Survey Weighting
+cat: Market Research Basics
+kw: survey weighting explained, weighting survey data, sample weighting beginner, representative survey results
+desc: Weighting adjusts survey results so the sample matches the population. A simple introduction for fieldwork teams.
+date: 2027-01-27
+---
+Even with careful quotas, a sample rarely matches the population exactly. Weighting adjusts the results so each group counts in the right proportion.
+
+## A simple example
+The population is half men and half women. Your sample has 60% women and 40% men. Weighting gives each man a little more weight and each woman a little less, so the results reflect a 50/50 split.
+
+## Why fieldwork teams should care
+Heavy weighting makes results less reliable. Good quota control during fieldwork means less weighting later, which clients value.
+
+## Common weighting variables
+- Age and gender.
+- Region.
+- Income or education, depending on the study.
+
+## Limits of weighting
+Weighting cannot fix a group that is almost missing. If you have very few older respondents, giving them huge weights makes results unstable.
+
+## FAQ
+Q: Who does the weighting?
+A: Usually the client's analysts, not the fieldwork team.
+Q: Can weighting fix bad data?
+A: No. It adjusts proportions, not quality.
