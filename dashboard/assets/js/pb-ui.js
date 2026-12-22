@@ -130,3 +130,65 @@
     document.addEventListener('pb:load', function (e) { shortPh(e.detail && e.detail.root); });
     if (mqPhone.addEventListener) { mqPhone.addEventListener('change', function () { shortPh(); }); }
 })();
+
+/* After an action (a POST form: update, status, delete ...), come back to the same page and place,
+ * and briefly highlight the row that changed.
+ * - Every POST form carries _pb_back (this page's path + query); the server's safe_redirect() uses it
+ *   when the handler sends you back to this page without a query, so page 23 stays page 23.
+ * - The scroll position and the row (found by its hidden id field) are remembered for a few seconds. */
+(function () {
+    var KEY = 'pbReturn';
+    var SKIP = /^(_pb_back|csrf_token|_token|action|token)$/;
+    function rowOf(el) { return el.closest('tr, .pb-ch-item, .list-group-item, .pb-row, li, .card') || el; }
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form || form.tagName !== 'FORM' || (form.getAttribute('method') || 'get').toLowerCase() !== 'post') { return; }
+        try { if (new URL(form.action, location.href).origin !== location.origin) { return; } } catch (x) { return; }
+        var back = form.querySelector('input[name="_pb_back"]');
+        if (!back) {
+            back = document.createElement('input');
+            back.type = 'hidden';
+            back.name = '_pb_back';
+            form.appendChild(back);
+        }
+        back.value = location.pathname + location.search;
+        var idName = '', idVal = '';
+        Array.prototype.some.call(form.querySelectorAll('input[type="hidden"][name]'), function (i) {
+            if (SKIP.test(i.name) || !/^[A-Za-z0-9_.:-]{1,64}$/.test(i.value)) { return false; }
+            idName = i.name; idVal = i.value; return true;
+        });
+        try {
+            sessionStorage.setItem(KEY, JSON.stringify({ p: location.pathname, y: window.pageYOffset, n: idName, v: idVal, t: Date.now() }));
+        } catch (x) {}
+    }, true); // capture: runs before the page loader reads the form
+
+    function restore() {
+        var s;
+        try { s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (x) { return; }
+        if (!s || Date.now() - s.t > 20000 || s.p !== location.pathname || location.hash) { return; }
+        var row = null;
+        if (s.n && s.v) {
+            var inp = null;
+            Array.prototype.some.call(document.querySelectorAll('form input[type="hidden"][name]'), function (i) {
+                if (i.name === s.n && i.value === s.v) { inp = i; return true; }
+                return false;
+            });
+            if (inp) { row = rowOf(inp); }
+        }
+        var jump = function () {
+            if (!row) { window.scrollTo(0, s.y); return; }
+            var r = row.getBoundingClientRect();
+            if (r.top < 70 || r.bottom > window.innerHeight - 70) {
+                window.scrollTo(0, Math.max(0, window.pageYOffset + r.top - window.innerHeight / 3));
+            }
+        };
+        jump();
+        setTimeout(jump, 0); // again after any scroll the page loader does
+        if (row) {
+            row.classList.add('pb-row-flash');
+            setTimeout(function () { row.classList.remove('pb-row-flash'); }, 2600);
+        }
+    }
+    if (document.readyState !== 'loading') { restore(); } else { document.addEventListener('DOMContentLoaded', restore); }
+    document.addEventListener('pb:load', restore);
+})();

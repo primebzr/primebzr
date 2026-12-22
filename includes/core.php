@@ -417,8 +417,36 @@ function safe_redirect($url)
     if (!preg_match('#^https?://#i', $url) && !preg_match('#^/?[a-z0-9_\-./?=&%]*$#i', $url)) {
         $url = base_url();
     }
+    $url = pb_return_url($url);
     header('Location: ' . $url);
     exit;
+}
+
+/**
+ * After a POST action the dashboard sends _pb_back (the page the form was on, e.g. /dashboard/add-blogs?page=23).
+ * If the handler sends the user back to that same page without a query, keep the query, so page 23 stays
+ * page 23 and filters stay set. Other redirects (another page, or a target with its own query) are unchanged.
+ */
+function pb_return_url($url)
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST' || empty($_POST['_pb_back']) || !is_string($_POST['_pb_back'])) {
+        return $url;
+    }
+    $back = (string) $_POST['_pb_back'];
+    if (strlen($back) > 1500 || !preg_match('#^/(?!/)[A-Za-z0-9_\-./%]*\?[A-Za-z0-9_\-.~=&%+,:\[\]]+$#', $back)) {
+        return $url; // no query to keep, or not a plain path on this site
+    }
+    $t = parse_url($url);
+    if ($t === false || isset($t['query'])) {
+        return $url;
+    }
+    $bPath = (string) parse_url($back, PHP_URL_PATH);
+    $tPath = isset($t['path']) ? (string) $t['path'] : '/';
+    if (rtrim($bPath, '/') !== rtrim($tPath, '/')) {
+        return $url;
+    }
+    $origin = isset($t['host']) ? (isset($t['scheme']) ? $t['scheme'] : 'https') . '://' . $t['host'] . (isset($t['port']) ? ':' . $t['port'] : '') : '';
+    return $origin . $back . (isset($t['fragment']) ? '#' . $t['fragment'] : '');
 }
 
 /** Sends the user back to the referring page of this site (or home). */
