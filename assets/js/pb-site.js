@@ -11,7 +11,7 @@
         if ('IntersectionObserver' in window && !reduce) {
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('pb-in'); io.unobserve(en.target); } });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0, rootMargin: '0px 0px -40px 0px' }); // 0: tall blocks must show too
             Array.prototype.forEach.call(items, function (el) { io.observe(el); });
         } else {
             Array.prototype.forEach.call(items, function (el) { el.classList.add('pb-in'); });

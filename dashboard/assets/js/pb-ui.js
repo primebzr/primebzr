@@ -34,7 +34,7 @@
                     en.target.classList.add('pb-in');
                     io.unobserve(en.target);
                 });
-            }, { threshold: 0.08 });
+            }, { threshold: 0 }); // 0 = as soon as any part shows (a very tall card never reaches a % of the screen)
             Array.prototype.forEach.call(items, function (el) { io.observe(el); });
             var co = new IntersectionObserver(function (entries) {
                 entries.forEach(function (en) {

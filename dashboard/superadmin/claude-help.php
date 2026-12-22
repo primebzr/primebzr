@@ -160,6 +160,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 /* ---------- list: newest first ---------- */
 $st = list_state();
+$st['per'] = 10; // each item can be long (replies, screenshots): 10 per page keeps it light on a phone
+$st['offset'] = ($st['page'] - 1) * $st['per'];
 $total = (int) db_value('SELECT COUNT(*) FROM claude_help');
 $rows = db_rows("SELECT * FROM claude_help ORDER BY id DESC LIMIT ? OFFSET ?", 'ii', [$st['per'], $st['offset']]);
 
