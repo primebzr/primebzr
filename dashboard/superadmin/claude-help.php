@@ -143,7 +143,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 /* ---------- list: newest first ---------- */
 $st = list_state();
 $total = (int) db_value('SELECT COUNT(*) FROM claude_help');
-$rows = db_rows("SELECT * FROM claude_help ORDER BY FIELD(status, 'fixed', 'working', 'open', 'closed'), id DESC LIMIT ? OFFSET ?", 'ii', [$st['per'], $st['offset']]);
+$rows = db_rows("SELECT * FROM claude_help ORDER BY id DESC LIMIT ? OFFSET ?", 'ii', [$st['per'], $st['offset']]);
 
 include __DIR__ . '/../header.php';
 ?>
