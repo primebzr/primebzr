@@ -6,8 +6,8 @@ require_once PB_ROOT . '/includes/site-content.php';
 
 $site = (string) setting('site_name');
 $page_name = 'How it works';
-$page_title = 'How ' . $site . ' Works – Survey Entry Links, Redirects & Live Tracking Explained';
-$page_description = 'See how ' . $site . ' connects your vendors and your client\'s survey: unique entry links, automatic redirects for complete, terminate, quota full and security terminate, and live reports.';
+$page_title = 'How ' . $site . ' Works – Entry Links, Redirects & Tracking';
+$page_description = 'See how ' . $site . ' connects your vendors and your client\'s survey: unique entry links, automatic redirects for every result, and live reports.';
 $crumbs = [['How it works', main_url() . '/how-it-works']];
 $steps = [
     ['Add your vendors', 'Save each vendor once with their complete, terminate, quota full and security terminate URLs. Put {uid} where the vendor expects their respondent ID.', 'desktop-vendors', 'Vendor list'],

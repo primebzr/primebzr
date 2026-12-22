@@ -9,7 +9,7 @@ $terms = site_glossary();
 $features = site_features();
 ksort($terms, SORT_NATURAL | SORT_FLAG_CASE);
 $page_name = 'Glossary';
-$page_title = 'Survey Glossary – CPI, IR, LOI, Complete, Terminate, Quota Full & More | ' . $site;
+$page_title = 'Survey Glossary – CPI, IR, LOI, Quota Full & More | ' . $site;
 $page_description = 'Plain-language definitions of market research and survey fieldwork terms: complete, terminate, quota full, security terminate, CPI, IR, LOI, redirects, RID and more.';
 $page_keywords = 'survey glossary, what is CPI in surveys, what is IR incidence rate, LOI meaning, quota full meaning, terminate meaning survey, survey redirect meaning';
 $crumbs = [['Glossary', main_url() . '/glossary']];

@@ -7,8 +7,8 @@ require_once PB_ROOT . '/includes/site-content.php';
 $site = (string) setting('site_name');
 $features = site_features();
 $page_name = 'Features';
-$page_title = 'Features – Survey Redirects, Vendors, Live Reports & Team Access | ' . $site;
-$page_description = 'Everything ' . $site . ' does: survey redirect tracking, vendor management, multi-country projects, live reports, exports, duplicate protection, team and client logins, a phone app, and on Pro a vendor scorecard, profit view, fraud shield, alerts, client progress links and an API.';
+$page_title = 'Features – Survey Redirects, Vendors & Reports | ' . $site;
+$page_description = 'Everything ' . $site . ' does: survey redirects, vendors, live reports, team logins and a phone app. Pro adds a vendor scorecard, profit view, fraud shield and API.';
 $page_keywords = 'survey redirect software, survey vendor management, panel management features, survey project tracking, survey quota management';
 $crumbs = [['Features', main_url() . '/features']];
 $page_jsonld = [site_breadcrumb_ld($crumbs), [

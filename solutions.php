@@ -7,7 +7,7 @@ require_once PB_ROOT . '/includes/site-content.php';
 $site = (string) setting('site_name');
 $solutions = site_solutions();
 $page_name = 'Solutions';
-$page_title = 'Solutions for Panel Companies, Research Agencies & Survey Project Managers | ' . $site;
+$page_title = 'Solutions for Panel Companies & Research Agencies | ' . $site;
 $page_description = $site . ' helps panel companies, market research agencies, fieldwork project managers and freelancers run survey projects, vendors and redirects from one dashboard.';
 $crumbs = [['Solutions', main_url() . '/solutions']];
 $page_jsonld = [site_breadcrumb_ld($crumbs)];

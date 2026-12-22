@@ -20,7 +20,7 @@ $urls = [
     [$base . '/contact', $today, 'monthly', '0.6'],
     [$base . '/security', $today, 'monthly', '0.6'],
     [$base . '/dashboard/register', $today, 'monthly', '0.8'],
-    [$base . '/dashboard/login', $today, 'monthly', '0.5'],
+    [$base . '/dashboard/login/', $today, 'monthly', '0.5'],
     [$base . '/privacy-policy', '', 'yearly', '0.3'],
     [$base . '/terms-and-conditions', '', 'yearly', '0.3'],
     [$base . '/return-policy', '', 'yearly', '0.3'],

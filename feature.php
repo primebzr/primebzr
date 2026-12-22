@@ -15,7 +15,7 @@ $f = $features[$slug];
 $site = (string) setting('site_name');
 $url = main_url() . '/features/' . $slug;
 $page_title = $f['title'] . ' | ' . $site;
-$page_description = $f['desc'];
+$page_description = isset($f['meta']) ? $f['meta'] : $f['desc'];
 $page_canonical = $url;
 if (site_shot_exists($f['shots'][0])) {
     $page_image = site_shot_url($f['shots'][0]);

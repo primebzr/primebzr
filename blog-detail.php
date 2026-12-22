@@ -58,7 +58,7 @@ if (count($related) < 3) {
 }
 
 $page_name = $blog['title'];
-$page_title = $title . ' | ' . setting('site_name');
+$page_title = mb_strlen($title) > 52 ? $title : $title . ' | ' . setting('site_name'); // keep titles short for Google
 $page_description = blog_excerpt($blog, 40);
 $page_keywords = $blog['keywords'] !== '' ? $blog['keywords'] : null;
 $og_type = 'article';

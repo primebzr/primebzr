@@ -32,8 +32,8 @@ $faqs = [
     ['Can I cancel anytime?', 'Yes. Paid plans are not auto-renewed. When a plan ends your account moves to Free and your data stays.'],
 ];
 
-$page_title = $site . ' – Survey Project & Vendor Management Dashboard | Free Plan';
-$page_description = 'Manage survey projects, vendors, redirects and live reports in one dashboard. Free forever plan for beginners, powerful tools for agencies. Start free – no card needed.';
+$page_title = $site . ' – Free Survey Project & Vendor Management Tool';
+$page_description = 'Manage survey projects, vendors, redirects and live reports in one dashboard. Free plan for beginners, powerful tools for agencies. No card needed.';
 $page_jsonld = [[
     '@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication',
     'operatingSystem' => 'Web', 'url' => main_url(), 'description' => $page_description,

@@ -23,7 +23,8 @@ function site_features()
     return [
         'survey-redirects' => [
             'icon' => 'la-exchange-alt', 'name' => 'Survey redirects',
-            'title' => 'Survey Redirect Management – Complete, Terminate, Quota Full & Security Links',
+            'title' => 'Survey Redirects: Complete, Terminate, Quota Full',
+            'meta' => 'One set of redirect URLs for your client. PrimeBzr records every complete, terminate and quota full and sends each respondent back to the right vendor.',
             'h1' => 'Survey redirects that <span class="pb-grad-text">track themselves</span>',
             'desc' => 'Give your client one set of redirect URLs. PrimeBzr records every complete, terminate, quota full and security terminate and sends each respondent back to the right vendor page with their own ID.',
             'short' => 'Complete, terminate, quota full and security terminate are recorded and sent back to each vendor automatically.',
@@ -72,7 +73,7 @@ function site_features()
         ],
         'project-management' => [
             'icon' => 'la-folder-open', 'name' => 'Project management',
-            'title' => 'Survey Project Management – Multi-Country Links, CPI, Targets & Status',
+            'title' => 'Survey Project Management – Links, CPI & Targets',
             'h1' => 'Every survey project, <span class="pb-grad-text">live or paused in one click</span>',
             'desc' => 'Create survey projects with one or many country links, each with its own CPI, target and quota. See live counts per project and pause or close traffic instantly.',
             'short' => 'Multi-country links with their own CPI and target, live counts and one-click pause or close.',
@@ -94,7 +95,7 @@ function site_features()
         ],
         'live-reports' => [
             'icon' => 'la-chart-area', 'name' => 'Live reports',
-            'title' => 'Live Survey Reports – Leads, Completion Rate, Earnings & Exports',
+            'title' => 'Live Survey Reports – Leads, Completes & Exports',
             'h1' => 'Live reports your team <span class="pb-grad-text">actually reads</span>',
             'desc' => 'Every respondent with the result, by project, vendor or date. Completion rate, estimated earnings, best traffic hours and CSV export with safe date ranges.',
             'short' => 'Leads by project, vendor and date with completion rate, earnings estimate and exports.',
@@ -158,7 +159,7 @@ function site_features()
         ],
         'mobile-app' => [
             'icon' => 'la-mobile-alt', 'name' => 'Mobile app',
-            'title' => 'Survey Dashboard on Your Phone – Install the PrimeBzr App',
+            'title' => 'Survey Dashboard on Your Phone – Install the App',
             'h1' => 'Your survey dashboard, <span class="pb-grad-text">in your pocket</span>',
             'desc' => 'Install PrimeBzr on your phone from the login page or dashboard. Check leads, pause a project or copy a link from anywhere.',
             'short' => 'Install the dashboard on your phone and manage projects from anywhere.',
@@ -177,7 +178,7 @@ function site_features()
         ],
         'vendor-scorecard' => [
             'icon' => 'la-medal', 'name' => 'Vendor scorecard',
-            'title' => 'Survey Vendor Scorecard – Rank Panel Suppliers by Quality & Cost per Complete',
+            'title' => 'Survey Vendor Scorecard – Rank Panel Suppliers',
             'h1' => 'Know which vendors <span class="pb-grad-text">are worth paying</span>',
             'desc' => 'A Pro plan ranking of your vendors by completion rate and clean traffic, with what each complete really costs you – for any date range.',
             'short' => 'Pro: vendors ranked by completion rate and clean traffic, with cost per complete.',
@@ -197,7 +198,7 @@ function site_features()
         ],
         'profit-view' => [
             'icon' => 'la-coins', 'name' => 'Profit view',
-            'title' => 'Survey Project Profit – Client CPI minus Vendor CPI, per Project and Vendor',
+            'title' => 'Survey Project Profit – Client CPI minus Vendor CPI',
             'h1' => 'See what every project <span class="pb-grad-text">really earns</span>',
             'desc' => 'A Pro plan view of your margin: client CPI minus what you pay the vendor, for every complete, by project and by vendor.',
             'short' => 'Pro: client CPI minus vendor CPI for every complete – margin by project and vendor.',
@@ -217,7 +218,7 @@ function site_features()
         ],
         'fraud-shield' => [
             'icon' => 'la-user-shield', 'name' => 'Fraud shield',
-            'title' => 'Survey Fraud Detection – Speeders, IP Changes, Repeat Respondents & IP Clusters',
+            'title' => 'Survey Fraud Detection – Speeders & Repeat IPs',
             'h1' => 'Catch bad respondents <span class="pb-grad-text">before your client does</span>',
             'desc' => 'A Pro plan list of respondents that look risky, with the reason for each, and one click to mark them as security terminates.',
             'short' => 'Pro: flags speeders, IP changes, repeat respondents and IP clusters.',
@@ -238,7 +239,8 @@ function site_features()
         ],
         'alerts-automation' => [
             'icon' => 'la-bell', 'name' => 'Alerts & auto-pause',
-            'title' => 'Survey Quota Alerts, Daily Summary & Automatic Project Pause',
+            'title' => 'Survey Quota Alerts, Daily Summary & Auto Pause',
+            'meta' => 'Pro e-mail alerts when a project nears its target or a vendor sends too many terminates, a daily summary, and an automatic pause at target.',
             'h1' => 'Hear about it <span class="pb-grad-text">before it becomes a problem</span>',
             'desc' => 'Pro plan e-mail alerts when a project nears or hits its target or a vendor sends too many terminates, a daily summary, and an automatic pause when the target is reached.',
             'short' => 'Pro: e-mail alerts, a daily summary and automatic pause at target.',
@@ -259,7 +261,7 @@ function site_features()
         ],
         'client-links' => [
             'icon' => 'la-share-square', 'name' => 'Client links & invoices',
-            'title' => 'Live Survey Progress Link for Clients & Printable Project Invoice',
+            'title' => 'Live Survey Progress Link for Clients & Invoices',
             'h1' => 'Stop sending <span class="pb-grad-text">"how many completes?"</span> updates',
             'desc' => 'Pro plan: share a live progress page with your client and print an invoice for a project in a few clicks.',
             'short' => 'Pro: a live progress page for your client and a ready-to-print invoice.',
@@ -279,7 +281,7 @@ function site_features()
         ],
         'api-webhooks' => [
             'icon' => 'la-code', 'name' => 'API & webhooks',
-            'title' => 'Survey Panel API & Webhooks – Projects, Vendors and Leads in Your Own Tools',
+            'title' => 'Survey Panel API & Webhooks for Your Own Tools',
             'h1' => 'Connect PrimeBzr <span class="pb-grad-text">to your own tools</span>',
             'desc' => 'Pro plan: a read-only API for your projects, vendors and leads, and webhooks that send every new respondent and result to your server.',
             'short' => 'Pro: read-only API and instant webhooks for every respondent and result.',
@@ -323,7 +325,7 @@ function site_solutions()
         ],
         'market-research-agencies' => [
             'icon' => 'la-chart-pie', 'name' => 'Research agencies',
-            'title' => 'Fieldwork Management Software for Market Research Agencies',
+            'title' => 'Fieldwork Software for Market Research Agencies',
             'h1' => 'Fieldwork control for <span class="pb-grad-text">research agencies</span>',
             'desc' => 'Run multi-country fieldwork with several sample vendors, watch live completes against target and give clients a read-only view.',
             'lead' => 'Your team runs fieldwork for many studies at once. PrimeBzr gives you one live view of every study, every country and every supplier.',
@@ -340,7 +342,7 @@ function site_solutions()
         ],
         'fieldwork-teams' => [
             'icon' => 'la-clipboard-list', 'name' => 'Project managers',
-            'title' => 'Survey Project Manager Dashboard for Fieldwork & Ops Teams',
+            'title' => 'Survey Project Dashboard for Fieldwork & Ops Teams',
             'h1' => 'A calmer day for <span class="pb-grad-text">survey project managers</span>',
             'desc' => 'See which projects are live, which vendors are sending traffic and which links are close to target – on your laptop and on your phone.',
             'lead' => 'You launch links, watch quotas and answer "how many completes?" all day. PrimeBzr puts those answers on one screen.',
@@ -357,7 +359,7 @@ function site_solutions()
         ],
         'freelancers' => [
             'icon' => 'la-user-graduate', 'name' => 'Freelancers & beginners',
-            'title' => 'Free Survey Project Management Tool for Freelancers & Beginners',
+            'title' => 'Free Survey Project Tool for Freelancers & Beginners',
             'h1' => 'Your first survey projects, <span class="pb-grad-text">done right</span>',
             'desc' => 'Start free with real projects and vendors. A getting-started checklist and plain-language guides explain CPI, IR, LOI and redirects as you go.',
             'lead' => 'New to survey operations or working on your own? Start on the Free plan and learn on real projects without spreadsheets.',
