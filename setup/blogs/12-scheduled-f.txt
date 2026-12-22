@@ -1,0 +1,355 @@
+=== How to Check a Client's Survey Length Before You Quote
+cat: Survey Operations
+kw: check survey length, loi estimate wrong, survey timing test, quote survey length
+desc: Clients often underestimate how long their survey takes. How to check the real length before you agree a price.
+date: 2027-02-21
+---
+A client says the survey takes 10 minutes. In the field, the median turns out to be 18. Your price and your vendors' patience were both based on the wrong number.
+
+## Why estimates go wrong
+- The client times it while skipping questions they know well.
+- Long grids and open questions take longer on phones.
+- Routing means some people see many more questions than others.
+
+## How to check
+1. Ask for a test link or the questionnaire before quoting.
+2. Take the survey yourself at a normal pace, on a phone.
+3. Count the questions and grids; roughly estimate time per question.
+4. Ask which paths are the longest.
+
+## Protect your price
+Write the agreed length into the quote. If the real median is clearly longer after soft launch, it is fair to discuss the price.
+
+## FAQ
+Q: How do I measure the real length?
+A: Use the median time of the first completes, not the average.
+Q: Will vendors complain about longer surveys?
+A: Yes, and their respondents may drop off. Tell them early.
+
+=== What Is a Panel Book and How Do You Make One?
+cat: Panel & Sampling
+kw: panel book, panel profile document, panel size by country, sample provider panel book
+desc: A panel book shows buyers what your panel can deliver. What to include and how to keep it honest.
+date: 2027-02-22
+---
+A panel book is a short document that describes a panel: how many members it has, where they are and what is known about them. Buyers use it to decide whether a panel can deliver their project.
+
+## What to include
+- Active members by country.
+- Breakdown by age, gender and region.
+- Special audiences, such as B2B roles or health conditions.
+- How members are recruited and rewarded.
+- Quality checks you use.
+
+## Be honest
+Use active members, not everyone who ever signed up. Overstating size leads to failed projects and lost trust.
+
+## Keep it current
+Update the numbers at least every few months.
+
+## For fieldwork agencies
+If you work through partners rather than your own panel, describe your network: countries covered, audiences reached and typical timelines.
+
+## FAQ
+Q: What counts as an active member?
+A: Usually someone who responded to at least one invitation in recent months. State your definition.
+Q: Should the panel book include prices?
+A: Usually not. Prices are given per project.
+
+=== Nested Quotas vs Independent Quotas
+cat: Panel & Sampling
+kw: nested quotas, interlocked quotas survey, independent quotas, quota design survey
+desc: Quotas can be set separately or combined. The difference, and why it matters for feasibility and timelines.
+date: 2027-02-23
+---
+Quotas control who is in the sample. They can be set in two ways, and the choice changes how hard a project is.
+
+## Independent quotas
+Each variable has its own targets. For example: 50% men and 50% women, and 25% in each of four age groups. Any combination is fine as long as the totals match.
+
+## Nested (interlocked) quotas
+Targets are set for each combination. For example: men aged 18 to 24 must be exactly 12.5% of the sample.
+
+## Why it matters
+- Nested quotas give a tighter match to the population.
+- They create many small groups, and the last few are often hard to fill.
+- Timelines and costs rise with every extra layer.
+
+## Practical advice
+1. Ask the client if nested quotas are really needed.
+2. Check feasibility for the smallest cells before agreeing.
+3. Track each cell during fieldwork so hard groups get attention early.
+
+## FAQ
+Q: Which is more common?
+A: Independent quotas, with nesting only for key variables.
+Q: Can weighting replace nested quotas?
+A: Partly, but heavy weighting has its own problems.
+
+=== How to Say No to a Project Without Losing the Client
+cat: Growth & Business
+kw: decline survey project, say no to client politely, turn down research project, fieldwork feasibility no
+desc: Sometimes the right answer is no. How to decline a project politely and keep the client coming back.
+date: 2027-02-24
+---
+Taking a project you cannot deliver damages your reputation more than declining it. The trick is to say no in a way that still helps the client.
+
+## When to say no
+- The audience is not feasible in the time given.
+- The price does not cover your costs.
+- The project needs skills or coverage you do not have.
+
+## How to say it
+1. Reply quickly. A fast no is better than a slow maybe.
+2. Explain the reason briefly and honestly.
+3. Offer an alternative: a longer timeline, a relaxed quota or a smaller sample.
+4. If possible, suggest a partner who could help.
+
+## An example
+"Thank you for thinking of us. With the current timeline, we cannot reach 200 cardiologists in this country. With two extra weeks, or a target of 120, we could deliver."
+
+## FAQ
+Q: Will clients stop sending work?
+A: Usually the opposite. Honesty builds trust.
+Q: Should I quote a high price instead of saying no?
+A: Only if you could truly deliver at that price.
+
+=== Respondent Fatigue: Why People Stop Answering Surveys
+cat: Survey Design
+kw: respondent fatigue, survey fatigue, survey drop off reasons, keep respondents engaged
+desc: Tired respondents give poor answers or leave. What causes survey fatigue and how to reduce it.
+date: 2027-02-25
+---
+Respondent fatigue is what happens when people get tired, bored or annoyed during a survey. Their answers get worse, and many leave before the end.
+
+## Common causes
+- Surveys that are too long.
+- Large grids and repeated questions.
+- Questions that do not apply to them.
+- Too many survey invitations from the same panel.
+
+## Signs in the data
+- Straight-lining later in the survey.
+- Shorter open answers towards the end.
+- Drop-offs at the same question.
+
+## How to reduce it
+1. Cut questions the client will not use.
+2. Put the most important questions early.
+3. Use routing so people only see relevant questions.
+4. Break long grids into smaller parts.
+5. Show a progress bar.
+
+## FAQ
+Q: What length starts to cause fatigue?
+A: It depends on the topic, but many people tire after about 15 to 20 minutes on a phone.
+Q: Do higher incentives fix fatigue?
+A: They help people finish, but they do not make bored answers better.
+
+=== Data Centre and Proxy Traffic: Spotting Non-Human Respondents
+cat: Data Quality & Fraud
+kw: data center ip survey fraud, proxy traffic survey, non residential ip, survey bot traffic
+desc: Traffic from data centres and proxies is a common sign of fraud. What it means and how to handle it.
+date: 2027-02-26
+---
+Most real respondents connect from home internet or a mobile network. Traffic from data centres, hosting companies or open proxies is often a sign of automated or fake responses.
+
+## Why it matters
+- Bots and scripts usually run on servers in data centres.
+- Proxies hide the real location of a respondent.
+- Many entries can come from a small range of addresses.
+
+## Signs to watch
+- Many entries from the same network in a short time.
+- Locations that do not match the country of the study.
+- Very fast completes from the same source.
+
+## How to respond
+1. Check suspicious entries together with other quality signs.
+2. Talk to the vendor sending that traffic.
+3. Block or pause the source if the pattern continues.
+4. Remove confirmed fraud before data delivery.
+
+## Be careful
+Some real people use company networks or privacy tools. Combine several signals before deciding.
+
+## FAQ
+Q: Can all fraud be blocked by IP checks?
+A: No. IP checks are one layer among several.
+Q: Should I tell the client?
+A: Yes, if fraud affected their project and what you removed.
+
+=== Paying Vendors in Another Currency: Simple Tips
+cat: Vendor Management
+kw: pay international survey vendors, foreign currency vendor payment, usd vendor invoice, fieldwork payments abroad
+desc: Working with vendors abroad means paying in other currencies. Simple ways to avoid losses and confusion.
+date: 2027-02-27
+---
+Many fieldwork teams in India buy sample from vendors abroad and are paid by clients in other currencies. Exchange rates and fees can quietly eat your margin.
+
+## Agree the currency up front
+Write the currency in every quote and purchase order. Mixing currencies on one project leads to mistakes.
+
+## Watch exchange rates
+If you are paid in one currency and pay vendors in another, a rate change between quote and payment can reduce your profit. Build a small buffer into quotes.
+
+## Know the fees
+Banks and payment services charge fees and use their own rates. Compare a few options for regular payments.
+
+## Keep records
+Note the rate used for each payment. It makes accounting and tax filing easier.
+
+## Get advice
+Rules on foreign payments and tax can be complex. Ask an accountant for anything beyond the basics.
+
+## FAQ
+Q: Should I quote clients in their currency?
+A: Usually yes. It is easier for them to approve.
+Q: Who pays bank fees?
+A: Agree this with the vendor in advance.
+
+=== A Day of Fieldwork in PrimeBzr: From Morning Check to Evening Close
+cat: PrimeBzr Guides
+kw: primebzr daily workflow, survey fieldwork routine, dashboard daily check, manage survey projects
+desc: A practical walk through a normal fieldwork day using PrimeBzr, from the morning numbers to the evening wrap-up.
+date: 2027-02-28
+image: screens/desktop-home.webp
+---
+A good routine keeps fieldwork calm. Here is a simple way to run a normal day with PrimeBzr.
+
+## Morning: Check the numbers
+Open the dashboard and look at yesterday's leads, completes and terminates. Anything unusual is your first task.
+
+## Mid-morning: Review projects
+Open each live project. Check progress against the target and which vendors are sending traffic.
+
+## Midday: Talk to vendors
+Use the leads list, filtered by vendor, to see who is doing well. Tell vendors which groups still need completes, and slow down sources with poor results.
+
+## Afternoon: New projects
+Create new projects, add their survey links and assign vendors. Test every link before going live.
+
+## Evening: Wrap up
+Close or pause projects that reached their target, and export the data you need for clients.
+
+## FAQ
+Q: Can my team share the work?
+A: Yes. Each team member can have their own login with the permissions you choose.
+Q: Can I do this on my phone?
+A: Yes. PrimeBzr works on phones and can be added to your home screen.
+
+=== Writing a Fieldwork Summary Report at Project Close
+cat: Survey Operations
+kw: fieldwork summary report, project close report survey, end of field report, survey project summary
+desc: A short summary at the end of each project helps clients and your own team. What to include in one page.
+date: 2027-03-01
+---
+When a project closes, clients appreciate a short summary. It also gives your team a record to learn from.
+
+## What to include
+- **Dates:** when fieldwork started and ended.
+- **Counts:** completes delivered, per quota group.
+- **Sources:** how many vendors were used.
+- **Quality:** how many completes were removed and why.
+- **Timing:** median survey length.
+- **Notes:** anything unusual, such as a link fix or a quota change.
+
+## Keep it short
+One page is enough. Use plain words and a small table.
+
+## Internal version
+Keep a slightly longer version for your team, with vendor performance and lessons learned.
+
+## FAQ
+Q: Do clients really read it?
+A: Many do, and it often answers questions before they are asked.
+Q: Should I include vendor names?
+A: In the internal version, yes. For clients, it depends on your agreements.
+
+=== Communication Skills Every Vendor Manager Needs
+cat: Careers & Skills
+kw: vendor manager skills, communication skills market research, vendor relationship skills, sample buyer skills
+desc: Vendor managers spend most of their day communicating. Practical skills that make the job easier and the results better.
+date: 2027-03-02
+---
+A vendor manager's success depends on clear communication. Good vendors stay loyal to people who are easy to work with.
+
+## Be clear
+State the audience, quotas, length, price and deadline in every request. Missing details create delays.
+
+## Be timely
+Reply quickly, even if only to say you will check. Silence makes vendors move your project down their list.
+
+## Be fair
+Share bad news early: a paused project, a lower target or quality problems. Explain your reasons.
+
+## Be specific with feedback
+"Your terminates were 70% on this project, mostly at the age question" helps more than "quality is bad".
+
+## Say thank you
+A short thank-you after a good project costs nothing and builds goodwill.
+
+## FAQ
+Q: E-mail or chat?
+A: Chat for quick updates, e-mail for anything that needs a record.
+Q: How do I handle a rude vendor?
+A: Stay calm and factual. If it continues, reduce work with them.
+
+=== Basic Statistics for Fieldwork Teams: Averages, Medians and Percentages
+cat: Market Research Basics
+kw: statistics for market research, median vs average survey, percentages survey data, basic stats fieldwork
+desc: You do not need to be a statistician to run fieldwork, but a few basic ideas help a lot. A plain-English guide.
+date: 2027-03-03
+---
+Fieldwork teams work with numbers every day. A few simple ideas help you read them correctly.
+
+## Average (mean)
+Add all values and divide by how many there are. It is affected by extreme values.
+
+## Median
+The middle value when all values are sorted. It is better for survey length, because a few very slow respondents do not distort it.
+
+## Percentages
+Always ask: a percentage of what? 50% of 10 respondents is very different from 50% of 1,000.
+
+## Small numbers
+Results from small groups move a lot by chance. Do not draw strong conclusions from a handful of respondents.
+
+## Example
+Five respondents take 8, 9, 10, 11 and 60 minutes. The average is 19.6 minutes; the median is 10. The median gives the truer picture.
+
+## FAQ
+Q: Which should I report for survey length?
+A: The median.
+Q: Do I need statistics software?
+A: For fieldwork, a spreadsheet is usually enough.
+
+=== Survey Programming Basics for Fieldwork Teams
+cat: Market Research Basics
+kw: survey programming basics, survey scripting, survey logic routing, survey platform basics
+desc: Fieldwork teams do not always program surveys, but understanding the basics prevents many launch problems.
+date: 2027-03-04
+---
+Survey programming turns a questionnaire into a working online survey. Even if your team does not program, knowing the basics helps you spot problems early.
+
+## Key parts of a programmed survey
+- **Questions and answers:** the content respondents see.
+- **Routing:** which questions each person sees, based on earlier answers.
+- **Quotas:** limits on each group, which end the survey with a quota full when reached.
+- **Redirects:** where respondents are sent at the end: complete, terminate or quota full.
+- **Respondent ID:** passed in and out so every outcome can be matched.
+
+## What fieldwork teams should test
+1. The link opens on phones and computers.
+2. A qualifying path reaches the complete redirect.
+3. A non-qualifying answer reaches the terminate redirect.
+4. The respondent ID comes back unchanged.
+
+## Ask for documentation
+Ask the programmer for a short note on redirects and quotas. It saves time when problems appear.
+
+## FAQ
+Q: Who sets the redirect links?
+A: The client's programmer, using links your system provides.
+Q: Can a programming error affect payment?
+A: Yes. Wrong redirects can count completes as terminates.
