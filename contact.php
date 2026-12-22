@@ -43,12 +43,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $stmt->bind_param('sssssssi', $old['name'], $old['email'], $old['company'], $old['phone'], $old['topic'], $old['message'], $ip, $now);
             $stmt->execute();
             $stmt->close();
-            $to = (string) setting('support_email');
             $rows = '';
             foreach (['Name' => $old['name'], 'Email' => $old['email'], 'Company' => $old['company'], 'Phone' => $old['phone'], 'Topic' => $topics[$old['topic']]] as $k => $v) {
                 $rows .= '<tr><td style="padding:4px 12px 4px 0;color:#667085">' . e($k) . '</td><td style="padding:4px 0"><b>' . e($v !== '' ? $v : '-') . '</b></td></tr>';
             }
-            @pb_send_mail($to, 'New website enquiry: ' . $topics[$old['topic']] . ' – ' . $old['name'],
+            @pb_staff_mail('New website enquiry: ' . $topics[$old['topic']] . ' – ' . $old['name'],
                 '<p>A new message was sent from the contact page of ' . e($site) . '.</p><table>' . $rows . '</table><p style="white-space:pre-wrap;background:#f4f7ff;padding:12px;border-radius:8px">' . e($old['message']) . '</p>'
                 . '<p>Reply to: <a href="mailto:' . e($old['email']) . '">' . e($old['email']) . '</a></p>');
         }

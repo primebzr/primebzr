@@ -315,6 +315,23 @@ function impersonate_stop()
 /* -------------------------------- Mail ------------------------------ */
 
 /** Sends one HTML mail through SMTP (settings) or PHP mail(). */
+/**
+ * Mail for the site owner (website enquiries, support questions): goes to the support
+ * address and also to the alerts address (e.g. the owner's Gmail), each address once.
+ */
+function pb_staff_mail($subject, $html)
+{
+    $sent = [];
+    foreach ([setting('support_email'), setting('login_alert_email')] as $to) {
+        $to = trim((string) $to);
+        if (filter_var($to, FILTER_VALIDATE_EMAIL) && !in_array(strtolower($to), $sent, true)) {
+            $sent[] = strtolower($to);
+            sendEmail($to, $subject, $html);
+        }
+    }
+    return count($sent) > 0;
+}
+
 function pb_send_mail($to, $subject, $html)
 {
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {

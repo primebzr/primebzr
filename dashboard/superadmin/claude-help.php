@@ -121,11 +121,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     if ($act === 'close') {
         db_exec("UPDATE claude_help SET status = 'closed', updated_at = ? WHERE id = ?", 'ii', [$now, $id]);
-    } elseif ($act === 'reopen') {
+    } elseif ($act === 'reopen' || $act === 'reply') {
+        // A reply joins the same query and sends it back to Claude.
         $more = input($_POST, 'more', 5000);
-        $body = $row['body'] . ($more !== '' ? "\n\n--- Reopened " . date('d M Y, h:i A') . " ---\n" . $more : '');
-        db_exec("UPDATE claude_help SET status = 'open', body = ?, updated_at = ? WHERE id = ?", 'sii', [$body, $now, $id]);
-        flash('success', 'Sent back to Claude.');
+        if ($more === '') {
+            flash('error', 'Write your reply first.');
+            safe_redirect($back);
+        }
+        // Keep the talk in order: Claude's last answer moves into the thread, then the reply.
+        $note = trim((string) $row['claude_note']);
+        $noteAt = date('d M Y, h:i A', (int) ($row['updated_at'] ?: $now));
+        if (preg_match('/^\[([^\]\n]{5,40})\]\s*/', $note, $m)) { // the note already starts with its time
+            $noteAt = $m[1];
+            $note = trim(substr($note, strlen($m[0])));
+        }
+        $body = $row['body']
+            . ($note !== '' ? "\n\n--- Claude " . $noteAt . " ---\n" . $note : '')
+            . "\n\n--- Reply " . date('d M Y, h:i A') . " ---\n" . $more;
+        db_exec("UPDATE claude_help SET status = 'open', body = ?, claude_note = '', updated_at = ? WHERE id = ?", 'sii', [$body, $now, $id]);
+        log_activity('claude_help_added', '#' . $id . ' reply: ' . mb_strimwidth($more, 0, 70, '...'));
+        flash('success', 'Reply sent. Claude will read it in a few minutes.');
     } elseif ($act === 'delete') {
         $files = json_decode((string) $row['files'], true);
         if (is_array($files)) {
@@ -177,7 +192,15 @@ include __DIR__ . '/../header.php';
                             <span class="badge bg-<?= e($sm[1]) ?>-subtle text-<?= e($sm[1]) ?>"><?= e($sm[0]) ?></span>
                             <span class="small text-muted"><?= e(time_ago($r['created_at'])) ?></span>
                         </div>
-                        <div class="pb-ch-body"><?= nl2br(e($r['body'])) ?></div>
+                        <?php // The first message, then each reply in its own bubble.
+                        $parts = preg_split('/\n\n--- (Reply|Reopened|Claude) (.+?) ---\n/', (string) $r['body'], -1, PREG_SPLIT_DELIM_CAPTURE); ?>
+                        <div class="pb-ch-body"><?= nl2br(e($parts[0])) ?></div>
+                        <?php for ($pi = 1; $pi + 2 < count($parts); $pi += 3):
+                            if ($parts[$pi] === 'Claude'): ?>
+                            <div class="pb-ch-note"><div class="small fw-semibold mb-1"><i class="ri-robot-2-line"></i> Claude <span class="fw-normal text-muted">· <?= e($parts[$pi + 1]) ?></span></div><?= nl2br(e($parts[$pi + 2])) ?></div>
+                            <?php else: ?>
+                            <div class="pb-ch-reply"><div class="small text-muted mb-1"><i class="ri-reply-line"></i> You · <?= e($parts[$pi + 1]) ?></div><?= nl2br(e($parts[$pi + 2])) ?></div>
+                        <?php endif; endfor; ?>
                         <?php if ($files): ?>
                             <div class="pb-ch-files">
                                 <?php foreach ($files as $fl):
@@ -191,17 +214,24 @@ include __DIR__ . '/../header.php';
                                 <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
-                        <?php if (trim((string) $r['claude_note']) !== ''): ?>
-                            <div class="pb-ch-note"><div class="small fw-semibold mb-1"><i class="ri-robot-2-line"></i> Claude</div><?= nl2br(e($r['claude_note'])) ?></div>
+                        <?php $cn = trim((string) $r['claude_note']); $cnAt = '';
+                        if (preg_match('/^\[([^\]\n]{5,40})\]\s*/', $cn, $m)) {
+                            $cnAt = $m[1];
+                            $cn = trim(substr($cn, strlen($m[0])));
+                        }
+                        if ($cn !== ''): ?>
+                            <div class="pb-ch-note"><div class="small fw-semibold mb-1"><i class="ri-robot-2-line"></i> Claude<?= $cnAt !== '' ? ' <span class="fw-normal text-muted">· ' . e($cnAt) . '</span>' : '' ?></div><?= nl2br(e($cn)) ?></div>
                         <?php endif; ?>
-                        <form method="post" action="<?= e($back) ?>" class="d-flex flex-wrap gap-2 align-items-center mt-2">
+                        <form method="post" action="<?= e($back) ?>" class="pb-ch-replyform mt-2">
                             <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                            <?php if ($r['status'] === 'fixed'): ?>
-                                <button class="btn btn-sm btn-success" name="action" value="close"><i class="ri-check-line"></i> OK, done</button>
-                                <input class="form-control form-control-sm pb-ch-more" name="more" maxlength="5000" aria-label="What is still wrong" placeholder="Still wrong? Say what">
-                                <button class="btn btn-sm btn-soft-warning" name="action" value="reopen">Not fixed</button>
-                            <?php endif; ?>
-                            <button class="btn btn-sm btn-link text-danger ms-auto" name="action" value="delete" onclick="return confirm('Delete this?');"><i class="ri-delete-bin-line"></i></button>
+                            <textarea class="form-control form-control-sm mb-2" name="more" rows="2" maxlength="5000" aria-label="Reply to Claude" placeholder="<?= $r['status'] === 'fixed' ? 'Still wrong, or want something more? Write here' : 'Write a reply' ?>"></textarea>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <button class="btn btn-sm btn-primary" name="action" value="reply"><i class="ri-send-plane-line"></i> Send reply</button>
+                                <?php if ($r['status'] === 'fixed'): ?>
+                                    <button class="btn btn-sm btn-soft-success" name="action" value="close" formnovalidate><i class="ri-check-line"></i> OK, done</button>
+                                <?php endif; ?>
+                                <button class="btn btn-sm btn-link text-danger ms-auto" name="action" value="delete" onclick="return confirm('Delete this?');" aria-label="Delete"><i class="ri-delete-bin-line"></i></button>
+                            </div>
                         </form>
                     </div>
                 <?php endforeach; ?>

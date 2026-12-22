@@ -1378,6 +1378,9 @@ body.vertical-sidebar-enable .navbar-menu #scrollbar :is(.simplebar-placeholder,
 @media (max-width: 575.98px) { .pb-ch-more { max-width: none; flex: 1 1 100%; } }
 [data-bs-theme="dark"] .pb-ch-file { border-color: #353b58; }
 [data-bs-theme="dark"] .pb-ch-note { background: #262b48; border-left-color: #8b8ff0; }
+.pb-ch-reply { margin: 8px 0 8px auto; max-width: 92%; padding: 9px 12px; border-radius: 10px; background: #f3f6f9; border-right: 3px solid #0ab39c; word-break: break-word; }
+.pb-ch-replyform textarea { resize: vertical; min-height: 44px; }
+[data-bs-theme="dark"] .pb-ch-reply { background: #2a2f34; }
 .pb-ch-files-in { max-width: 360px; }
 @media (max-width: 575.98px) { .pb-ch-files-in { max-width: none; flex: 1 1 100%; } }
 [data-bs-theme="dark"] .pb-ch-item { border-color: #2f3550; }

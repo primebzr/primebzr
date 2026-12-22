@@ -60,7 +60,6 @@ function support_notify($ticketId, $toStaff, $body)
     $site = (string) setting('site_name');
     $excerpt = nl2br(e(mb_strimwidth($body, 0, 1500, '…')));
     if ($toStaff) {
-        $to = (string) (setting('support_email') ?: setting('login_alert_email'));
         $link = main_url() . '/dashboard/superadmin/support?id=' . (int) $t['id'];
         $html = '<h3 style="font-family:Arial">Support question #' . (int) $t['id'] . ': ' . e($t['subject']) . '</h3>'
             . '<p style="font-family:Arial;color:#555">From ' . e($t['name']) . ' (' . e($t['email']) . ')</p>'
@@ -76,7 +75,9 @@ function support_notify($ticketId, $toStaff, $body)
             . '<p style="font-family:Arial"><a href="' . e($link) . '">Open the conversation</a> – ' . e($site) . ' support</p>';
         $subject = 'Re: ' . $t['subject'] . ' [#' . (int) $t['id'] . ']';
     }
-    if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    if ($toStaff) {
+        pb_staff_mail($subject, $html);
+    } elseif (filter_var($to, FILTER_VALIDATE_EMAIL)) {
         sendEmail($to, $subject, $html);
     }
 }
