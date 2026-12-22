@@ -373,7 +373,7 @@ html,body{overflow-x:clip}
 .pb-foot .pb-fbtn-o{border:1.5px solid rgba(255,255,255,.6);color:#fff}
 .pb-foot .pb-fbtn-o:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 .pb-foot-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:36px;padding:10px 0 40px}
-.pb-foot-logo img{max-height:44px;width:auto;margin-bottom:16px;filter:invert(1) hue-rotate(180deg) brightness(1.2)}
+.pb-foot-logo img{max-height:44px;width:auto;margin-bottom:16px} /* footer logo is the light version (footerlogo) */
 .pb-foot-brand p{font-size:.93rem;line-height:1.65;margin:0 0 18px;max-width:340px}
 .pb-foot-contact{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
 .pb-foot-contact li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem}
