@@ -806,7 +806,8 @@ function build_app_icons($src)
         return $out;
     };
     $icons = [
-        'favicon-32.png' => [32, 0.96, false], 'apple-touch-icon.png' => [180, 0.7, true],
+        'favicon-32.png' => [32, 0.96, false], 'favicon-96.png' => [96, 0.96, false], 'favicon-192.png' => [192, 0.96, false],
+        'apple-touch-icon.png' => [180, 0.7, true],
         'icon-192.png' => [192, 0.7, true], 'icon-512.png' => [512, 0.7, true],
         'maskable-192.png' => [192, 0.56, true], 'maskable-512.png' => [512, 0.56, true],
     ];
