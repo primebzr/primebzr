@@ -438,6 +438,11 @@ function pro_tick($force = false)
     }
     // Keep the queue small: sent webhooks older than 30 days go.
     db_exec("DELETE FROM webhook_queue WHERE status = 'sent' AND created_at < ?", 'i', [time() - 30 * 86400]);
+    // Cached numbers older than a day are never read again.
+    try {
+        db_exec('DELETE FROM pb_cache WHERE t < ?', 'i', [time() - 86400]);
+    } catch (Throwable $e) {
+    }
 }
 
 /** Sends the daily summary to Pro accounts after 7 pm their time (once a day). */
@@ -462,8 +467,8 @@ function pro_daily_summaries($max = 25)
             continue;
         }
         $start = (new DateTime($day . ' 00:00:00', new DateTimeZone($tz)))->getTimestamp();
-        $k = db_rows('SELECT COUNT(*) n, COALESCE(SUM(result = 1), 0) c, COALESCE(SUM(result = 3), 0) t, COALESCE(SUM(result = 2), 0) q, COALESCE(SUM(result = 4), 0) s FROM assign WHERE login_id = ? AND created_ts >= ?', 'ii', [$uid, $start])[0];
-        $top = db_rows('SELECT a.pid, p.pname, SUM(a.result = 1) c, COUNT(*) n FROM assign a LEFT JOIN project p ON p.pid = a.pid AND p.login_id = a.login_id
+        $k = db_rows('SELECT COUNT(*) n, COALESCE(SUM(result = 1), 0) c, COALESCE(SUM(result = 3), 0) t, COALESCE(SUM(result = 2), 0) q, COALESCE(SUM(result = 4), 0) s FROM assign FORCE INDEX (idx_assign_owner_cover) WHERE login_id = ? AND created_ts >= ?', 'ii', [$uid, $start])[0];
+        $top = db_rows('SELECT a.pid, p.pname, SUM(a.result = 1) c, COUNT(*) n FROM assign a FORCE INDEX (idx_assign_owner_cover) LEFT JOIN project p ON p.pid = a.pid AND p.login_id = a.login_id
             WHERE a.login_id = ? AND a.created_ts >= ? GROUP BY a.pid, p.pname ORDER BY c DESC, n DESC LIMIT 5', 'ii', [$uid, $start]);
         $list = '';
         foreach ($top as $t) {
@@ -500,10 +505,10 @@ function fraud_rows($userId, $fromTs, $toTs, $limit = 500, $offset = 0, $countOn
             (a.result > 0 AND COALESCE(a.receiver_ip, \'\') <> \'\' AND a.receiver_ip <> a.ip) ipchg,
             (d.uid IS NOT NULL) dup,
             (n.net IS NOT NULL) subnet
-        FROM assign a
-        LEFT JOIN (SELECT pid, vendor_id, uid FROM assign WHERE login_id = ? AND created_ts >= ? AND created_ts < ? GROUP BY pid, vendor_id, uid HAVING COUNT(*) > 1) d
+        FROM assign a FORCE INDEX (idx_assign_owner_cover)
+        LEFT JOIN (SELECT pid, vendor_id, uid FROM assign FORCE INDEX (idx_assign_owner_cover) WHERE login_id = ? AND created_ts >= ? AND created_ts < ? GROUP BY pid, vendor_id, uid HAVING COUNT(*) > 1) d
             ON d.pid = a.pid AND d.vendor_id = a.vendor_id AND d.uid = a.uid
-        LEFT JOIN (SELECT pid, SUBSTRING_INDEX(ip, \'.\', 3) net FROM assign WHERE login_id = ? AND created_ts >= ? AND created_ts < ? AND ip LIKE \'%.%.%.%\'
+        LEFT JOIN (SELECT pid, SUBSTRING_INDEX(ip, \'.\', 3) net FROM assign FORCE INDEX (idx_assign_owner_cover) WHERE login_id = ? AND created_ts >= ? AND created_ts < ? AND ip LIKE \'%.%.%.%\'
                    GROUP BY pid, net HAVING COUNT(*) >= ?) n
             ON n.pid = a.pid AND n.net = SUBSTRING_INDEX(a.ip, \'.\', 3)
         WHERE a.login_id = ? AND a.created_ts >= ? AND a.created_ts < ?) f

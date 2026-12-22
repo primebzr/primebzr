@@ -143,7 +143,6 @@ foreach (site_solutions() as $pbSlug => $pbS) {
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
     <link rel="stylesheet" href="<?= e(base_url()) ?>/assets/libs/line-awesome/css/line-awesome.min.css">
     <link rel="stylesheet" href="<?= e(base_url()) ?>/assets/libs/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<?= e(base_url()) ?>/assets/libs/swiper/swiper-bundle.min.css">
     <link rel="stylesheet" href="<?= e(base_url()) ?>/assets/css/style.css">
     <link rel="stylesheet" href="<?= e(base_url()) ?>/assets/css/pb-site.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/pb-site.css') ?>">
 

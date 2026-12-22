@@ -45,15 +45,47 @@ $t29 = day_start(29);
 $tm = month_start();
 $tFrom = min($t1, $tm);
 if ($canReports) {
-    // Only rows since the start of this month / yesterday are read, using the (login_id, created_ts) index.
-    $k = db_rows("SELECT
-        COALESCE(SUM(a.created_ts >= $t0), 0) today,
-        COALESCE(SUM(a.created_ts >= $t1 AND a.created_ts < $t0), 0) yesterday,
-        COALESCE(SUM(a.created_ts >= $tm), 0) month,
-        COALESCE(SUM(a.created_ts >= $tm AND a.result = 1), 0) month_complete,
-        COALESCE(SUM(a.created_ts >= $tm AND a.result > 0), 0) month_finished
-        FROM assign a WHERE $scope AND a.created_ts >= $tFrom", $scopeTypes, $scopeParams)[0];
-    $k['total'] = (int) db_value("SELECT COUNT(*) FROM assign a WHERE $scope", $scopeTypes, $scopeParams);
+    // One pass over the last 30 days (or since the month start) grouped by day, hour and result:
+    // the KPIs, the daily chart, the result mix and the hours chart all come from these few rows.
+    // It is answered from the covering (login_id, created_ts, result, ...) index, so it stays fast with millions of leads.
+    $from = min($t29, $tm, $t1);
+    $dh = db_rows("SELECT DATE(FROM_UNIXTIME(a.created_ts)) d, HOUR(FROM_UNIXTIME(a.created_ts)) h, a.result r, COUNT(*) c
+        FROM assign a FORCE INDEX (idx_assign_owner_cover) WHERE $scope AND a.created_ts >= $from GROUP BY d, h, r", $scopeTypes, $scopeParams);
+    $dToday = date('Y-m-d', $t0);
+    $dYest = date('Y-m-d', $t1);
+    $dMonth = date('Y-m-d', $tm);
+    $d29 = date('Y-m-d', $t29);
+    $d6 = date('Y-m-d', $t6);
+    $k = ['today' => 0, 'yesterday' => 0, 'month' => 0, 'month_complete' => 0, 'month_finished' => 0];
+    $mix = [];
+    $hours = array_fill(0, 24, 0);
+    $byDay = [];
+    foreach ($dh as $r) {
+        $d = $r['d'];
+        $res = (int) $r['r'];
+        $c = (int) $r['c'];
+        if ($d === $dToday) {
+            $k['today'] += $c;
+        } elseif ($d === $dYest) {
+            $k['yesterday'] += $c;
+        }
+        if ($d >= $dMonth) {
+            $k['month'] += $c;
+            $k['month_complete'] += $res === 1 ? $c : 0;
+            $k['month_finished'] += $res > 0 ? $c : 0;
+        }
+        if ($d >= $d29) {
+            $mix[$res] = ($mix[$res] ?? 0) + $c;
+            $byDay[] = ['d' => $d, 'r' => $res, 'c' => $c];
+        }
+        if ($d >= $d6) {
+            $hours[(int) $r['h']] += $c;
+        }
+    }
+    // The all-time total is only a headline number: counted again at most every 10 minutes.
+    $k['total'] = (int) pb_cached('lead_total:' . $loginId . ':' . md5($scopeTypes . json_encode($scopeParams)), 600, function () use ($scope, $scopeTypes, $scopeParams) {
+        return (int) db_value("SELECT COUNT(*) FROM assign a WHERE $scope", $scopeTypes, $scopeParams);
+    });
     $earnMonth = (float) db_value("SELECT COALESCE(SUM(CAST(sl.cpi AS DECIMAL(10,2))), 0) FROM assign a JOIN surveylinks sl ON sl.id = a.project_link_id
         WHERE $scope AND a.result = 1 AND a.created_ts >= $tm", $scopeTypes, $scopeParams);
     $proj = db_rows("SELECT COUNT(*) total, COALESCE(SUM(p.status = 'live'), 0) live FROM project p WHERE $projScope", $projTypes, $projParams)[0];
@@ -61,28 +93,62 @@ if ($canReports) {
     $conv = $k['month_finished'] > 0 ? round($k['month_complete'] * 100 / $k['month_finished'], 1) : 0;
     $trend = $k['yesterday'] > 0 ? round(($k['today'] - $k['yesterday']) * 100 / $k['yesterday']) : null;
 
-    $chart = leads_by_day(30, $scope, $scopeTypes, $scopeParams);
-    $mix = [];
-    foreach (db_rows("SELECT a.result r, COUNT(*) c FROM assign a WHERE $scope AND a.created_ts >= $t29 GROUP BY a.result", $scopeTypes, $scopeParams) as $r) {
-        $mix[(int) $r['r']] = (int) $r['c'];
-    }
+    $chart = leads_by_day_rows(30, $byDay);
     $mixLabels = $mixData = $mixColors = [];
     foreach (result_meta() as $code => $m) {
         $mixLabels[] = $m[0];
         $mixData[] = $mix[$code] ?? 0;
         $mixColors[] = $m[2];
     }
-    $topProjects = db_rows("SELECT a.pid, MAX(p.pname) pname, COUNT(*) leads, SUM(a.result = 1) completes FROM assign a
-        LEFT JOIN project p ON p.pid = a.pid AND p.login_id = a.login_id
-        WHERE $scope AND a.created_ts >= $t29 GROUP BY a.pid ORDER BY completes DESC, leads DESC LIMIT 6", $scopeTypes, $scopeParams);
-    $topVendors = db_rows("SELECT a.vendor_id, MAX(v.name) name, COUNT(*) leads, SUM(a.result = 1) completes, SUM(a.result IN (3, 4)) terms FROM assign a
-        LEFT JOIN vendors v ON v.vendor_id = a.vendor_id AND v.login_id = a.login_id
-        WHERE $scope AND a.created_ts >= $t29 GROUP BY a.vendor_id ORDER BY completes DESC LIMIT 6", $scopeTypes, $scopeParams);
-    $recent = db_rows("SELECT a.pid, a.vendor_id, a.result, a.created_at, a.created_ts, a.updated_at FROM assign a WHERE $scope ORDER BY a.created_ts DESC, a.id DESC LIMIT 8", $scopeTypes, $scopeParams);
-    $hours = array_fill(0, 24, 0);
-    foreach (db_rows("SELECT HOUR(FROM_UNIXTIME(a.created_ts)) h, COUNT(*) c FROM assign a WHERE $scope AND a.created_ts >= $t6 GROUP BY h", $scopeTypes, $scopeParams) as $r) {
-        $hours[(int) $r['h']] = (int) $r['c'];
+    // Top projects and vendors from one grouped pass (project x vendor), added up here; names are read for the top rows only.
+    $pv = db_rows("SELECT a.pid, a.vendor_id, COUNT(*) leads, SUM(a.result = 1) completes, SUM(a.result IN (3, 4)) terms
+        FROM assign a FORCE INDEX (idx_assign_owner_cover) WHERE $scope AND a.created_ts >= $t29 GROUP BY a.pid, a.vendor_id", $scopeTypes, $scopeParams);
+    $pAgg = $vAgg = [];
+    foreach ($pv as $r) {
+        $p = (string) $r['pid'];
+        $v = (string) $r['vendor_id'];
+        if (!isset($pAgg[$p])) {
+            $pAgg[$p] = ['pid' => $p, 'pname' => null, 'leads' => 0, 'completes' => 0];
+        }
+        if (!isset($vAgg[$v])) {
+            $vAgg[$v] = ['vendor_id' => $v, 'name' => null, 'leads' => 0, 'completes' => 0, 'terms' => 0];
+        }
+        $pAgg[$p]['leads'] += (int) $r['leads'];
+        $pAgg[$p]['completes'] += (int) $r['completes'];
+        $vAgg[$v]['leads'] += (int) $r['leads'];
+        $vAgg[$v]['completes'] += (int) $r['completes'];
+        $vAgg[$v]['terms'] += (int) $r['terms'];
     }
+    $byBest = function ($x, $y) {
+        return $y['completes'] <=> $x['completes'] ?: $y['leads'] <=> $x['leads'];
+    };
+    usort($pAgg, $byBest);
+    usort($vAgg, $byBest);
+    $topProjects = array_slice($pAgg, 0, 6);
+    $topVendors = array_slice($vAgg, 0, 6);
+    if ($topProjects) {
+        $ids = array_column($topProjects, 'pid');
+        $names = [];
+        foreach (db_rows('SELECT pid, pname FROM project WHERE login_id = ? AND pid IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', 'i' . str_repeat('s', count($ids)), array_merge([$loginId], $ids)) as $n) {
+            $names[(string) $n['pid']] = $n['pname'];
+        }
+        foreach ($topProjects as &$tp) {
+            $tp['pname'] = $names[$tp['pid']] ?? null;
+        }
+        unset($tp);
+    }
+    if ($topVendors) {
+        $ids = array_column($topVendors, 'vendor_id');
+        $names = [];
+        foreach (db_rows('SELECT vendor_id, name FROM vendors WHERE login_id = ? AND vendor_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', 'i' . str_repeat('s', count($ids)), array_merge([$loginId], $ids)) as $n) {
+            $names[(string) $n['vendor_id']] = $n['name'];
+        }
+        foreach ($topVendors as &$tv) {
+            $tv['name'] = $names[$tv['vendor_id']] ?? null;
+        }
+        unset($tv);
+    }
+    $recent = db_rows("SELECT a.pid, a.vendor_id, a.result, a.created_at, a.created_ts, a.updated_at FROM assign a FORCE INDEX (idx_assign_owner_cover) WHERE $scope ORDER BY a.created_ts DESC LIMIT 8", $scopeTypes, $scopeParams);
 }
 
 // Admin only: plan usage + getting started checklist.
@@ -94,7 +160,7 @@ if (!$isPartner) {
     $limits = plan_limits($plan);
     $daysLeft = plan_days_left();
     $assigned = (int) db_value('SELECT COUNT(*) FROM redirecturl WHERE login_id = ?', 'i', [$loginId]);
-    $completes = (int) db_value('SELECT COUNT(*) FROM assign WHERE login_id = ? AND result = 1', 'i', [$loginId]);
+    $completes = (int) db_value('SELECT 1 FROM assign WHERE login_id = ? AND result = 1 LIMIT 1', 'i', [$loginId]);
     $steps = [
         ['Add your first vendor', $usage['vendors'] > 0, app_url('add-vendor')],
         ['Create a project with a survey link', $usage['projects'] > 0, app_url('add-project')],

@@ -31,7 +31,7 @@ $sym = currency_symbol($cpiCur);
                     SUM(CASE WHEN a.result = 1 THEN COALESCE(r.cpi, 0) ELSE 0 END) cost,
                     SUM(a.result = 1 AND a.updated_ts > 0 AND a.updated_ts - a.created_ts < ?) speed,
                     SUM(a.result > 0 AND COALESCE(a.receiver_ip, '') <> '' AND a.receiver_ip <> a.ip) ipchg
-                FROM assign a
+                FROM assign a FORCE INDEX (idx_assign_owner_cover)
                 LEFT JOIN vendors v ON v.vendor_id = a.vendor_id AND v.login_id = a.login_id
                 LEFT JOIN (SELECT project_link_id, vendor_id, MAX(CAST(cpi AS DECIMAL(10,2))) cpi FROM redirecturl WHERE login_id = ? GROUP BY project_link_id, vendor_id) r
                     ON r.project_link_id = a.project_link_id AND r.vendor_id = a.vendor_id

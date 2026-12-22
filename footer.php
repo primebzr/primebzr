@@ -122,13 +122,8 @@ $pbU = main_url();
             </nav>
         </div>
 
-        <script src="<?= e(base_url()) ?>/assets/js/jquery-1.12.4.js"></script>
+        <?php /* Only what the pages use: Bootstrap 5 (FAQ, dropdowns) and our own scripts. The old theme scripts (jQuery, Swiper, WOW...) are not loaded. */ ?>
         <script src="<?= e(base_url()) ?>/assets/libs/bootstrap/js/bootstrap.min.js"></script>
-        <script src="<?= e(base_url()) ?>/assets/libs/swiper/swiper-bundle.min.js"></script>
-        <script src="<?= e(base_url()) ?>/assets/libs/waypoints/jquery.waypoints.min.js"></script>
-        <script src="<?= e(base_url()) ?>/assets/libs/counter/jquery.counterup.min.js"></script>
-        <script src="<?= e(base_url()) ?>/assets/libs/wowjs/wow.min.js"></script>
-        <script src="<?= e(base_url()) ?>/assets/js/main.js"></script>
         <script src="<?= e(base_url()) ?>/assets/js/pb-site.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-site.js') ?>"></script>
         <script src="<?= e(base_url()) ?>/assets/js/pb-loader.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-loader.js') ?>" data-icon="<?= e(main_url()) ?>/assets/icons/icon-192.png" data-name="<?= e(setting('site_name')) ?>"></script>
     </body>

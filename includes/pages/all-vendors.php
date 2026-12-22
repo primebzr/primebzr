@@ -32,7 +32,7 @@ $aw = [];
 list_where_dates($st, 'a.created_ts', $aw, $aTypes, $aParams);
 $aCond = $aw ? ' AND ' . implode(' AND ', $aw) : '';
 $selectSql = "SELECT v.*, COALESCE(c.leads, 0) leads, COALESCE(c.completes, 0) completes, COALESCE(c.terms, 0) terms FROM vendors v
-    LEFT JOIN (SELECT a.vendor_id, COUNT(*) leads, SUM(a.result = 1) completes, SUM(a.result IN (3, 4)) terms FROM assign a
+    LEFT JOIN (SELECT a.vendor_id, COUNT(*) leads, SUM(a.result = 1) completes, SUM(a.result IN (3, 4)) terms FROM assign a FORCE INDEX (idx_assign_owner_cover)
                WHERE a.login_id = ?$aCond GROUP BY a.vendor_id) c ON c.vendor_id = v.vendor_id
     WHERE $whereSql";
 $allTypes = $aTypes . $types;

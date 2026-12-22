@@ -108,6 +108,5 @@ $plans = [
     </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <?php $payCurrency = $cur; include PB_ROOT . '/includes/pages/pay-modal.php'; ?>
 <?php include __DIR__ . '/footer.php'; ?>

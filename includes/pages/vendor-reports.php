@@ -58,6 +58,8 @@ if ($linkFilter > 0) {
     $types .= 'i';
     $params[] = $linkFilter;
 }
+// A date range with no search: counts are read from the (login_id, created_ts, ...) covering index.
+$ix = ($st['fromTs'] && $st['q'] === '' && $projectFilter === '' && $linkFilter <= 0) ? ' FORCE INDEX (idx_assign_owner_cover)' : '';
 $resWIdx = count($where);
 $resPIdx = strlen($types);
 if (isset(result_meta()[$resultFilter])) {
@@ -116,8 +118,8 @@ function leads_pair_totals($loginId, array $pairs)
         $params[] = $p[0];
         $params[] = $p[1];
     }
-    foreach (db_rows('SELECT vendor_id, pid, SUM(result = 1) s, SUM(result = 2) q, SUM(result = 3) t, SUM(result = 4) st FROM assign
-        WHERE login_id = ? AND (' . implode(' OR ', $cond) . ') GROUP BY vendor_id, pid', $types, $params) as $c) {
+    foreach (db_rows('SELECT vendor_id, pid, SUM(result = 1) s, SUM(result = 2) q, SUM(result = 3) t, SUM(result = 4) st FROM assign FORCE INDEX (idx_assign_owner_pid)
+        WHERE login_id = ? AND result IN (1, 2, 3, 4) AND (' . implode(' OR ', $cond) . ') GROUP BY vendor_id, pid', $types, $params) as $c) {
         $out[$c['vendor_id'] . '_' . $c['pid']] = $c;
     }
     return $out;
@@ -153,7 +155,7 @@ if (($_GET['export'] ?? '') === 'csv') {
         http_response_code(403);
         exit('Export is not available on this plan or for this login.');
     }
-    $total = (int) db_value("SELECT COUNT(*) FROM assign a WHERE $whereSql", $types, $params);
+    $total = (int) db_value("SELECT COUNT(*) FROM assign a$ix WHERE $whereSql", $types, $params);
     export_guard_stop(export_guard($st, $total, true));
     log_activity('export', 'Leads CSV, ' . $total . ' rows' . ($st['from'] ? ', ' . $st['from'] . ' to ' . ($st['to'] ?: 'today') : ''));
     $out = csv_start('leads-' . ($st['from'] ?: 'all') . '-to-' . ($st['to'] ?: date('Y-m-d')) . '.csv', array_values($visible));
@@ -179,7 +181,7 @@ if (($_GET['export'] ?? '') === 'csv') {
 }
 
 /* ---------- Page ---------- */
-$total = (int) db_value("SELECT COUNT(*) FROM assign a WHERE $whereSql", $types, $params);
+$total = (int) db_value("SELECT COUNT(*) FROM assign a$ix WHERE $whereSql", $types, $params);
 $rows = db_rows($selectSql . ' ORDER BY ' . $st['orderSql'] . ($st['sort'] !== 'date' ? ', a.id DESC' : '') . ' LIMIT ? OFFSET ?',
     $types . 'ii', array_merge($params, [$st['per'], $st['offset']]));
 $pairs = [];
@@ -197,7 +199,7 @@ if (isset(result_meta()[$resultFilter])) {
 }
 $mWhereSql = implode(' AND ', $mw);
 $mix = [];
-foreach (db_rows("SELECT a.result r, COUNT(*) c FROM assign a WHERE $mWhereSql GROUP BY a.result", $mTypes, $mParams) as $m) {
+foreach (db_rows("SELECT a.result r, COUNT(*) c FROM assign a$ix WHERE $mWhereSql GROUP BY a.result", $mTypes, $mParams) as $m) {
     $mix[(int) $m['r']] = (int) $m['c'];
 }
 

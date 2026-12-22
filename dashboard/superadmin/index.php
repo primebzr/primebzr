@@ -25,10 +25,15 @@ foreach ($admins as $a) {
         $expiring[] = $a;
     }
 }
-$totalLeads = (int) db_value('SELECT COUNT(*) FROM assign');
+// All-time totals read the whole leads table: counted in one pass, at most every 10 minutes.
+$allTime = pb_cached('sa_lead_totals', 600, function () {
+    $r = db_rows('SELECT COUNT(*) n, COALESCE(SUM(result = 1), 0) c, COALESCE(SUM(result > 0), 0) f FROM assign')[0];
+    return ['n' => (int) $r['n'], 'c' => (int) $r['c'], 'f' => (int) $r['f']];
+});
+$totalLeads = $allTime['n'];
+$completes = $allTime['c'];
+$finished = $allTime['f'];
 $leadsToday = (int) db_value('SELECT COUNT(*) FROM assign WHERE created_ts >= ?', 'i', [day_start(0)]);
-$completes = (int) db_value('SELECT COUNT(*) FROM assign WHERE result = 1');
-$finished = (int) db_value('SELECT COUNT(*) FROM assign WHERE result > 0');
 $conversion = $finished ? round($completes * 100 / $finished, 1) : 0;
 $liveProjects = (int) db_value("SELECT COUNT(*) FROM project WHERE status = 'live'");
 $totalProjects = (int) db_value('SELECT COUNT(*) FROM project');
@@ -67,13 +72,13 @@ foreach (db_rows('SELECT DATE(FROM_UNIXTIME(created_ts)) d, result r, COUNT(*) c
     if (isset($series[(int) $r['r']][$r['d']])) { $series[(int) $r['r']][$r['d']] = (int) $r['c']; }
 }
 $leadChart = ['series' => [], 'colors' => array_column(array_values(result_meta()), 2)];
-$pLeads = $pCompletes = 0;
+$pLeads = $pCompletes = $pFinished = 0;
 foreach (result_meta() as $code => $m) {
     $leadChart['series'][] = ['name' => $m[0], 'data' => array_values($series[$code])];
     $pLeads += array_sum($series[$code]);
     if ((int) $code === 1) { $pCompletes = array_sum($series[$code]); }
+    if ((int) $code > 0) { $pFinished += array_sum($series[$code]); }
 }
-$pFinished = (int) db_value('SELECT COUNT(*) FROM assign WHERE result > 0 AND created_ts BETWEEN ? AND ?', 'ii', [$pStart, $pEnd]);
 $pRate = $pFinished ? round($pCompletes * 100 / $pFinished, 1) : 0;
 $pLabels = array_map(function ($d) { return date('d M', strtotime($d)); }, array_keys($pDayList));
 
@@ -93,8 +98,11 @@ foreach (db_rows("SELECT amount, timestamp FROM payments WHERE status = 1 AND cu
         $months[$m] += (int) $p['amount'];
     }
 }
-$top = db_rows("SELECT u.id, u.name, u.email, u.company, u.plan, u.plan_expires, COUNT(a.id) leads, COALESCE(SUM(a.result = 1), 0) completes
-    FROM loginadmin u LEFT JOIN assign a ON a.login_id = u.id AND a.created_ts BETWEEN ? AND ? WHERE u.role = 2 GROUP BY u.id ORDER BY leads DESC LIMIT 8", 'ii', [$pStart, $pEnd]);
+// Per-account totals for the period come from the (created_ts, result, login_id) index alone.
+$top = db_rows("SELECT u.id, u.name, u.email, u.company, u.plan, u.plan_expires, COALESCE(a.leads, 0) leads, COALESCE(a.completes, 0) completes
+    FROM loginadmin u LEFT JOIN (SELECT login_id, COUNT(*) leads, SUM(result = 1) completes FROM assign FORCE INDEX (idx_assign_time_cov)
+        WHERE created_ts BETWEEN ? AND ? GROUP BY login_id) a ON a.login_id = u.id
+    WHERE u.role = 2 ORDER BY leads DESC, u.id DESC LIMIT 8", 'ii', [$pStart, $pEnd]);
 // Security in the last 7 days.
 $secSince = time() - 7 * 86400;
 $sec = db_rows("SELECT COALESCE(SUM(action = 'login_failed'), 0) failed, COALESCE(SUM(action = 'security_alert'), 0) alerts,

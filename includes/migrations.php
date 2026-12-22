@@ -385,15 +385,30 @@ function pb_migrate(mysqli $db, $out)
         WHERE created_ts = 0 AND created_at <> ''");
     $db->query("SET time_zone = SYSTEM");
     foreach ([
-        ['assign', 'idx_assign_owner_time', '(`login_id`, `created_ts`)'],
-        ['assign', 'idx_assign_owner_result', '(`login_id`, `result`, `created_ts`)'],
-        ['assign', 'idx_assign_time', '(`created_ts`)'],
+        // Covering indexes: dashboard counts and charts are answered from the index alone (fast with millions of leads).
+        ['assign', 'idx_assign_owner_cover', '(`login_id`, `created_ts`, `result`, `project_link_id`, `vendor_id`, `pid`)'],
+        ['assign', 'idx_assign_owner_res2', '(`login_id`, `result`, `created_ts`, `project_link_id`)'],
+        ['assign', 'idx_assign_owner_pid', '(`login_id`, `pid`, `result`, `vendor_id`)'],
+        ['assign', 'idx_assign_time_cov', '(`created_ts`, `result`, `login_id`)'],
     ] as $ix) {
         if (!index_exists($db, $ix[0], $ix[1])) {
             $db->query("ALTER TABLE `{$ix[0]}` ADD INDEX `{$ix[1]}` {$ix[2]}");
             $out("Added index {$ix[1]} on {$ix[0]}.");
         }
     }
+    // Older, narrower indexes that the covering ones above replace.
+    foreach (['idx_assign_owner_time', 'idx_assign_owner_result', 'idx_assign_time', 'idx_assign_time_res'] as $old) {
+        if (index_exists($db, 'assign', $old) && index_exists($db, 'assign', 'idx_assign_owner_cover') && index_exists($db, 'assign', 'idx_assign_owner_res2') && index_exists($db, 'assign', 'idx_assign_time_cov')) {
+            $db->query("ALTER TABLE `assign` DROP INDEX `$old`");
+            $out("Removed old index $old.");
+        }
+    }
+    $db->query('CREATE TABLE IF NOT EXISTS `pb_cache` (
+        `k` varchar(120) NOT NULL,
+        `v` mediumtext NOT NULL,
+        `t` int(11) NOT NULL,
+        PRIMARY KEY (`k`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     // Favicon pointing at a file that no longer exists: use the brand favicon (growth chart) if it is there.
     $fav = $db->query('SELECT favicon FROM contactdetails WHERE id = 1');
     $favRow = $fav ? $fav->fetch_assoc() : null;

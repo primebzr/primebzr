@@ -124,6 +124,51 @@ function setting_save($key, $value)
     $stmt->close();
 }
 
+/**
+ * Small cache (pb_cache table): runs $fn at most once every $ttl seconds and keeps the result.
+ * For slow numbers that do not need to be exact to the second (site totals, all-time counts).
+ */
+function pb_cached($key, $ttl, callable $fn)
+{
+    global $conn;
+    $key = substr((string) $key, 0, 120);
+    try {
+        $stmt = $conn->prepare('SELECT v, t FROM pb_cache WHERE k = ?');
+        $stmt->bind_param('s', $key);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_row();
+        $stmt->close();
+        if ($row && (time() - (int) $row[1]) < $ttl) {
+            $val = json_decode($row[0], true);
+            if ($val !== null || $row[0] === 'null') {
+                return $val;
+            }
+        }
+    } catch (Throwable $e) {
+        return $fn();
+    }
+    $value = $fn();
+    try {
+        $json = json_encode($value);
+        $now = time();
+        $stmt = $conn->prepare('INSERT INTO pb_cache (k, v, t) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v), t = VALUES(t)');
+        $stmt->bind_param('ssi', $key, $json, $now);
+        $stmt->execute();
+        $stmt->close();
+    } catch (Throwable $e) {
+    }
+    return $value;
+}
+
+/** Forgets cached values whose key starts with $prefix. */
+function pb_cache_forget($prefix)
+{
+    try {
+        db_exec('DELETE FROM pb_cache WHERE k LIKE ?', 's', [addcslashes($prefix, '%_\\') . '%']);
+    } catch (Throwable $e) {
+    }
+}
+
 /* ---------------------------- Activity log -------------------------- */
 
 /**
@@ -235,7 +280,7 @@ function plan_usage($userId)
         'projects' => 'SELECT COUNT(*) FROM project WHERE login_id = ?',
         'vendors' => 'SELECT COUNT(*) FROM vendors WHERE login_id = ?',
         'partners' => 'SELECT COUNT(*) FROM permission WHERE login_id = ?',
-        'leads_month' => "SELECT COUNT(*) FROM assign WHERE login_id = ? AND STR_TO_DATE(created_at, '%d-%m-%Y %r') >= DATE_FORMAT(CURDATE(), '%Y-%m-01')",
+        'leads_month' => 'SELECT COUNT(*) FROM assign FORCE INDEX (idx_assign_owner_cover) WHERE login_id = ? AND created_ts >= ' . (int) strtotime(date('Y-m-01 00:00:00')),
     ];
     foreach ($queries as $key => $sql) {
         $stmt = $conn->prepare($sql);

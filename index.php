@@ -14,11 +14,13 @@ $basic = plan_limits('basic');
 $trial = (int) setting('trial_days');
 
 // Real platform numbers (shown only when they are meaningful).
-$stats = [
-    'leads' => (int) db_value('SELECT COUNT(*) FROM assign'),
-    'projects' => (int) db_value('SELECT COUNT(*) FROM project'),
-    'vendors' => (int) db_value('SELECT COUNT(*) FROM vendors'),
-];
+$stats = pb_cached('site_stats', 3600, function () {
+    return [
+        'leads' => (int) db_value('SELECT COUNT(*) FROM assign'),
+        'projects' => (int) db_value('SELECT COUNT(*) FROM project'),
+        'vendors' => (int) db_value('SELECT COUNT(*) FROM vendors'),
+    ];
+});
 $latest = db_rows("SELECT slug, title, image, date, editor1, excerpt, category, read_minutes FROM blogs WHERE status = 1 AND date <= ? ORDER BY date DESC, id DESC LIMIT 3", 's', [date('Y-m-d')]);
 
 $faqs = [

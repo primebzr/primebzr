@@ -42,10 +42,21 @@ $ids = array_map('intval', array_column($list, 'id'));
 $usage = [];
 if ($ids) {
     $in = implode(',', $ids);
-    foreach (['projects' => 'project', 'vendors' => 'vendors', 'partners' => 'permission', 'leads' => 'assign'] as $key => $table) {
+    foreach (['projects' => 'project', 'vendors' => 'vendors', 'partners' => 'permission'] as $key => $table) {
         foreach (db_rows("SELECT login_id, COUNT(*) c FROM `$table` WHERE login_id IN ($in) GROUP BY login_id") as $r) {
             $usage[(int) $r['login_id']][$key] = (int) $r['c'];
         }
+    }
+    // Lead totals can be millions of rows: counted again at most every 10 minutes.
+    $leadCounts = pb_cached('sa_user_leads:' . md5($in), 600, function () use ($in) {
+        $out = [];
+        foreach (db_rows("SELECT login_id, COUNT(*) c FROM assign WHERE login_id IN ($in) GROUP BY login_id") as $r) {
+            $out[(string) (int) $r['login_id']] = (int) $r['c'];
+        }
+        return $out;
+    });
+    foreach ($leadCounts as $uid => $c) {
+        $usage[(int) $uid]['leads'] = (int) $c;
     }
 }
 foreach ($list as $i => $r) {

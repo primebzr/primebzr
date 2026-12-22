@@ -88,8 +88,34 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
     </div>
 </div>
 <script>
+// SweetAlert is loaded only when the payment window opens (the pricing page stays light).
+function pbSwalLoad() {
+    var s = document.querySelector('script[data-pb-swal]');
+    if (!s && !window.Swal) {
+        s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+        s.setAttribute('data-pb-swal', '1');
+        s.onload = function () { s.setAttribute('data-done', '1'); };
+        document.head.appendChild(s);
+    }
+    return s;
+}
+function pbSwal(o) {
+    if (window.Swal) { return Swal.fire(o); }
+    var s = pbSwalLoad();
+    return new Promise(function (done) {
+        var fallback = function () {
+            var msg = (o.title ? o.title + '\n' : '') + (o.text || '');
+            if (o.showCancelButton) { done({ isConfirmed: window.confirm(msg + '\n\n' + (o.confirmButtonText || 'OK') + '?') }); } else { window.alert(msg); done({ isConfirmed: true }); }
+        };
+        if (s.getAttribute('data-done')) { return window.Swal ? done(Swal.fire(o)) : fallback(); }
+        s.addEventListener('load', function () { done(Swal.fire(o)); });
+        s.addEventListener('error', fallback);
+    });
+}
 document.addEventListener('DOMContentLoaded', function () {
     var modal = document.getElementById('payModal'), form = document.getElementById('payment-form');
+    if (modal) { modal.addEventListener('show.bs.modal', pbSwalLoad); }
     var planSel = document.getElementById('pay_plan'), paypal = document.getElementById('pay_paypal');
     function syncPaypal() { if (paypal) { paypal.href = planSel.options[planSel.selectedIndex].getAttribute('data-pay'); } }
     planSel.addEventListener('change', syncPaypal);
@@ -118,14 +144,14 @@ document.addEventListener('DOMContentLoaded', function () {
                                 .then(function (v) {
                                     online.disabled = false;
                                     bootstrap.Modal.getOrCreateInstance(modal).hide();
-                                    Swal.fire({ icon: v.status === 'ok' ? 'success' : 'error', title: v.status === 'ok' ? 'Thank you!' : 'Please check', text: v.message })
+                                    pbSwal({ icon: v.status === 'ok' ? 'success' : 'error', title: v.status === 'ok' ? 'Thank you!' : 'Please check', text: v.message })
                                         .then(function () { if (v.status === 'ok') { location.reload(); } });
                                 });
                         } });
-                    rzp.on('payment.failed', function (r) { online.disabled = false; Swal.fire({ icon: 'error', title: 'Payment failed', text: (r.error && r.error.description) || 'Please try again.' }); });
+                    rzp.on('payment.failed', function (r) { online.disabled = false; pbSwal({ icon: 'error', title: 'Payment failed', text: (r.error && r.error.description) || 'Please try again.' }); });
                     rzp.open();
                 });
-            }).catch(function (e) { online.disabled = false; Swal.fire({ icon: 'error', title: 'Please check', text: e.message || 'Could not load the payment window. Check your internet and try again.' }); });
+            }).catch(function (e) { online.disabled = false; pbSwal({ icon: 'error', title: 'Please check', text: e.message || 'Could not load the payment window. Check your internet and try again.' }); });
         });
     }
     modal.addEventListener('show.bs.modal', function (ev) {
@@ -148,19 +174,19 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (r) { return r.json(); })
             .then(function (r) {
                 btn.disabled = false;
-                if (r.status !== 'success') { Swal.fire({ icon: 'error', title: 'Please check', text: r.message }); return; }
+                if (r.status !== 'success') { pbSwal({ icon: 'error', title: 'Please check', text: r.message }); return; }
                 form.querySelector('[name="payment_id"]').value = '';
                 bootstrap.Modal.getOrCreateInstance(modal).hide();
                 if (r.whatsapp) {
                     // Opened from a click so phones never block it.
-                    Swal.fire({ icon: 'success', title: 'Payment submitted', text: r.message + ' For the fastest activation, send the details to us on WhatsApp.',
+                    pbSwal({ icon: 'success', title: 'Payment submitted', text: r.message + ' For the fastest activation, send the details to us on WhatsApp.',
                         showCancelButton: true, confirmButtonText: 'Send on WhatsApp', cancelButtonText: 'Done', confirmButtonColor: '#25d366' })
                         .then(function (x) { if (x.isConfirmed) { window.open(r.whatsapp, '_blank', 'noopener'); } });
                 } else {
-                    Swal.fire({ icon: 'success', title: 'Payment submitted', text: r.message });
+                    pbSwal({ icon: 'success', title: 'Payment submitted', text: r.message });
                 }
             })
-            .catch(function () { btn.disabled = false; Swal.fire({ icon: 'error', title: 'Error', text: 'Something went wrong. Please try again.' }); });
+            .catch(function () { btn.disabled = false; pbSwal({ icon: 'error', title: 'Error', text: 'Something went wrong. Please try again.' }); });
     });
 });
 </script>

@@ -13,11 +13,13 @@ $page_jsonld = [site_breadcrumb_ld($crumbs), [
     '@context' => 'https://schema.org', '@type' => 'AboutPage', 'name' => $page_title, 'url' => main_url() . '/about', 'description' => $page_description,
 ]];
 // Real platform numbers, shown only when they are meaningful.
-$stats = [
-    'leads' => (int) db_value('SELECT COUNT(*) FROM assign'),
-    'projects' => (int) db_value('SELECT COUNT(*) FROM project'),
-    'vendors' => (int) db_value('SELECT COUNT(*) FROM vendors'),
-];
+$stats = pb_cached('site_stats', 3600, function () {
+    return [
+        'leads' => (int) db_value('SELECT COUNT(*) FROM assign'),
+        'projects' => (int) db_value('SELECT COUNT(*) FROM project'),
+        'vendors' => (int) db_value('SELECT COUNT(*) FROM vendors'),
+    ];
+});
 include __DIR__ . '/header.php';
 ?>
 <main id="main" class="site-main">

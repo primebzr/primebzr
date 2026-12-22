@@ -41,8 +41,21 @@ $vendorFilter = input($_GET, 'vendor_id', 50);
     <div class="container-fluid">
         <?php ui_title('Fraud shield', 'Catch bad traffic before your client does: speeders, IP changes, repeated respondents and IP clusters.'); ?>
         <?php if (pro_gate('fraud')):
-            $sum = fraud_rows($uid, $fromTs, $toTs, 0, 0, true);
             $rows = fraud_rows($uid, $fromTs, $toTs, 1000);
+            if (count($rows) < 1000) {
+                // Every flagged lead is already here: add the totals up instead of running the heavy query twice.
+                $sum = ['n' => count($rows), 'speed' => 0, 'ipchg' => 0, 'dup' => 0, 'subnet' => 0];
+                foreach ($rows as $fr) {
+                    foreach (['speed', 'ipchg', 'dup', 'subnet'] as $fk) {
+                        $sum[$fk] += (int) $fr[$fk];
+                    }
+                }
+            } else {
+                // Very many flags: the full count is heavy, so it is kept for 5 minutes.
+                $sum = pb_cached('fraud_sum:' . $uid . ':' . $fromTs . ':' . $toTs . ':' . acct_pref($uid, 'fraud_min_seconds') . ':' . acct_pref($uid, 'fraud_subnet_min'), 300, function () use ($uid, $fromTs, $toTs) {
+                    return fraud_rows($uid, $fromTs, $toTs, 0, 0, true);
+                });
+            }
             if ($vendorFilter !== '') {
                 $rows = array_values(array_filter($rows, function ($r) use ($vendorFilter) { return (string) $r['vendor_id'] === $vendorFilter; }));
             }
@@ -56,7 +69,7 @@ $vendorFilter = input($_GET, 'vendor_id', 50);
             foreach (db_rows('SELECT vendor_id, name FROM vendors WHERE login_id = ?', 'i', [$uid]) as $v) { $names[$v['vendor_id']] = $v['name']; }
             $projects = [];
             foreach (db_rows('SELECT pid, pname FROM project WHERE login_id = ?', 'i', [$uid]) as $p) { $projects[$p['pid']] = $p['pname']; }
-            $allLeads = (int) db_value('SELECT COUNT(*) FROM assign WHERE login_id = ? AND created_ts >= ? AND created_ts < ?', 'iii', [$uid, $fromTs, $toTs]);
+            $allLeads = (int) db_value('SELECT COUNT(*) FROM assign FORCE INDEX (idx_assign_owner_cover) WHERE login_id = ? AND created_ts >= ? AND created_ts < ?', 'iii', [$uid, $fromTs, $toTs]);
             $meta = result_meta();
             $vendorOpts = '<div class="col-6 col-md-auto"><label class="form-label small text-muted mb-1">Vendor</label><select name="vendor_id" class="form-select pb-sel-md" data-search><option value="">All vendors</option>';
             foreach ($names as $vid => $vn) { $vendorOpts .= '<option value="' . e($vid) . '"' . ((string) $vid === $vendorFilter ? ' selected' : '') . '>' . e($vn) . '</option>'; }

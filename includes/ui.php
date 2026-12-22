@@ -118,16 +118,22 @@ function result_meta()
 /** Leads per day per result for the last $days days, optionally for one owner / filters. */
 function leads_by_day($days, $where = '1=1', $types = '', array $params = [])
 {
+    // Days are counted in the account's time zone (the MySQL session uses the same offset).
+    $rows = db_rows('SELECT DATE(FROM_UNIXTIME(a.created_ts)) d, a.result r, COUNT(*) c FROM assign a FORCE INDEX (idx_assign_owner_cover) WHERE ' . $where
+        . ' AND a.created_ts >= ? GROUP BY d, r', $types . 'i', array_merge($params, [day_start($days - 1)]));
+    return leads_by_day_rows($days, $rows);
+}
+
+/** Chart data from rows of d (Y-m-d), r (result) and c (count); rows for the same day and result are added up. */
+function leads_by_day_rows($days, array $rows)
+{
     $series = [];
     foreach (result_meta() as $code => $m) {
         $series[$code] = ui_days($days);
     }
-    // Days are counted in the account's time zone (the MySQL session uses the same offset).
-    $rows = db_rows('SELECT DATE(FROM_UNIXTIME(a.created_ts)) d, a.result r, COUNT(*) c FROM assign a WHERE ' . $where
-        . ' AND a.created_ts >= ? GROUP BY d, r', $types . 'i', array_merge($params, [day_start($days - 1)]));
     foreach ($rows as $r) {
         if (isset($series[(int) $r['r']][$r['d']])) {
-            $series[(int) $r['r']][$r['d']] = (int) $r['c'];
+            $series[(int) $r['r']][$r['d']] += (int) $r['c'];
         }
     }
     $out = [];
