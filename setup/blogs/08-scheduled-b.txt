@@ -1,0 +1,383 @@
+=== How to Share Live Survey Progress With Clients Without Sending Spreadsheets
+cat: Survey Operations
+kw: share survey progress with client, client progress link, fieldwork status client, live survey report client
+desc: Clients want to know how fieldwork is going. A live progress link answers them without daily spreadsheets or long email threads.
+date: 2027-01-04
+image: screens/desktop-client-report.webp
+---
+"How many completes do we have?" is the most common client email in fieldwork. Answering it by hand several times a day takes time and invites mistakes.
+
+## What clients actually want to see
+- Completes so far against the target.
+- Progress per country or quota group.
+- An idea of when fieldwork will finish.
+
+They usually do **not** need vendor names, vendor costs or raw respondent data.
+
+## Why spreadsheets cause trouble
+- The numbers are old by the time the client opens the file.
+- Different versions float around in email.
+- It is easy to send the wrong tab, including your costs.
+
+## A better way: one live link
+Give the client a single private link that always shows current progress. They can check it whenever they like, and you stop answering the same question. In PrimeBzr Pro, [client links](/features/client-links) show live progress for one project and can be switched off when the project ends.
+
+## Good habits
+1. Share the link at kick-off, not when the client starts chasing.
+2. Add a short note in your daily email pointing to the link.
+3. Revoke the link when the project is closed and invoiced.
+
+## FAQ
+Q: Can the client see my vendors?
+A: A good client view shows progress only, never vendor names or costs.
+Q: What if the client wants raw data?
+A: Send the final data file separately after quality checks.
+
+=== Survey Terminology for Clients: Explaining Completes, Terminates and Quota Fulls
+cat: Market Research Basics
+kw: explain survey terms to client, complete terminate quota full meaning, survey status explained
+desc: A simple way to explain complete, terminate, quota full and security terminate to clients and new team members.
+date: 2027-01-05
+---
+New clients and new team members often mix up survey statuses. Clear words up front prevent arguments about numbers later.
+
+## The four outcomes
+- **Complete:** the respondent qualified and finished the survey. This is what the client pays for.
+- **Terminate:** the respondent did not match the audience and was screened out.
+- **Quota full:** the respondent matched, but their group was already full.
+- **Security terminate:** the respondent was removed by a quality or fraud check.
+
+## Why the difference matters
+Each status may be paid differently. Mixing them up leads to wrong invoices and unhappy vendors.
+
+## A simple analogy
+Think of a restaurant with booked tables. A complete is a guest who ate. A terminate is someone who came to the wrong restaurant. A quota full is a guest who arrived when all tables were taken. A security terminate is someone asked to leave for breaking the rules.
+
+## Put it in writing
+Add these four lines to every proposal and project brief. When everyone uses the same words, month-end reconciliation becomes much easier.
+
+## FAQ
+Q: Is an incomplete the same as a terminate?
+A: No. An incomplete is someone who started but left. It is usually not counted or paid.
+Q: Who decides the security terminate rules?
+A: The client and the survey platform, agreed with you before launch.
+
+=== How to Price a Survey Project When the Incidence Rate Is Unknown
+cat: Growth & Business
+kw: price survey unknown incidence rate, survey bid pricing, cpi quote low incidence, feasibility pricing
+desc: Clients do not always know the incidence rate. How to quote a fair CPI anyway, and protect yourself if the guess is wrong.
+date: 2027-01-06
+---
+Incidence rate (IR) is the share of people who qualify for a survey. It drives cost more than almost anything else. When the client does not know it, pricing becomes guesswork, unless you plan for it.
+
+## Make an informed guess
+- Look at similar past projects and their real incidence.
+- Use public data on the audience size, such as how many people own a car.
+- Ask vendors for their experience with the audience.
+
+## Quote with a range
+Instead of one CPI, offer a price table:
+- IR above 50%: lower CPI.
+- IR 20% to 50%: middle CPI.
+- IR below 20%: higher CPI, or to be agreed.
+
+## Add a re-pricing clause
+State that if the real incidence after the soft launch is much lower than expected, the CPI will be reviewed. Most professional clients accept this.
+
+## Use the soft launch
+Collect the first 10% of completes and calculate the real IR. Then confirm the final price before full launch.
+
+## FAQ
+Q: What if the client refuses a re-pricing clause?
+A: Build a safety margin into the CPI or decline projects that are too risky.
+Q: How do I calculate real IR?
+A: Completes divided by completes plus terminates, ignoring quota fulls.
+
+=== Setting Daily Caps Per Vendor: Why and How
+cat: Vendor Management
+kw: daily cap vendor survey, limit vendor completes, vendor quota per day, control sample vendor traffic
+desc: Daily caps stop one vendor from filling your whole project in an hour. Here is when to use them and how to set them fairly.
+date: 2027-01-07
+image: screens/desktop-assign.webp
+---
+Some vendors can send hundreds of respondents in minutes. That sounds great until one source fills all your quotas and the client complains that the sample is not balanced.
+
+## Why caps help
+- **Balanced sample:** mixing sources reduces bias.
+- **Quality control:** you can check a vendor's data before they send more.
+- **Fairness:** smaller vendors get a chance to deliver.
+- **Budget control:** you avoid paying for more completes than needed.
+
+## How to set caps
+1. Divide the target across vendors based on their past quality.
+2. Set a daily cap for each vendor, for example 20% of their share.
+3. Raise the cap for vendors whose data passes your checks.
+
+## Tell vendors clearly
+Write the cap in the brief and remind them when they get close. Vendors prefer clear rules to sudden stops.
+
+## Watch the numbers
+Check completes per vendor during the day. When you [assign a project to vendors](/features/survey-redirects) in PrimeBzr, each vendor gets their own links, so their counts stay separate in the leads report.
+
+## FAQ
+Q: Should caps apply on soft launch?
+A: Yes, especially for new vendors.
+Q: What if a vendor goes over the cap?
+A: Agree in advance whether extra completes are paid.
+
+=== What Is LOI and Why Long Surveys Cost More
+cat: Market Research Basics
+kw: loi meaning survey, length of interview, survey length cost, long survey drop off
+desc: LOI is the length of interview. Why longer surveys cost more, lose more respondents and need better incentives.
+date: 2027-01-08
+---
+LOI stands for **length of interview**: the average time a respondent takes to finish a survey. It is one of the first numbers in any bid request.
+
+## Why LOI affects price
+- Respondents expect a higher reward for more time.
+- More people drop out of long surveys, so you need more starts per complete.
+- Long surveys are harder to fill with busy audiences.
+
+## Typical ranges
+- **Short:** up to 10 minutes.
+- **Medium:** 10 to 20 minutes.
+- **Long:** above 20 minutes, where prices rise quickly.
+
+## How to check the client's LOI
+Take the survey yourself before quoting. Clients often underestimate LOI, especially for grids and open questions.
+
+## Watch LOI during fieldwork
+If the median time during soft launch is much longer than quoted, raise it with the client early. It may change the price or the incentive.
+
+## Very short times are a warning
+A respondent who finishes a 15-minute survey in 3 minutes is probably a speeder. Set a minimum time with the client.
+
+## FAQ
+Q: Is LOI the average or the median?
+A: Most teams use the median because a few very slow respondents distort the average.
+Q: Does mobile change LOI?
+A: Yes. Surveys often take longer on phones, especially with grids.
+
+=== Building a Simple Vendor Agreement for Survey Fieldwork
+cat: Vendor Management
+kw: sample vendor agreement, panel vendor contract, survey vendor terms, fieldwork vendor rules
+desc: The key points to put in writing with every sample vendor: rates, quality rules, rejections and payment terms.
+date: 2027-01-09
+---
+Many vendor relationships run on chat messages. That works until there is a dispute about rejected completes or late payment. A short written agreement protects both sides.
+
+## What to include
+1. **Rates:** how CPI is agreed per project.
+2. **What counts as a complete:** accepted by the client after quality checks.
+3. **Rejections:** how removed completes are handled and paid.
+4. **Quality rules:** speeders, duplicates, VPN traffic, security terminates.
+5. **Payment terms:** when invoices are due and in which currency.
+6. **Data protection:** no sharing of respondent data, deletion after the project.
+7. **Communication:** who to contact and expected response times.
+
+## Keep it short
+Two pages are enough. Project-specific details go in each brief.
+
+## Review once a year
+Update the agreement as your business grows, and share changes before they apply.
+
+## FAQ
+Q: Do small vendors accept written agreements?
+A: Most do, because it protects them too.
+Q: Should I get legal advice?
+A: For large contracts, yes. For small ones, a clear template is a good start.
+
+=== How to Reduce Survey Drop-Off on Mobile Phones
+cat: Survey Design
+kw: mobile survey drop off, smartphone survey design, reduce survey abandonment, mobile friendly survey
+desc: Most respondents now take surveys on phones. Simple design changes that keep them from leaving halfway.
+date: 2027-01-10
+---
+In many markets, most survey traffic now comes from smartphones. A survey that works well on a laptop can be painful on a small screen.
+
+## Common reasons people leave
+- Large grids that need sideways scrolling.
+- Long open-ended questions.
+- Slow loading images or videos.
+- Tiny buttons that are hard to tap.
+
+## Practical fixes
+1. Break grids into single questions shown one at a time.
+2. Keep each page short.
+3. Use large answer buttons.
+4. Show a progress bar.
+5. Test on a real low-end phone, not just a laptop.
+
+## Talk to your client early
+You often run fieldwork on surveys designed by others. If you see a high drop-off on mobile during soft launch, share the numbers and suggest changes. It saves the client money too.
+
+## FAQ
+Q: Should I block mobile respondents?
+A: Rarely. It shrinks your audience and can bias results.
+Q: How do I know the device mix?
+A: Many survey platforms report it. Ask the client for the soft-launch device split.
+
+=== Five Numbers to Check Every Morning During Fieldwork
+cat: Survey Operations
+kw: fieldwork kpis daily, survey project monitoring, morning check survey, live project numbers
+desc: A five-minute morning routine for project managers: the numbers that show whether live surveys are healthy.
+date: 2027-01-11
+image: screens/desktop-leads.webp
+---
+A quick look at the right numbers each morning catches most problems before the client does.
+
+## 1. Completes since yesterday
+Is each project moving at the speed you need to finish on time?
+
+## 2. Completion rate
+Completes as a share of entries. A sudden drop can mean a broken link or a tighter screener.
+
+## 3. Terminate rate per vendor
+If one vendor's terminates jump, their targeting may be off.
+
+## 4. Security terminates
+A rise points to fraud or a new quality check from the client.
+
+## 5. Projects near target
+Close to target means time to slow vendors down and prepare to close.
+
+## Make it fast
+These numbers should be on one screen, not spread across files. The [leads report](/features/live-reports) in PrimeBzr shows completes, terminates, quota fulls and security terminates with filters by project, vendor and date.
+
+## FAQ
+Q: How long should this take?
+A: Five to ten minutes for a typical day.
+Q: What if a number looks wrong?
+A: Test the survey link yourself first, then contact the vendor or client.
+
+=== Hiring Freelance Recruiters for Hard-to-Reach Survey Audiences
+cat: Panel & Sampling
+kw: freelance recruiters survey, recruit hard to reach respondents, offline recruitment survey, specialist recruitment
+desc: When online panels cannot reach an audience, local recruiters can. How to work with them and keep quality high.
+date: 2027-01-12
+---
+Some audiences are rare online: rural business owners, specific medical specialists, senior managers in small cities. Freelance recruiters with local networks can fill the gap.
+
+## When to use recruiters
+- The audience is small and specialised.
+- Online panels report very low feasibility.
+- The client needs a few high-quality interviews rather than thousands.
+
+## Finding good recruiters
+- Ask existing vendors for referrals.
+- Look for people who already work in the industry you need.
+- Start with a small test before a big project.
+
+## Keep quality high
+1. Give each recruiter their own unique link so their respondents can be tracked.
+2. Check the first completes closely.
+3. Verify a sample of respondents by phone if the client allows it.
+4. Pay on accepted completes only, agreed in advance.
+
+## Respect respondents
+Recruiters must explain the study honestly and get consent. Pressure or false promises damage your reputation.
+
+## FAQ
+Q: How do I pay recruiters?
+A: Usually per accepted complete, plus agreed expenses for travel if needed.
+Q: Can recruiters use the same link?
+A: No. Separate links keep counts and quality checks clean.
+
+=== Survey Invoicing Checklist for the End of Every Project
+cat: Growth & Business
+kw: survey project invoice, fieldwork invoicing, close survey project checklist, invoice completes client
+desc: A clear checklist for closing a survey project and sending an accurate invoice the client will pay quickly.
+date: 2027-01-13
+image: screens/desktop-client-report.webp
+---
+The fastest way to get paid is an invoice the client does not need to question. That starts with a clean project close.
+
+## Before you invoice
+1. Confirm the final complete count with the client.
+2. Check that removed completes are excluded.
+3. Match the CPI to the agreed rate per country.
+4. Add any agreed extras, such as quota full fees.
+5. Note the project ID and purchase order number.
+
+## What the invoice should show
+- Project name and ID.
+- Completes per country with CPI and totals.
+- Tax details where applicable.
+- Bank details and due date.
+
+## After you invoice
+- Record the due date and follow up a few days before it.
+- Pay vendors based on the same final counts.
+
+## Make the numbers easy to check
+A printable project summary with completes per country helps the client approve quickly. PrimeBzr Pro can produce a [printable project invoice](/features/client-links) from the project's own numbers.
+
+## FAQ
+Q: Should I invoice before the client confirms counts?
+A: It is better to confirm first. It avoids credit notes and delays.
+Q: How long do clients take to pay?
+A: Often 30 to 90 days, especially international clients.
+
+=== How to Use API and Webhooks to Connect Your Survey Data
+cat: PrimeBzr Guides
+kw: survey api, survey webhooks, connect survey data, fieldwork data integration
+desc: An API and webhooks let your own tools read projects, vendors and leads automatically. What they are and when you need them.
+date: 2027-01-14
+image: screens/desktop-developers.webp
+---
+As a fieldwork business grows, numbers end up in many places: accounting, client reports, internal sheets. Copying them by hand does not scale.
+
+## What an API does
+An API lets another program ask for data, such as "give me today's completes for project X". Your developer can use it to build reports or sync numbers into other tools.
+
+## What a webhook does
+A webhook works the other way. When something happens, such as a new lead arriving, the system sends a message to a web address you choose. Your tool can react straight away.
+
+## When you need them
+- You want completes to appear in your own client portal.
+- Your accounts team needs project totals without exports.
+- You want alerts in a tool your team already uses.
+
+## Keep it safe
+- Treat API keys like passwords.
+- Give each integration its own key if possible.
+- Remove keys you no longer use.
+
+## In PrimeBzr
+PrimeBzr Pro includes an [API and webhooks](/features/api-webhooks) for projects, vendors and leads, managed from the developers page in your dashboard.
+
+## FAQ
+Q: Do I need a developer?
+A: Usually yes, at least for the first setup.
+Q: What happens if my webhook address is down?
+A: Good systems retry later, so short outages do not lose events.
+
+=== Team Approval Before a Project Goes Live: Why Two Eyes Are Better
+cat: Survey Operations
+kw: project approval workflow, survey launch approval, fieldwork team approval, four eyes check survey
+desc: A simple approval step before projects go live catches wrong links and prices. How to set it up without slowing the team.
+date: 2027-01-15
+image: screens/desktop-permissions.webp
+---
+Most costly fieldwork mistakes happen at setup: a wrong link, a wrong CPI, a missing country. A second person checking before launch catches many of them.
+
+## What to check in an approval
+- Survey links per country.
+- CPI and targets.
+- Vendor list and their links.
+- Status: the project should only go live after approval.
+
+## Keep it fast
+Approval should take minutes, not hours. Use a short checklist and agree that approvals are handled within the hour during working time.
+
+## Who approves
+A senior project manager or the operations lead. For small teams, any second person is better than none.
+
+## Build it into the tool
+When the approval step is part of your dashboard, nobody can skip it by mistake. PrimeBzr Pro supports [approval before a project goes live](/features/team-permissions) for team members, alongside exact permissions for each login.
+
+## FAQ
+Q: Does approval slow down urgent projects?
+A: Slightly, but fixing a broken launch takes far longer.
+Q: Should small changes need approval?
+A: Link and price changes should. Small text changes usually do not.
