@@ -1,0 +1,365 @@
+=== Tracking Studies: How to Keep Every Wave Comparable
+cat: Market Research Basics
+kw: tracking study survey, survey waves comparable, brand tracker fieldwork, wave to wave consistency
+desc: Tracking studies repeat the same survey over time. How fieldwork teams keep each wave consistent so changes in results are real.
+date: 2027-01-28
+---
+A tracking study asks the same questions again and again, every month or quarter. Clients use it to see how a brand or market changes over time. The value only exists if each wave is run the same way.
+
+## What must stay the same
+- The screener and the quotas.
+- The mix of sample sources.
+- The survey length and question order.
+- The time of month the fieldwork runs.
+
+## Where waves go wrong
+- A new vendor is added and brings a different kind of respondent.
+- Fieldwork is rushed in a few days instead of the usual two weeks.
+- A quota is relaxed because one group is slow.
+
+## Practical habits
+1. Keep a one-page "wave sheet" with the exact setup.
+2. Copy the previous wave's project instead of building it fresh.
+3. Compare key numbers by source after the first few days.
+4. Note any change, even a small one, and tell the client.
+
+## FAQ
+Q: Can I change vendors in a tracker?
+A: Yes, but do it gradually and tell the client, so they can judge any shift.
+Q: How long should each wave run?
+A: As long as the first wave did. Consistency matters more than speed.
+
+=== Concept Tests and Ad Tests: What Fieldwork Teams Need to Know
+cat: Market Research Basics
+kw: concept test survey, ad test fieldwork, monadic test, sequential monadic survey
+desc: Concept and ad tests are among the most common survey projects. What they are and what fieldwork teams must watch for.
+date: 2027-01-29
+---
+Brands test new ideas, packs and ads with real people before spending money on a launch. These studies are common, and they have a few special needs on the fieldwork side.
+
+## Two common designs
+- **Monadic:** each respondent sees one concept. Clean results, but you need more respondents.
+- **Sequential monadic:** each respondent sees several concepts in random order. Fewer respondents, longer survey.
+
+## What fieldwork teams should watch
+- **Cell quotas:** every concept needs its own balanced group, not just a total.
+- **Device:** video ads may not play well on slow phones. Check with the client if mobile is allowed.
+- **Length:** showing videos makes the survey longer, which affects price and drop-off.
+- **Confidentiality:** concepts are secret. Choose vendors who respect that.
+
+## Tips
+1. Ask how many cells there are before you quote.
+2. Test every concept page during the link check.
+3. Track completes per cell, not only per project.
+
+## FAQ
+Q: Why do concept tests need more completes?
+A: Each concept needs a readable group, often 100 to 200 people.
+Q: Can respondents screenshot the concept?
+A: They can. That is why trusted panels matter for these studies.
+
+=== What to Do When a Survey Breaks on Launch Day
+cat: Survey Operations
+kw: survey broken launch, survey link error, fieldwork emergency, survey launch problem fix
+desc: A broken survey on launch day wastes traffic and money. A calm, step-by-step plan for the first hour.
+date: 2027-01-30
+image: screens/desktop-projects.webp
+---
+You launch, traffic arrives, and respondents land on an error page. Panic makes it worse. A simple plan keeps the damage small.
+
+## Minute 1: Stop the traffic
+Pause the project so new respondents stop arriving. Every minute of broken traffic is wasted.
+
+## Minutes 2 to 10: Find the cause
+- Is the client survey down, or only your link?
+- Does the error happen on every device?
+- Did the respondent ID get lost in the link?
+
+## Minutes 10 to 30: Fix and test
+Fix the link or ask the client to fix the survey. Then test it yourself on a phone and a laptop before going live again.
+
+## After the fix
+- Tell vendors what happened and that the project is live again.
+- Check whether any affected respondents need to be counted or compensated.
+- Write down the cause so it does not repeat.
+
+## Prevention
+Most launch-day problems are caught by a good link test before launch. A short soft launch catches the rest.
+
+## FAQ
+Q: Should I tell the client?
+A: Yes, briefly and honestly, especially if it affects the timeline.
+Q: Do vendors expect payment for broken traffic?
+A: Some do. Your vendor agreement should say how it is handled.
+
+=== Weekend and Holiday Fieldwork: Planning Around Slow Days
+cat: Survey Operations
+kw: weekend fieldwork, holiday survey response rate, festival season survey India, fieldwork timeline planning
+desc: Response patterns change on weekends and holidays. How to plan fieldwork timelines that still hit the deadline.
+date: 2027-01-31
+---
+Respondents behave differently on weekends, festivals and public holidays. Some audiences answer more; business audiences answer much less.
+
+## Who answers when
+- **Consumers:** often more active in evenings and on weekends.
+- **B2B and professionals:** mostly on weekdays, during work hours.
+- **Doctors and specialists:** often late evenings, and very slow during holidays.
+
+## Plan the timeline
+1. Check the calendar of every country in the study.
+2. Add extra days if fieldwork crosses a major holiday.
+3. Tell the client early if the deadline looks tight.
+
+## During slow days
+- Keep vendors informed about which groups still need completes.
+- Avoid pushing low-quality sources just to keep numbers moving.
+- Use the time to clean data and reconcile completes.
+
+## FAQ
+Q: Should I avoid launching on a Friday?
+A: For B2B studies, a Monday or Tuesday launch is usually safer.
+Q: Do incentives need to change on holidays?
+A: Sometimes a small increase helps hard-to-reach groups.
+
+=== How to Read Vendor Conversion Rates Correctly
+cat: Vendor Management
+kw: vendor conversion rate survey, compare sample vendors, conversion vs quality, vendor performance metrics
+desc: A high conversion rate does not always mean a good vendor. How to compare vendors fairly using the right numbers.
+date: 2027-02-01
+image: screens/desktop-scorecard.webp
+---
+Conversion rate is the share of a vendor's respondents who complete the survey. It is useful, but easy to misread.
+
+## Why conversion can mislead
+- A vendor sending only a few respondents may look perfect by luck.
+- A vendor that pre-screens heavily may convert well but send fewer people.
+- High conversion with many client rejections is not a good result.
+
+## Read conversion with other numbers
+- **Volume:** how many respondents did they send?
+- **Terminates and security terminates:** are they sending the right people?
+- **Rejections:** how many completes did the client remove?
+- **Speed:** how fast did they deliver?
+
+## Compare like with like
+Compare vendors on the same project or similar projects. A B2B study and a general consumer study will never have the same conversion.
+
+A [vendor scorecard](/features/vendor-scorecard) puts these numbers side by side, so you can decide who gets more traffic.
+
+## FAQ
+Q: What sample size is enough to judge a vendor?
+A: Wait for at least a few dozen entries before drawing conclusions.
+Q: Should I share conversion numbers with vendors?
+A: Yes. It helps good vendors improve their targeting.
+
+=== Re-contact Surveys: Inviting the Same Respondents Again
+cat: Panel & Sampling
+kw: recontact survey, follow up survey respondents, longitudinal survey panel, re-invite respondents
+desc: Some studies need the same people to answer again weeks later. How re-contact studies work and how to run them well.
+date: 2027-02-02
+---
+In a re-contact study, people who answered a first survey are invited to a second one. Clients use it to measure change, such as after trying a product.
+
+## How it works
+1. The first survey records which respondents may be contacted again.
+2. Their IDs are kept safely.
+3. Later, only those people receive the second invitation.
+
+## Challenges
+- **Drop-off:** many people do not return. Plan for it.
+- **Consent:** respondents must have agreed to be contacted again.
+- **ID matching:** the second survey must link back to the first using the same IDs.
+
+## Tips
+- Ask for more first-wave completes than the second wave needs.
+- Keep the gap between waves as short as the study allows.
+- Offer a fair incentive for the second survey.
+
+## FAQ
+Q: What return rate is normal?
+A: It varies a lot by panel and audience. Ask your panel partner before quoting.
+Q: Can I re-contact without consent?
+A: No. Consent is needed, both for ethics and for data protection law.
+
+=== Profiling Data: Why Good Panels Know Their Members
+cat: Panel & Sampling
+kw: panel profiling data, panelist profile survey, targeting panel members, panel profile questions
+desc: Profiling data lets panels invite the right people and cut terminates. What it is and how to keep it useful.
+date: 2027-02-03
+---
+Profiling data is what a panel knows about each member: age, region, job, the products they use and more. It decides how well a panel can target a survey.
+
+## Why it matters
+- Better targeting means fewer terminates.
+- Fewer terminates means a better experience for members.
+- Clients get their completes faster.
+
+## Common profile areas
+- Demographics: age, gender, region, income.
+- Household: family size, children.
+- Work: industry, job role, company size.
+- Interests and products used.
+
+## Keep it fresh
+People change jobs, move and buy new things. Ask members to update their profile from time to time, and reward them for it.
+
+## Respect privacy
+Collect only what you need for targeting, explain why you ask, and protect the data.
+
+## FAQ
+Q: How often should profiles be updated?
+A: Many panels ask once or twice a year.
+Q: Can profiling replace screeners?
+A: No. Screeners still confirm the details for each survey.
+
+=== Alerts That Matter: Get Notified Before a Project Goes Wrong
+cat: PrimeBzr Guides
+kw: survey project alerts, quota alert email, vendor quality alert, auto pause survey target
+desc: Watching dashboards all day is tiring. How PrimeBzr Pro alerts tell you when a project nears its target or a vendor sends poor traffic.
+date: 2027-02-04
+image: screens/desktop-alerts.webp
+---
+Most fieldwork problems are small when they start: a project quietly passes its target, or one vendor starts sending poor traffic. Alerts let you act before they grow.
+
+## What PrimeBzr Pro alerts cover
+- **80% and target reached:** an e-mail when a project reaches 80% of its target, and another when it reaches it.
+- **Auto-pause at target:** when completes reach the target, the project is paused, so new respondents go back to vendors as quota full.
+- **Vendor quality alert:** an e-mail when a vendor's terminates and security terminates pass your limit in the last 24 hours.
+- **Daily summary:** one e-mail in the evening with the day's leads, completes, terminates and top projects.
+
+## Your choice
+Each alert can be switched on or off, and alerts can go to a different e-mail address if you like.
+
+## How to use them well
+1. Turn on auto-pause for projects with strict targets.
+2. Set the vendor quality limit to match your usual projects.
+3. Read the daily summary before planning the next day.
+
+See the [alerts and auto-pause feature](/features/alerts-automation) for details. Alerts are part of the Pro plan.
+
+## FAQ
+Q: Are alerts sent on WhatsApp?
+A: Not yet. Alerts are sent by e-mail.
+Q: Does auto-pause close the project?
+A: No, it pauses it. You can make it live again if the client wants more completes.
+
+=== Writing Clear Instructions for Survey Respondents
+cat: Survey Design
+kw: survey instructions respondents, clear survey wording, survey question instructions, reduce survey confusion
+desc: Confusing instructions cause bad data and drop-offs. Simple rules for writing instructions respondents understand at a glance.
+date: 2027-02-05
+---
+Respondents read fast, often on a small screen. If an instruction is unclear, they guess, and the data suffers.
+
+## Keep it short
+One sentence is usually enough: "Select all that apply" or "Choose one answer".
+
+## Put it where it is needed
+Show the instruction right above the answers, not in a paragraph at the start of the survey.
+
+## Use everyday words
+Write "How often" instead of "With what frequency". Avoid industry terms unless the audience uses them.
+
+## Be specific about time
+"In the last 30 days" is clearer than "recently".
+
+## Explain scales
+Label both ends of a scale, for example "1 = Not at all likely, 10 = Extremely likely".
+
+## Test with real people
+Ask two or three people outside your team to take the survey and say where they got confused.
+
+## FAQ
+Q: Should instructions be in bold?
+A: Short bold instructions help on mobile, but do not overuse bold.
+Q: Do instructions need translating too?
+A: Yes, and checked by a native speaker.
+
+=== Grid Questions on Mobile: Better Alternatives
+cat: Survey Design
+kw: grid questions mobile survey, matrix question alternative, mobile survey design, reduce straightlining
+desc: Large grids are hard to answer on phones and invite straight-lining. Better ways to ask the same thing.
+date: 2027-02-06
+---
+A grid asks many items on the same scale in one table. On a laptop it looks efficient. On a phone it is tiny, slow and tiring, and many people start clicking the same column.
+
+## Problems with big grids
+- Hard to read and tap on small screens.
+- More straight-lining and speeding.
+- Higher drop-off.
+
+## Better options
+- **One item per screen:** each statement on its own, with large buttons.
+- **Shorter grids:** split one grid of 15 rows into three of 5.
+- **Card sort:** respondents drag or tap items into groups.
+- **Fewer items:** ask the client which items really matter.
+
+## If you must use a grid
+- Keep it under about 7 rows.
+- Use a short scale with clear labels.
+- Test it on a small phone first.
+
+## FAQ
+Q: Do grids save time for respondents?
+A: On desktop, a little. On mobile, often not.
+Q: Will changing the format change the results?
+A: It can. For trackers, agree any change with the client first.
+
+=== Building Your Professional Profile in Market Research
+cat: Careers & Skills
+kw: market research career growth, research professional profile, linkedin market research, career tips research ops
+desc: Good work is not enough if nobody knows about it. Simple ways for market research professionals to build a strong profile.
+date: 2027-02-07
+---
+Market research is a small world. Clients, vendors and employers remember people who are reliable and easy to work with. A clear professional profile helps them find you.
+
+## Start with your work
+Be the person who replies quickly, gives honest timelines and fixes problems calmly. That reputation travels.
+
+## Show what you know
+- Share short, practical posts about fieldwork lessons.
+- Explain terms in simple words; many people search for them.
+- Never share client names or confidential details.
+
+## Keep learning
+Learn survey design, data quality, Excel and basic statistics. Each skill opens new roles.
+
+## Build a network
+Stay in touch with vendors, clients and former colleagues. Many jobs and projects come through people you already know.
+
+## FAQ
+Q: Do I need a certificate?
+A: It can help, but practical experience matters most in operations.
+Q: How often should I post?
+A: Regular beats frequent. Once a week or twice a month is fine.
+
+=== How to Write a Case Study That Wins Research Clients
+cat: Growth & Business
+kw: market research case study, fieldwork agency case study, win research clients, case study template
+desc: A good case study shows clients what you can do. A simple structure for fieldwork businesses that respects client confidentiality.
+date: 2027-02-08
+---
+Clients want proof that you can deliver. A short case study about a real project often convinces them more than a long sales deck.
+
+## A simple structure
+1. **The challenge:** what was difficult? A rare audience, a tight deadline, several countries?
+2. **What you did:** the steps you took, in plain words.
+3. **The result:** completes delivered, days taken, rejection rate.
+4. **What the client said:** a short quote, with permission.
+
+## Protect confidentiality
+Do not name the client or the brand without written permission. "A global FMCG company" is enough.
+
+## Use real numbers
+Numbers make a case study believable. Only use numbers you can stand behind.
+
+## Where to use it
+- On your website.
+- In bid responses.
+- In conversations with new prospects.
+
+## FAQ
+Q: How long should a case study be?
+A: One page is usually enough.
+Q: What if the project had problems?
+A: Showing how you solved a problem can be the most convincing story.
