@@ -67,6 +67,12 @@ if (!empty($page_jsonld) && is_array($page_jsonld)) {
 }
 $pbPhone = (string) setting('support_phone');
 require_once PB_ROOT . '/includes/site-content.php';
+// The page being viewed, to mark the matching menu item (and open its group on phones).
+$pbHere = rtrim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/');
+$pbIsHere = function ($url, $prefix = false) use ($pbHere) {
+    $path = rtrim((string) parse_url((string) $url, PHP_URL_PATH), '/');
+    return $path !== '' && ($pbHere === $path || ($prefix && strpos($pbHere . '/', $path . '/') === 0));
+};
 $pbNav = [
     ['Features', main_url() . '/features'], ['Solutions', main_url() . '/solutions'], ['How it works', main_url() . '/how-it-works'],
     ['Pricing', main_url() . '/pricing'], ['Guides & Blog', main_url() . '/blog'],
@@ -167,14 +173,14 @@ foreach (site_solutions() as $pbSlug => $pbS) {
                                     <ul>
                                         <?php foreach ($pbNav as $pbLink): ?>
                                             <?php if (!empty($pbSub[$pbLink[0]])): ?>
-                                            <li class="pb-nav-drop"><a href="<?= e($pbLink[1]) ?>"><?= e($pbLink[0]) ?> <i class="las la-angle-down small"></i></a>
+                                            <li class="pb-nav-drop<?= $pbIsHere($pbLink[1], true) ? ' pb-here' : '' ?>"><a href="<?= e($pbLink[1]) ?>"><?= e($pbLink[0]) ?> <i class="las la-angle-down small"></i></a>
                                                 <div class="pb-drop">
                                                     <?php foreach ($pbSub[$pbLink[0]] as $pbI): ?><a href="<?= e($pbI[3]) ?>"><i class="las <?= e($pbI[0]) ?>"></i><span><b><?= e($pbI[1]) ?></b><small><?= e(mb_strimwidth($pbI[2], 0, 80, '…')) ?></small></span></a><?php endforeach; ?>
                                                     <a class="pb-drop-all" href="<?= e($pbLink[1]) ?>">All <?= e(strtolower($pbLink[0])) ?> <i class="las la-long-arrow-alt-right"></i></a>
                                                 </div>
                                             </li>
                                             <?php else: ?>
-                                            <li><a href="<?= e($pbLink[1]) ?>"><?= e($pbLink[0]) ?></a></li>
+                                            <li<?= $pbIsHere($pbLink[1], true) ? ' class="pb-here"' : '' ?>><a href="<?= e($pbLink[1]) ?>"<?= $pbIsHere($pbLink[1]) ? ' aria-current="page"' : '' ?>><?= e($pbLink[0]) ?></a></li>
                                             <?php endif; ?>
                                         <?php endforeach; ?>
                                     </ul>
@@ -206,14 +212,14 @@ foreach (site_solutions() as $pbSlug => $pbS) {
                 </div>
                 <nav class="pb-drawer-links">
                     <?php foreach (array_merge($pbNav, [['FAQ', main_url() . '/faq'], ['Contact', main_url() . '/contact']]) as $pbLink): ?>
-                        <?php if (!empty($pbSub[$pbLink[0]])): $pbSubId = 'pbSub' . preg_replace('/\W/', '', $pbLink[0]); ?>
-                        <button type="button" class="pb-drawer-item" data-sub aria-expanded="false" aria-controls="<?= e($pbSubId) ?>"><i class="las <?= e($pbIcons[$pbLink[0]] ?? 'la-angle-right') ?>"></i><span><?= e($pbLink[0]) ?></span><i class="las la-angle-down pb-go"></i></button>
-                        <div class="pb-drawer-sub" id="<?= e($pbSubId) ?>" hidden>
-                            <?php foreach ($pbSub[$pbLink[0]] as $pbI): ?><a href="<?= e($pbI[3]) ?>"><i class="las <?= e($pbI[0]) ?>"></i><?= e($pbI[1]) ?></a><?php endforeach; ?>
-                            <a href="<?= e($pbLink[1]) ?>" class="pb-drawer-all">All <?= e(strtolower($pbLink[0])) ?> <i class="las la-long-arrow-alt-right"></i></a>
+                        <?php if (!empty($pbSub[$pbLink[0]])): $pbSubId = 'pbSub' . preg_replace('/\W/', '', $pbLink[0]); $pbOpen = $pbIsHere($pbLink[1], true); ?>
+                        <button type="button" class="pb-drawer-item<?= $pbOpen ? ' pb-here' : '' ?>" data-sub aria-expanded="<?= $pbOpen ? 'true' : 'false' ?>" aria-controls="<?= e($pbSubId) ?>"><i class="las <?= e($pbIcons[$pbLink[0]] ?? 'la-angle-right') ?>"></i><span><?= e($pbLink[0]) ?></span><i class="las la-angle-down pb-go"></i></button>
+                        <div class="pb-drawer-sub" id="<?= e($pbSubId) ?>"<?= $pbOpen ? '' : ' hidden' ?>>
+                            <?php foreach ($pbSub[$pbLink[0]] as $pbI): $pbCur = $pbIsHere($pbI[3]); ?><a href="<?= e($pbI[3]) ?>"<?= $pbCur ? ' class="pb-here" aria-current="page"' : '' ?>><i class="las <?= e($pbI[0]) ?>"></i><?= e($pbI[1]) ?></a><?php endforeach; ?>
+                            <a href="<?= e($pbLink[1]) ?>" class="pb-drawer-all<?= $pbIsHere($pbLink[1]) ? ' pb-here' : '' ?>"<?= $pbIsHere($pbLink[1]) ? ' aria-current="page"' : '' ?>>All <?= e(strtolower($pbLink[0])) ?> <i class="las la-long-arrow-alt-right"></i></a>
                         </div>
                         <?php else: ?>
-                        <a href="<?= e($pbLink[1]) ?>" class="pb-drawer-item"><i class="las <?= e($pbIcons[$pbLink[0]] ?? 'la-angle-right') ?>"></i><span><?= e($pbLink[0]) ?></span></a>
+                        <a href="<?= e($pbLink[1]) ?>" class="pb-drawer-item<?= $pbIsHere($pbLink[1], true) ? ' pb-here' : '' ?>"<?= $pbIsHere($pbLink[1]) ? ' aria-current="page"' : '' ?>><i class="las <?= e($pbIcons[$pbLink[0]] ?? 'la-angle-right') ?>"></i><span><?= e($pbLink[0]) ?></span></a>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </nav>

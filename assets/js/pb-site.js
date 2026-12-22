@@ -78,6 +78,9 @@
         function open() {
             bg.hidden = false;
             requestAnimationFrame(function () { bg.classList.add('show'); drawer.classList.add('open'); });
+            // Bring the page being viewed into sight inside its open group.
+            var here = drawer.querySelector('.pb-drawer-sub a.pb-here');
+            if (here && here.scrollIntoView) { setTimeout(function () { here.scrollIntoView({ block: 'center' }); }, 360); }
             drawer.setAttribute('aria-hidden', 'false');
             burger.setAttribute('aria-expanded', 'true');
             document.body.classList.add('pb-drawer-on');
