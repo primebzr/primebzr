@@ -130,7 +130,7 @@ $pgUrl = function ($p) use ($show) {
                 </div>
                 <?php if ($pagination['total_pages'] > 1):
                     $pbPg = $pagination['current_page']; $pbTp = $pagination['total_pages']; ?>
-                <nav class="mt-3"><ul class="pagination pagination-sm justify-content-center justify-content-md-end flex-wrap mb-0">
+                <nav class="mt-3 pb-pager"><ul class="pagination pagination-sm justify-content-center justify-content-md-end flex-wrap mb-0">
                     <li class="page-item<?= $pagination['has_prev'] ? '' : ' disabled' ?>"><a class="page-link" href="<?= e($pgUrl($pbPg - 1)) ?>" aria-label="Previous"><i class="ri-arrow-left-s-line"></i></a></li>
                     <?php $pbLast = 0; for ($p = 1; $p <= $pbTp; $p++):
                         if ($p !== 1 && $p !== $pbTp && abs($p - $pbPg) > 1) { continue; }

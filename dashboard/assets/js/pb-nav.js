@@ -89,6 +89,11 @@
 
     function swap(html, url, push, opts) {
         var doc = new DOMParser().parseFromString(html, 'text/html');
+        // Same page again (an action, a tab, a filter): no jump to the top and no page animation,
+        // so it feels like the change happened in place.
+        var same = new URL(url, location.href).pathname === location.pathname;
+        var keepY = window.pageYOffset;
+        if (same && push === 'push' && new URL(url, location.href).href === location.href) { push = 'replace'; }
         if (swapRegion(doc, url, push, opts)) { return true; }
         var next = doc.querySelector('.main-content'), main = document.querySelector('.main-content');
         if (!next || !main) { return false; }
@@ -108,10 +113,20 @@
         document.body.classList.remove('vertical-sidebar-enable');
         runScripts(main);
         if (window.feather) { try { feather.replace(); } catch (e) {} }
-        main.classList.remove('pb-enter');
-        void main.offsetWidth;
-        main.classList.add('pb-enter');
-        if (!location.hash) { window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' }); }
+        if (same) {
+            main.classList.remove('pb-enter');
+            var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            window.scrollTo(0, Math.min(keepY, maxY));
+            if (opts && opts.toRegion) {
+                var pg = main.querySelector('.pb-blog-tabs, [data-pb-region], .table-responsive');
+                if (pg && pg.getBoundingClientRect().top < 0) { window.scrollTo(0, window.pageYOffset + pg.getBoundingClientRect().top - 80); }
+            }
+        } else {
+            main.classList.remove('pb-enter');
+            void main.offsetWidth;
+            main.classList.add('pb-enter');
+            if (!location.hash) { window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' }); }
+        }
         document.dispatchEvent(new CustomEvent('pb:load', { detail: { root: main, url: url } }));
         return true;
     }
