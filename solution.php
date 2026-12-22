@@ -19,7 +19,7 @@ $page_title = $s['title'] . ' | ' . $site;
 $page_description = $s['desc'];
 $page_canonical = $url;
 if (site_shot_exists($s['shots'][0])) {
-    $page_image = site_shot_url($s['shots'][0]);
+    $page_image = pb_share_image($s['shots'][0]);
 }
 $crumbs = [['Solutions', main_url() . '/solutions'], [$s['name'], $url]];
 $faqs = [];

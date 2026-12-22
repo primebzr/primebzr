@@ -18,7 +18,7 @@ $page_title = $f['title'] . ' | ' . $site;
 $page_description = isset($f['meta']) ? $f['meta'] : $f['desc'];
 $page_canonical = $url;
 if (site_shot_exists($f['shots'][0])) {
-    $page_image = site_shot_url($f['shots'][0]);
+    $page_image = pb_share_image($f['shots'][0]);
 }
 $crumbs = [['Features', main_url() . '/features'], [$f['name'], $url]];
 $page_jsonld = [site_breadcrumb_ld($crumbs), site_faq_ld($f['faqs'])];

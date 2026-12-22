@@ -52,6 +52,17 @@ $pbAppBase = app_base();
     <meta property="og:description" content="<?= e($descs[$authTab]) ?>">
     <meta property="og:url" content="<?= e($urls[$authTab]) ?>">
     <meta property="og:type" content="website">
+    <?php $pbShare = pb_share_image(); ?>
+    <meta property="og:site_name" content="<?= e($site) ?>">
+    <meta property="og:image" content="<?= e($pbShare[0]) ?>">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<?= e($site) ?> – survey projects, vendors and redirects in one dashboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($titles[$authTab] . ' | ' . $site) ?>">
+    <meta name="twitter:description" content="<?= e($descs[$authTab]) ?>">
+    <meta name="twitter:image" content="<?= e($pbShare[0]) ?>">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= e(main_url()) ?>/assets/icons/favicon-32.png?v=<?= (int) @filemtime(PB_ROOT . '/assets/icons/favicon-32.png') ?>">
     <link rel="icon" type="image/png" sizes="96x96" href="<?= e(main_url()) ?>/assets/icons/favicon-96.png?v=<?= (int) @filemtime(PB_ROOT . '/assets/icons/favicon-96.png') ?>">
     <link rel="icon" type="image/png" sizes="192x192" href="<?= e(main_url()) ?>/assets/icons/favicon-192.png?v=<?= (int) @filemtime(PB_ROOT . '/assets/icons/favicon-96.png') ?>">

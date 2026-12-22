@@ -59,7 +59,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
 
     <meta property="og:title" content="PrimeBzr | Free Survey Dashboard">
     <meta property="og:description" content="Manage surveys, vendors, and results easily with our free dashboard. Perfect for marketers, researchers &amp; businesses.">
-    <meta property="og:image" content="<?= e(main_url()) ?>/assets/icons/icon-512.png">
+    <meta property="og:image" content="<?= e(pb_share_image()[0]) ?>">
     <meta property="og:url" content="<?= e(base_url()) ?>">
     <meta property="og:type" content="website">
 

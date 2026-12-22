@@ -1176,3 +1176,25 @@ if (isset($conn) && $conn instanceof mysqli && current_user_id() > 0) {
         error_log('[PrimeBzr] region setup failed: ' . $e->getMessage());
     }
 }
+
+/**
+ * Picture for link previews (WhatsApp, Facebook, LinkedIn, X ...): always a 1200x630 JPG,
+ * which every app shows. $src may be a screenshot name ("desktop-fraud"), a stored blog image
+ * ("screens/desktop-fraud.webp" or "1797_x.jpg") or empty for the PrimeBzr card.
+ * Returns [url, width, height]; width/height are 0 when unknown.
+ */
+function pb_share_image($src = '')
+{
+    $src = (string) $src;
+    $dir = PB_ROOT . '/assets/img/share/';
+    $url = function ($name) use ($dir) {
+        return main_url() . '/assets/img/share/' . $name . '?v=' . (int) @filemtime($dir . $name);
+    };
+    if (preg_match('#^(?:screens/)?(desktop-[a-z0-9-]+)(?:\.webp)?$#', $src, $m) && is_file($dir . $m[1] . '.jpg')) {
+        return [$url($m[1] . '.jpg'), 1200, 630];
+    }
+    if ($src !== '' && preg_match('/\.(jpe?g|png)$/i', $src) && strpos($src, 'screens/') !== 0) {
+        return [storage_url($src), 0, 0]; // a JPG/PNG uploaded with a blog
+    }
+    return [$url('default.jpg'), 1200, 630];
+}

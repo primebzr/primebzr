@@ -50,7 +50,8 @@ if (!empty($page_canonical)) {
     $pbCanonical = $page_canonical;
 }
 $pbFavicon = main_url() . '/assets/icons/favicon-32.png?v=' . (int) @filemtime(PB_ROOT . '/assets/icons/favicon-32.png');
-$pbImage = isset($page_image) ? $page_image : storage_url($contact['headerlogo']);
+$pbShare = isset($page_image) ? (is_array($page_image) ? $page_image : [$page_image, 0, 0]) : pb_share_image();
+$pbImage = $pbShare[0];
 $pbOgType = isset($og_type) ? $og_type : 'website';
 $pbGa = preg_replace('/[^A-Za-z0-9-]/', '', (string) setting('google_analytics_id'));
 $pbSocial = array_values(array_filter([setting('social_facebook'), setting('social_instagram'), setting('social_linkedin'), setting('social_twitter'), setting('social_youtube')]));
@@ -107,6 +108,11 @@ foreach (site_solutions() as $pbSlug => $pbS) {
     <meta property="og:title" content="<?= e($pbTitle) ?>">
     <meta property="og:description" content="<?= e($pbDescription) ?>">
     <meta property="og:image" content="<?= e($pbImage) ?>">
+    <meta property="og:image:secure_url" content="<?= e($pbImage) ?>">
+    <?php if ($pbShare[1] > 0): ?><meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="<?= (int) $pbShare[1] ?>">
+    <meta property="og:image:height" content="<?= (int) $pbShare[2] ?>"><?php endif; ?>
+    <meta property="og:image:alt" content="<?= e($pbTitle) ?>">
     <meta property="og:url" content="<?= e($pbCanonical) ?>">
     <meta property="og:type" content="<?= e($pbOgType) ?>">
     <meta property="og:locale" content="en_IN">
@@ -115,6 +121,7 @@ foreach (site_solutions() as $pbSlug => $pbS) {
     <meta name="twitter:title" content="<?= e($pbTitle) ?>">
     <meta name="twitter:description" content="<?= e($pbDescription) ?>">
     <meta name="twitter:image" content="<?= e($pbImage) ?>">
+    <meta name="twitter:image:alt" content="<?= e($pbTitle) ?>">
 
     <link rel="icon" type="image/png" sizes="32x32" href="<?= e($pbFavicon) ?>">
     <link rel="icon" type="image/png" sizes="96x96" href="<?= e(main_url()) ?>/assets/icons/favicon-96.png?v=<?= (int) @filemtime(PB_ROOT . '/assets/icons/favicon-96.png') ?>">

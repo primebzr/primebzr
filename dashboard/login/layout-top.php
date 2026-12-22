@@ -17,6 +17,13 @@ $pbAppBase = app_base();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title><?= e($pageTitle) ?> | <?= e(setting('site_name')) ?></title>
+    <meta property="og:site_name" content="<?= e(setting('site_name')) ?>">
+    <meta property="og:title" content="<?= e($pageTitle . ' | ' . setting('site_name')) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="<?= e(pb_share_image()[0]) ?>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="<?= e($pageDescription) ?>">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= e(main_url()) ?>/assets/icons/favicon-32.png?v=<?= (int) @filemtime(PB_ROOT . '/assets/icons/favicon-32.png') ?>">
