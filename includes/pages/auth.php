@@ -26,7 +26,7 @@ $sameOrigin = function ($a, $b) {
 };
 $partnerInline = $sameOrigin(main_url(), partner_url());
 $urls = [
-    'login' => main_url() . '/dashboard/login',
+    'login' => main_url() . '/dashboard/login/', // the folder URL: /dashboard/login redirects here
     'register' => main_url() . '/dashboard/register',
     'partner' => partner_url() . '/login',
 ];
