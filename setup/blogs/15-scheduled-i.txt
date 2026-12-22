@@ -1,0 +1,357 @@
+=== Diary Studies: Collecting Answers Over Several Days
+cat: Market Research Basics
+kw: diary study research, online diary survey, multi day survey, longitudinal diary research
+desc: Diary studies ask the same people to record their behaviour over days or weeks. How they work and what fieldwork teams must plan for.
+date: 2027-03-29
+---
+In a diary study, respondents record what they do over several days: what they eat, watch, buy or use. It shows real behaviour better than a single survey asking people to remember.
+
+## How it works
+1. Respondents are recruited and briefed.
+2. Each day, they fill in a short entry.
+3. At the end, they may answer a final survey.
+
+## Fieldwork challenges
+- **Drop-out:** some people stop after a few days.
+- **Reminders:** daily reminders are essential.
+- **Incentives:** usually paid at the end, sometimes with a bonus for completing every day.
+
+## Planning tips
+- Recruit more people than needed to allow for drop-outs.
+- Keep each daily entry short.
+- Check entries daily and contact people who miss a day.
+
+## FAQ
+Q: How long do diary studies last?
+A: Often one to four weeks.
+Q: Can they be done on phones?
+A: Yes. Mobile diaries are now the most common format.
+
+=== Price Research Basics: Asking About Willingness to Pay
+cat: Market Research Basics
+kw: price research survey, willingness to pay survey, pricing research methods, van westendorp
+desc: Asking people what they would pay is harder than it looks. Common pricing research approaches in plain words.
+date: 2027-03-30
+---
+Businesses want to know what price customers will accept. Simply asking "How much would you pay?" often gives misleading answers, so researchers use more structured methods.
+
+## Common approaches
+- **Price sensitivity questions:** people say at what prices a product seems too cheap, a bargain, expensive and too expensive. This is often called the Van Westendorp method.
+- **Purchase likelihood at set prices:** each person sees one price and says how likely they are to buy.
+- **Choice exercises:** people choose between products with different features and prices.
+
+## What fieldwork teams should watch
+- Each price cell needs its own balanced quota.
+- Choice exercises make surveys longer.
+- Respondents must see the product description clearly on phones.
+
+## FAQ
+Q: Are stated prices reliable?
+A: They give direction, not exact numbers. Real buying can differ.
+Q: Which method is best?
+A: It depends on the product and the decision. The client's research team usually chooses.
+
+=== Launching Several Projects on the Same Day Without Mistakes
+cat: Survey Operations
+kw: launch multiple survey projects, busy fieldwork day, survey launch checklist, avoid launch mistakes
+desc: Busy days bring several launches at once, and mistakes multiply. A simple way to stay in control.
+date: 2027-03-31
+image: screens/desktop-addproject.webp
+---
+Month ends and busy seasons often bring several launches on the same day. Most mistakes happen when people rush between them.
+
+## Plan the order
+Launch the most urgent or most complex project first, while you are fresh.
+
+## One project at a time
+Finish set-up, testing and vendor sharing for one project before starting the next. Switching back and forth causes wrong links.
+
+## Use a checklist
+For every project:
+1. Survey link added and tested.
+2. Target and quotas set.
+3. Vendors assigned and links shared.
+4. Soft launch numbers checked.
+
+## Ask for a second check
+On busy days, a colleague checking each project before launch is worth the time.
+
+## FAQ
+Q: Should I tell clients about delays?
+A: Yes. A short delay with a clean launch is better than a fast broken one.
+Q: How many launches per person per day is safe?
+A: It depends on complexity. Know your team's limit and plan around it.
+
+=== New Financial Year: Reviewing Rate Cards and Vendor Terms
+cat: Vendor Management
+kw: vendor rate card review, new financial year vendor terms, sample vendor pricing update, vendor contract renewal
+desc: April is a natural time to review vendor prices and terms. What to check and how to discuss changes.
+date: 2027-04-01
+---
+The start of the financial year is a good moment to look again at what you pay vendors and on what terms.
+
+## What to review
+- CPI rate cards by country and audience.
+- Payment terms and invoicing rules.
+- Rules for rejections and quota fulls.
+- Minimum fees or setup charges.
+
+## Use last year's numbers
+Look at each vendor's volume, quality and speed. Strong partners deserve priority; weak ones need a conversation.
+
+## Discuss, do not dictate
+Share your plans and listen to theirs. Vendors may offer better prices for steady volume.
+
+## Put it in writing
+Update agreements and rate cards, and share them with your team.
+
+## FAQ
+Q: Should rates go up every year?
+A: Not automatically. Base changes on real costs and performance.
+Q: What if a vendor raises prices sharply?
+A: Compare with alternatives and discuss volume-based terms.
+
+=== Asking About Household Income Without Losing Respondents
+cat: Survey Design
+kw: household income survey question, sensitive survey questions, income bands survey, prefer not to say option
+desc: Income questions are sensitive and often skipped. How to ask them so more people answer honestly.
+date: 2027-04-02
+---
+Income is one of the most useful profile questions, and one of the most sensitive. Asked badly, it causes drop-offs and false answers.
+
+## Use bands, not exact numbers
+People are more comfortable choosing a range than typing an exact figure.
+
+## Make the bands sensible
+Use ranges that fit the country and audience. Too many bands are confusing; too few are not useful.
+
+## Offer "Prefer not to say"
+Forcing an answer leads to random choices or drop-offs. Unless income is a screener, include this option.
+
+## Explain why
+A short line such as "This helps us understand different groups" reduces worry.
+
+## Place it carefully
+Ask income near the end, unless it is needed for screening.
+
+## FAQ
+Q: Personal or household income?
+A: Decide based on the study and say clearly which one you mean.
+Q: Should income bands be the same across countries?
+A: No. Use local currency and local ranges.
+
+=== Reward Hunters: When Incentives Attract the Wrong People
+cat: Data Quality & Fraud
+kw: survey reward hunters, incentive fraud survey, professional survey takers, survey incentive abuse
+desc: Some people take surveys only for rewards and say whatever qualifies them. How to spot and limit their impact.
+date: 2027-04-03
+---
+Most respondents are honest, but some learn to answer screeners in whatever way qualifies them. They are often called reward hunters or professional respondents.
+
+## Warning signs
+- Qualifying for almost every survey, whatever the audience.
+- Claiming to own every product or hold every role.
+- Very fast completes with patterned answers.
+- Many surveys per day from the same person.
+
+## How to limit them
+1. Hide the target in screeners with decoy options.
+2. Check for impossible answer combinations.
+3. Watch how often respondents enter surveys.
+4. Remove people who repeatedly fail quality checks.
+
+## Balance the incentive
+Very high rewards attract more cheaters. Fair, reasonable incentives work best.
+
+## FAQ
+Q: Are frequent survey takers always bad?
+A: No. Many are honest and careful. Look at quality, not frequency alone.
+Q: Who should remove them?
+A: The panel, ideally, with feedback from fieldwork teams.
+
+=== Panel Health Metrics: Active Rate, Response Rate and Churn
+cat: Panel & Sampling
+kw: panel health metrics, panel active rate, panel churn, survey panel management kpis
+desc: A panel is only as good as its active members. Key numbers to track the health of a survey panel.
+date: 2027-04-04
+---
+Panel size looks impressive in a panel book, but what matters is how many members are active and how they behave.
+
+## Active rate
+The share of members who responded to at least one invitation in a recent period, often the last 90 days.
+
+## Response rate
+The share of invitations that lead to someone starting a survey. Falling response rates often mean too many invitations or poor rewards.
+
+## Churn
+How many members leave or stop responding each month. High churn means recruitment has to work harder.
+
+## Quality rate
+The share of completes accepted by clients. It shows whether the panel delivers usable data.
+
+## What to do with these numbers
+- Recruit where churn is high.
+- Reduce invitations where response rates fall.
+- Remove members with poor quality.
+
+## FAQ
+Q: What is a good active rate?
+A: It varies widely. Track your own trend over time.
+Q: Should inactive members be deleted?
+A: Many panels try to re-engage them first, then remove them.
+
+=== Writing a Simple Business Plan for a Fieldwork Company
+cat: Growth & Business
+kw: fieldwork business plan, market research business plan, survey company plan, start research agency plan
+desc: A one-page business plan keeps a small fieldwork company focused. What to include and how to use it.
+date: 2027-04-05
+---
+You do not need a long document. A one-page plan, reviewed every few months, keeps you focused on what matters.
+
+## 1. What you offer
+For example: online fieldwork in India for consumer and B2B studies.
+
+## 2. Who your clients are
+Research agencies, brands, consultancies. Be specific about the type and size.
+
+## 3. How you win work
+Referrals, bids, partnerships, online presence.
+
+## 4. Numbers
+- Target monthly revenue.
+- Expected margin.
+- Number of projects needed.
+
+## 5. Team and tools
+Who does what now, and who you will need next.
+
+## 6. Risks
+Late payments, dependence on one client, vendor problems. Write how you will handle each.
+
+## FAQ
+Q: How often should the plan be updated?
+A: Every quarter, or when something important changes.
+Q: Do I need a plan to get a bank loan?
+A: Banks usually ask for a more detailed version.
+
+=== Giving and Receiving Feedback in a Fieldwork Team
+cat: Careers & Skills
+kw: feedback in teams, project manager feedback, research team culture, constructive feedback work
+desc: Fieldwork is fast and mistakes happen. How teams give and receive feedback that helps rather than hurts.
+date: 2027-04-06
+---
+In busy fieldwork teams, mistakes are common. Good feedback helps people learn; poor feedback makes them hide problems.
+
+## Giving feedback
+- **Be quick:** talk soon after the event.
+- **Be specific:** "The vendor link on project X had the wrong ID" is better than "be more careful".
+- **Focus on the fix:** agree what to do next time.
+- **Be private:** discuss mistakes one to one.
+
+## Receiving feedback
+- Listen fully before replying.
+- Ask questions to understand.
+- Thank the person, even if it is hard to hear.
+
+## Praise matters too
+Tell people when they handle a difficult project well. It encourages good habits.
+
+## Build it into routine
+Short weekly check-ins make feedback normal instead of stressful.
+
+## FAQ
+Q: What if feedback is unfair?
+A: Explain your view calmly and with facts.
+Q: Should mistakes be shared with the whole team?
+A: The lesson can be, without naming or blaming the person.
+
+=== Setting Project Targets in PrimeBzr
+cat: PrimeBzr Guides
+kw: primebzr project target, survey link quota, optimistic quota, survey target quota full
+desc: Targets decide when a survey stops taking respondents. How targets, optimistic quotas and closed projects work in PrimeBzr.
+date: 2027-04-07
+image: screens/desktop-addproject.webp
+---
+Every project in PrimeBzr can have a target. Setting it correctly prevents over-delivery and wasted vendor traffic.
+
+## What the target counts
+The target counts entries: respondents who were sent to that survey link. When entries reach the target, new respondents go back to the vendor as quota full.
+
+## Optimistic quota
+You can plan an extra number above the target, for example to cover completes the client may later reject. PrimeBzr shows it next to the target so your team sees both.
+
+## Closed projects
+When a project is closed, new respondents are not sent to the client survey. They go straight back to the vendor's quota full page.
+
+## Good habits
+1. Set the target before sharing vendor links.
+2. Review progress daily as the target gets close.
+3. Close the project as soon as the client confirms the final count.
+
+See [project management](/features/project-management) for more.
+
+## FAQ
+Q: Why does the target count entries, not completes?
+A: It stops more people entering than the project can use.
+Q: Can I raise the target later?
+A: Yes. Change it in the project if the client wants more.
+
+=== Usage and Attitude Studies Explained
+cat: Market Research Basics
+kw: usage and attitude study, u and a survey, category research survey, consumer habits research
+desc: Usage and attitude studies map how people use a product category and what they think of it. What they cover and how they run.
+date: 2027-04-08
+---
+A usage and attitude study (often called U&A) gives a broad picture of a product category: who uses it, how often, which brands, and why.
+
+## What it covers
+- **Usage:** how often, where, when and how much people use the category.
+- **Brands:** which brands they know, use and prefer.
+- **Attitudes:** what they value, like and dislike.
+- **Profiles:** who the users are.
+
+## Why clients run them
+To find growth opportunities, understand target groups and plan products and advertising.
+
+## What it means for fieldwork
+- Usually large samples with careful quotas.
+- Longer surveys, so watch fatigue and drop-offs.
+- Good representation matters, because the results describe the whole market.
+
+## FAQ
+Q: How often are U&A studies run?
+A: Often every few years, or when entering a new market.
+Q: Are they different from trackers?
+A: Yes. A U&A is a deep one-off study; a tracker repeats a shorter survey over time.
+
+=== Ranking vs Rating Questions: Which Should You Use?
+cat: Survey Design
+kw: ranking vs rating questions, survey ranking question, rating scale vs ranking, survey question choice
+desc: Ranking and rating questions measure preferences differently. When to use each and how to keep them easy on phones.
+date: 2027-04-09
+---
+Both ranking and rating questions help clients understand what matters most, but they give different kinds of answers.
+
+## Rating questions
+Each item is scored on its own scale, for example 1 to 5. People can rate several items equally.
+
+**Good for:** measuring how much people like each item.
+
+## Ranking questions
+People put items in order from most to least important. No ties are allowed.
+
+**Good for:** forcing a clear choice between items.
+
+## Things to watch
+- Ranking many items is hard, especially on phones. Ask for the top three instead of a full list.
+- Rating many items can lead to straight-lining.
+- Drag-and-drop ranking may not work well on all devices. Test it.
+
+## Which to use
+If the client needs priorities, use a short ranking. If they need strength of feeling for each item, use ratings.
+
+## FAQ
+Q: How many items can be ranked?
+A: Five to seven is a comfortable limit.
+Q: Can I use both?
+A: Yes, but it makes the survey longer.
