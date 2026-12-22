@@ -88,6 +88,7 @@ function acct_pref_defaults()
         'alert_vendor' => '1',        // vendor terminate rate too high today
         'vendor_term_pct' => '70',
         'daily_summary' => '1',
+        'tips_mails' => '1',          // setup reminders, review / referral mails and offers (0 = unsubscribed)
         'auto_pause' => '1',          // pause the project when completes reach the target
         'fraud_min_seconds' => '60',  // a complete faster than this is a "speeder"
         'fraud_subnet_min' => '5',    // entries from one /24 network on one project
@@ -425,6 +426,16 @@ function pro_tick($force = false)
     setting_save('pro_tick_at', (string) time());
     webhook_deliver_due(30);
     pro_daily_summaries(25);
+    if (function_exists('mail_queue_run')) {
+        try {
+            mail_queue_run(20);
+            mail_auto_run(10);
+            // The mail log keeps 180 days.
+            db_exec('DELETE FROM mail_log WHERE created_at < ?', 'i', [time() - 180 * 86400]);
+        } catch (Throwable $e) {
+            error_log('[PrimeBzr] mails: ' . $e->getMessage());
+        }
+    }
     // Keep the queue small: sent webhooks older than 30 days go.
     db_exec("DELETE FROM webhook_queue WHERE status = 'sent' AND created_at < ?", 'i', [time() - 30 * 86400]);
 }

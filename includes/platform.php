@@ -80,6 +80,13 @@ function setting_defaults()
         'razorpay_key_secret'  => '',
         'razorpay_webhook_secret' => '',
         // Referral programme: the referrer gets this many days of Pro when a referred account makes its first payment.
+        // Automatic customer mails (Super Admin > Customer mails): off until the Super Admin switches them on.
+        'mail_auto_setup'      => '0',
+        'mail_auto_ending'     => '0',
+        'mail_auto_expired'    => '0',
+        'mail_auto_review'     => '0',
+        'mail_auto_referral'   => '0',
+        'google_review_url'    => 'https://g.page/r/Ca9Ro7C1gKvjECE/review',
         'referral_enabled'     => '1',
         'referral_days'        => '30',
     ];
@@ -332,7 +339,23 @@ function pb_staff_mail($subject, $html)
     return count($sent) > 0;
 }
 
+/** Sends one mail and writes it to the mail log (Super Admin > Customer mails). */
 function pb_send_mail($to, $subject, $html)
+{
+    $ctx = function_exists('mail_context') ? mail_context() : null;
+    $GLOBALS['pb_mail_error'] = '';
+    $ok = pb_send_mail_now($to, $subject, $html);
+    $err = $ok ? '' : ((string) $GLOBALS['pb_mail_error'] !== '' ? (string) $GLOBALS['pb_mail_error'] : 'Not sent');
+    if (is_array($ctx) && !empty($ctx['log_id'])) {
+        // A queued mail: update its row instead of adding a new one.
+        db_exec('UPDATE mail_log SET status = ?, error = ?, created_at = ? WHERE id = ?', 'ssii', [$ok ? 'sent' : 'failed', mb_substr($err, 0, 255), time(), (int) $ctx['log_id']]);
+    } elseif (function_exists('mail_log_add') && filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        mail_log_add($to, $subject, $html, $ok, $ctx, $err);
+    }
+    return $ok;
+}
+
+function pb_send_mail_now($to, $subject, $html)
 {
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return false;
@@ -346,7 +369,11 @@ function pb_send_mail($to, $subject, $html)
     $host = trim((string) setting('smtp_host'));
     if ($host === '') {
         $headers = "From: \"$fromName\" <$from>\r\nReply-To: $from\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
-        return @mail($to, $subject, $html, $headers);
+        $ok = @mail($to, $subject, $html, $headers);
+        if (!$ok) {
+            $GLOBALS['pb_mail_error'] = 'The server could not send the mail (PHP mail). Check the SMTP settings.';
+        }
+        return $ok;
     }
     return pb_smtp_send($host, (int) setting('smtp_port'), (string) setting('smtp_secure'), (string) setting('smtp_user'),
         (string) setting('smtp_pass'), $from, $fromName, $to, $subject, $html);
@@ -358,6 +385,7 @@ function pb_smtp_send($host, $port, $secure, $user, $pass, $from, $fromName, $to
     $fp = @stream_socket_client($remote, $errno, $errstr, 15);
     if (!$fp) {
         error_log("[PrimeBzr] SMTP connect failed: $errstr");
+        $GLOBALS['pb_mail_error'] = 'SMTP connect failed: ' . $errstr;
         return false;
     }
     stream_set_timeout($fp, 15);
@@ -405,6 +433,7 @@ function pb_smtp_send($host, $port, $secure, $user, $pass, $from, $fromName, $to
         return true;
     } catch (Throwable $e) {
         error_log('[PrimeBzr] ' . $e->getMessage());
+        $GLOBALS['pb_mail_error'] = $e->getMessage();
         fclose($fp);
         return false;
     }

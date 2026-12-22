@@ -1129,13 +1129,14 @@ require __DIR__ . '/lists.php';
 require __DIR__ . '/support.php';
 require __DIR__ . '/twofa.php';
 require __DIR__ . '/pro.php';
+require __DIR__ . '/mails.php';
 
 /* ------------------------------------------------------------------ */
 /* Automatic update: after new files are uploaded, the first request  */
 /* applies database migrations and imports the built-in guides once.  */
 /* No SSH needed on shared hosting. Bump PB_SCHEMA_VERSION on change. */
 /* ------------------------------------------------------------------ */
-define('PB_SCHEMA_VERSION', '2026.12.22b');
+define('PB_SCHEMA_VERSION', '2026.12.23a');
 if (isset($conn) && $conn instanceof mysqli && setting('schema_version', '') !== PB_SCHEMA_VERSION) {
     try {
         $pbLock = (int) $conn->query("SELECT GET_LOCK('primebzr_migrate', 20)")->fetch_row()[0];

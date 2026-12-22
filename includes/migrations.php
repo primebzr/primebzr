@@ -328,6 +328,24 @@ function pb_migrate(mysqli $db, $out)
         `sent_at` int(11) NOT NULL,
         PRIMARY KEY (`user_id`, `akey`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    $db->query('CREATE TABLE IF NOT EXISTS `mail_log` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `created_at` int(11) NOT NULL,
+        `to_email` varchar(255) NOT NULL,
+        `user_id` int(11) NOT NULL DEFAULT 0,
+        `mtype` varchar(30) NOT NULL DEFAULT \'other\',
+        `subject` varchar(255) NOT NULL DEFAULT \'\',
+        `body` mediumtext NOT NULL,
+        `status` varchar(10) NOT NULL DEFAULT \'sent\',
+        `error` varchar(255) NOT NULL DEFAULT \'\',
+        `resent_of` int(11) NOT NULL DEFAULT 0,
+        `sent_by` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        KEY `idx_mail_time` (`created_at`),
+        KEY `idx_mail_type` (`mtype`, `created_at`),
+        KEY `idx_mail_status` (`status`, `id`),
+        KEY `idx_mail_to` (`to_email`(64))
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     $db->query('CREATE TABLE IF NOT EXISTS `referrals` (
         `id` int(11) NOT NULL AUTO_INCREMENT,
         `referrer_id` int(11) NOT NULL,
