@@ -475,3 +475,22 @@ html,body{overflow-x:clip}
 .pb-legal a{color:#0057fc;font-weight:600}
 @media (max-width:767.98px){.pb-legal{padding:22px 18px;border-radius:16px;font-size:15px}.pb-legal h2{font-size:18px}.pb-legal section{padding-top:18px}.pb-legal section+section{margin-top:18px}}
 .pb-legal ul{list-style:disc}.pb-legal ol{list-style:decimal}.pb-legal ul li,.pb-legal ol li{display:list-item}
+
+/* ---- Compact layout (Dec 2026): smaller logo, headings and section gaps ---- */
+@media (min-width:992px){.pb-header .logo img{max-height:46px;width:auto;max-width:170px}}
+.pb-hero-site{padding:130px 0 64px}
+.pb-hero-site h1{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.pb-hero-site .lead{font-size:1.05rem}
+.pb-hero-inner{padding:125px 0 44px}
+.pb-hero-inner h1{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.pb-section{padding:64px 0}
+.pb-h2{font-size:clamp(1.45rem,2.4vw,2.05rem)}
+.pb-feature-text h2{font-size:clamp(1.3rem,2.1vw,1.75rem)}
+@media (min-width:768px){.pb-stat b{font-size:2.1rem}}
+.pb-cta{padding:42px 28px}
+.pb-cta h2{font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.pb-foot{margin-top:48px}
+/* A page with its own call-to-action band does not need the footer's copy of it right below. */
+body:has(.pb-cta) .pb-foot-cta{display:none}
+body:has(.pb-cta) .pb-foot{margin-top:40px}
+@media (max-width:991px){.pb-hero-site{padding:110px 0 48px}.pb-hero-inner{padding:110px 0 36px}.pb-section{padding:46px 0}}

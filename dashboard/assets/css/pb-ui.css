@@ -1405,3 +1405,18 @@ body.vertical-sidebar-enable .navbar-menu #scrollbar :is(.simplebar-placeholder,
 @keyframes pbRowFlash { 0%, 35% { background-color: rgba(64, 81, 137, .16); box-shadow: inset 3px 0 0 #405189; } 100% { background-color: transparent; box-shadow: inset 3px 0 0 transparent; } }
 .pb-row-flash, .pb-row-flash > td { animation: pbRowFlash 2.4s ease-out; }
 @media (prefers-reduced-motion: reduce) { .pb-row-flash, .pb-row-flash > td { animation: none; outline: 2px solid #405189; } }
+
+/* ---- Compact layout (Dec 2026): smaller sidebar rows, logo and card padding so more fits on a laptop screen ---- */
+.navbar-menu .navbar-nav .nav-link.menu-link{padding-top:7px!important;padding-bottom:7px!important;margin:1px 12px;font-size:13px}
+.navbar-menu .navbar-nav .nav-link.menu-link i{font-size:17px}
+.navbar-menu .menu-title{padding-top:10px!important;padding-bottom:6px!important}
+.navbar-brand-box .logo-lg img{max-height:36px!important;max-width:150px!important}
+.navbar-brand-box .logo-sm img{max-height:26px!important}
+.page-content .card{margin-bottom:14px}
+.page-content .card-header{padding:11px 16px}
+.page-content .card-header .card-title,.page-content .card-header h4,.page-content .card-header h5{font-size:14px}
+.page-content .card-body{padding:14px 16px}
+.pb-home .pb-hero{padding:16px 20px;margin-bottom:14px}
+@media (min-width:768px){.pb-stat-value{font-size:21px}}
+.page-title-box{padding-bottom:10px!important;margin-bottom:10px}
+.page-title-box h4{font-size:15px}
