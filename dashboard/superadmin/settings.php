@@ -247,7 +247,7 @@ $cd = $conn->query('SELECT headerlogo, footerlogo, favicon FROM contactdetails W
 /** Small form field helper for this page. */
 function sf($key, $label, $s, $type = 'text', $help = '', $col = 'col-md-6', $extra = '')
 {
-    if ($type === 'number' && strpos($col, 'col-6') === false) {
+    if ($type === 'number' && !preg_match('/(^| )col-[0-9]/', $col)) {
         $col = 'col-6 ' . $col; // short number fields: two per row on phones
     }
     echo '<div class="' . $col . '"><label class="form-label" for="f_' . $key . '">' . $label . '</label>';
@@ -408,7 +408,7 @@ include __DIR__ . '/../header.php';
                             sf('price_pro', 'Pro (₹ / year)', $s, 'number', '', 'col-md-4');
                             sf('trial_days', 'Free Pro trial (days)', $s, 'number', 'After the trial the account moves to Free. 0 = start on Free.', 'col-md-4');
                             sw('referral_enabled', 'Refer & earn is on', $s, 'Every customer gets a referral link in the dashboard.');
-                            sf('referral_days', 'Reward per paying referral (days)', $s, 'number', 'Added to the referrer\'s plan when a referred account pays for the first time.', 'col-md-6');
+                            sf('referral_days', 'Reward per paying referral (days)', $s, 'number', 'Added to the referrer\'s plan when a referred account pays for the first time.', 'col-12 col-md-6');
                             sf('price_basic_usd', 'Basic ($ / mo)', $s, 'number', 'USA & others', 'col-md-2');
                             sf('price_pro_usd', 'Pro ($ / yr)', $s, 'number', '', 'col-md-2');
                             sf('price_basic_gbp', 'Basic (£ / mo)', $s, 'number', 'UK', 'col-md-2');

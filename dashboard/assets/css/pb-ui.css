@@ -1386,3 +1386,14 @@ body.vertical-sidebar-enable .navbar-menu #scrollbar :is(.simplebar-placeholder,
 @media (max-width: 767.98px) {
   .page-content .page-title-box { margin: 0 0 12px !important; border-radius: 10px; border: 0; }
 }
+
+/* Phones: plan limits table fits the screen (no hidden Pro column). */
+@media (max-width: 575.98px) {
+  .pb-set-limits { table-layout: fixed; width: 100%; }
+  .pb-set-limits th, .pb-set-limits td { white-space: normal; padding: 6px 3px; }
+  .pb-set-limits th:first-child, .pb-set-limits td:first-child { width: 31%; word-break: break-word; line-height: 1.25; }
+  .pb-set-limits thead th { font-size: 10.5px; }
+  .pb-set-limits thead th:first-child span { display: block; }
+  .pb-set-limits input { min-width: 0; max-width: none; width: 100%; padding-left: 5px; padding-right: 2px; font-size: 12px; }
+  .pb-set-limits .form-switch { padding-left: 2.2em; }
+}

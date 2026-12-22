@@ -29,7 +29,7 @@ return [
     'partner_url' => '',
 
     // E-mail settings (PHP mail()).
-    'mail_from'   => 'connect@primebzr.in',
+    'mail_from'   => 'connect@primebzr.com',
     // Receives "new payment submitted" notifications. Leave empty to disable.
     'admin_email' => '',
 

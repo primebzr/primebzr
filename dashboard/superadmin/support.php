@@ -79,7 +79,7 @@ include __DIR__ . '/../header.php';
         <div class="d-flex flex-wrap gap-2 mb-3 pb-scroll-x">
             <?php foreach (['open' => 'Waiting for reply', 'answered' => 'Answered', 'closed' => 'Closed', 'all' => 'All'] as $k => $label):
                 $n = $k === 'all' ? array_sum($counts) : ($counts[$k] ?? 0); ?>
-                <a href="<?= e($self . '?status=' . $k) ?>" class="btn btn-sm rounded-pill <?= $statusFilter === $k ? 'btn-primary' : 'btn-soft-secondary' ?>"><?= e($label) ?> <span class="badge bg-white text-dark ms-1"><?= number_format($n) ?></span></a>
+                <a href="<?= e($self . '?status=' . $k) ?>" class="btn btn-sm rounded-pill <?= $statusFilter === $k ? 'btn-primary' : 'btn-soft-secondary' ?>"><?= $k === 'open' ? 'Waiting<span class="d-none d-sm-inline"> for reply</span>' : e($label) ?> <span class="badge bg-white text-dark ms-1"><?= number_format($n) ?></span></a>
             <?php endforeach; ?>
         </div>
 

@@ -30,9 +30,9 @@ function setting_defaults()
 {
     return [
         'site_name'            => 'PrimeBzr',
-        'support_email'        => 'connect@primebzr.in',
+        'support_email'        => 'connect@primebzr.com',
         'support_phone'        => '+91 73030 96921',
-        'mail_from'            => (string) app_config('mail_from', 'connect@primebzr.in'),
+        'mail_from'            => (string) app_config('mail_from', 'connect@primebzr.com'),
         'mail_from_name'       => 'PrimeBzr',
         'smtp_host'            => '',
         'smtp_port'            => '587',
@@ -323,7 +323,7 @@ function pb_send_mail($to, $subject, $html)
     $subject = str_replace(["\r", "\n"], ' ', (string) $subject);
     $from = (string) setting('mail_from');
     if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
-        $from = 'connect@primebzr.in';
+        $from = 'connect@primebzr.com';
     }
     $fromName = str_replace(["\r", "\n", '"'], '', (string) setting('mail_from_name'));
     $host = trim((string) setting('smtp_host'));

@@ -76,7 +76,7 @@ if (is_file($configFile) && !isset($opts['reconfigure'])) {
         'db_name'     => ask('Database name', 'polldesk'),
         'base_url'    => rtrim(ask('Site URL (Enter = auto-detect)', ''), '/'),
         'partner_url' => rtrim(ask('Partner panel URL (Enter = <site URL>/partner)', ''), '/'),
-        'mail_from'   => ask('E-mail "From" address', 'connect@primebzr.in'),
+        'mail_from'   => ask('E-mail "From" address', 'connect@primebzr.com'),
         'admin_email' => ask('E-mail for payment notifications (Enter = none)', ''),
         'session_idle_timeout' => 7200,
     ];
