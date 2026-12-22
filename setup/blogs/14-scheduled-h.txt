@@ -1,0 +1,362 @@
+=== Subgroup Sample Sizes: Why the Total Is Not Enough
+cat: Panel & Sampling
+kw: subgroup sample size, minimum base size survey, survey subgroup analysis, sample size per group
+desc: A sample of 1,000 can still give weak results for small groups. How to plan sample sizes for the groups clients care about.
+date: 2027-03-17
+---
+A client asks for 1,000 completes and is happy. Then they want results for women aged 55 and over in one region, and there are only 30 of them.
+
+## Why subgroups matter
+Clients rarely look only at the total. They compare regions, ages, users and non-users. Each group needs enough people to give stable results.
+
+## A common rule of thumb
+Many researchers treat about 100 as a comfortable minimum for a group they want to report on, and are careful with anything under 50.
+
+## Plan it up front
+1. Ask the client which groups they will compare.
+2. Check how many completes each group will get.
+3. Suggest boosting small groups if needed.
+
+## Boost samples
+A boost adds extra completes for a small group. The results are later weighted so the total stays representative.
+
+## FAQ
+Q: Does a boost cost more?
+A: Yes, especially if the group is rare.
+Q: Can I report groups smaller than 50?
+A: Some clients do, with a clear warning that results are indicative only.
+
+=== Brand Awareness Surveys: Unaided vs Aided Questions
+cat: Market Research Basics
+kw: brand awareness survey, unaided awareness, aided awareness, top of mind awareness
+desc: Brand awareness is measured in two ways. What unaided and aided awareness mean and why question order matters.
+date: 2027-03-18
+---
+Brand awareness studies are among the most common surveys. They measure how many people know a brand, usually in two ways.
+
+## Unaided awareness
+Respondents name brands they know without any help: "Which brands of tea can you think of?" The first brand named is called top-of-mind.
+
+## Aided awareness
+Respondents see a list and choose the brands they recognise. Aided awareness is always higher than unaided.
+
+## Why order matters
+Unaided questions must come before any list of brands. If people see the list first, their unaided answers are no longer real.
+
+## Tips for fieldwork teams
+- Check that unaided questions cannot be skipped back to after seeing the list.
+- Read open brand answers for spelling variations.
+- Keep the setup identical across waves of a tracker.
+
+## FAQ
+Q: Why do clients care about top-of-mind?
+A: The first brand people think of is often the one they buy.
+Q: Can logos be used in aided questions?
+A: Yes, if the client allows. Keep the format the same each wave.
+
+=== Handover Notes: Keeping Projects Running When Someone Is Away
+cat: Survey Operations
+kw: project handover notes, fieldwork leave cover, survey project handover, team backup project manager
+desc: When a project manager is on leave, projects must keep running. What a good handover note includes.
+date: 2027-03-19
+---
+Leave, illness and emergencies happen. Without a handover, a colleague spends hours guessing the status of each project.
+
+## What to include for each project
+- Client, deadline and target.
+- Current completes by quota group.
+- Vendors in use and their latest performance.
+- Known problems and agreed actions.
+- Client and vendor contacts.
+
+## Keep it short
+One short paragraph per project is enough. Link to the project in your system instead of copying numbers.
+
+## Share access properly
+The colleague covering must have their own login with the right permissions. Never share passwords.
+
+## When you return
+Ask for a short note on what changed. It saves both of you time.
+
+## FAQ
+Q: Should handover notes be written every time?
+A: For any absence longer than a day, yes.
+Q: Where should they be kept?
+A: In a shared place the whole team can reach.
+
+=== Monthly Vendor Reviews: A Simple Format
+cat: Vendor Management
+kw: vendor review meeting, monthly vendor performance review, sample vendor feedback, vendor relationship review
+desc: A short monthly review keeps good vendors improving and weak ones accountable. A simple format that takes 20 minutes.
+date: 2027-03-20
+image: screens/desktop-scorecard.webp
+---
+Talking to vendors only when something goes wrong creates tension. A regular review keeps the relationship healthy.
+
+## Prepare the numbers
+For each main vendor, gather the month's figures:
+- Completes delivered.
+- Conversion and terminate rates.
+- Security terminates and client rejections.
+- Average response time to your requests.
+
+## A 20-minute agenda
+1. What went well this month.
+2. Where numbers dropped, with examples.
+3. Upcoming projects and audiences.
+4. Anything the vendor needs from you.
+
+## Follow up
+Send a short summary after the call with agreed actions.
+
+## FAQ
+Q: Which vendors need a monthly review?
+A: Your top few by volume. Smaller vendors can be reviewed quarterly.
+Q: Should reviews affect traffic?
+A: Yes. Vendors that improve can be given more projects.
+
+=== Quality Checks at Entry vs Inside the Client Survey
+cat: Data Quality & Fraud
+kw: survey quality checks entry link, client survey quality checks, layered survey fraud protection, security terminate vendor
+desc: Quality checks can run before a respondent reaches the survey or inside it. Why the best protection uses both.
+date: 2027-03-21
+image: screens/desktop-fraud.webp
+---
+Survey fraud is fought in two places: at the entry link, before the respondent reaches the client survey, and inside the survey itself.
+
+## Checks at entry
+- Blocking the same respondent from entering twice.
+- Stopping traffic to paused or closed projects.
+- Checking location and connection.
+
+These checks are fast and save money, because bad traffic never reaches the survey.
+
+## Checks inside the survey
+- Attention check questions.
+- Speed and straight-lining checks.
+- Open answer review.
+- Consistency between answers.
+
+When the client's checks catch someone, the respondent is sent back as a security terminate.
+
+## Use both
+Entry checks stop the obvious cases early. Survey checks catch people who look normal at entry. Tracking security terminates per vendor shows which sources need attention.
+
+## FAQ
+Q: Who sets the in-survey checks?
+A: Usually the client or their programmer.
+Q: Can entry checks block real people?
+A: Rarely, if they are set sensibly. Review blocks from time to time.
+
+=== Closing the Financial Year: A Checklist for Research Businesses
+cat: Growth & Business
+kw: financial year end checklist, research business accounts, march year end india, fieldwork business finance
+desc: In India the financial year ends on 31 March. A short checklist to close the year cleanly in a fieldwork business.
+date: 2027-03-22
+---
+For most Indian businesses, the financial year ends on 31 March. A little preparation in March avoids a stressful April.
+
+## Invoices
+- Send all invoices for projects completed before 31 March.
+- Follow up on overdue client payments.
+
+## Vendor payments
+- Record all vendor bills received.
+- Note any disputes still open.
+
+## Records
+- Match project revenue with invoices.
+- Keep copies of contracts and purchase orders.
+- Export the reports your accountant needs.
+
+## Review the year
+- Which clients brought the most revenue?
+- Which projects had the best and worst margins?
+- Which vendors performed best?
+
+## Ask your accountant
+Tax rules and deadlines change. Confirm what you need to file and when.
+
+## FAQ
+Q: Should projects running over 31 March be split?
+A: Ask your accountant how to treat them.
+Q: When should planning for next year start?
+A: Early March is a good time.
+
+=== Question Order Effects in Surveys
+cat: Survey Design
+kw: question order bias, survey question order, order effects survey, survey flow design
+desc: The order of questions can change the answers. Common order effects and how to design around them.
+date: 2027-03-23
+---
+Earlier questions shape how people answer later ones. This is called an order effect, and it can quietly bias results.
+
+## Common examples
+- Asking about problems with a product before asking overall satisfaction lowers satisfaction scores.
+- Showing a brand list before unaided questions inflates awareness.
+- Asking about a specific topic first makes people think it is more important.
+
+## Good practice
+1. Ask general questions before specific ones.
+2. Put unaided questions before aided ones.
+3. Ask overall ratings before detailed ratings.
+4. Randomise the order of answer options and statements where it makes sense.
+
+## Keep it consistent
+In trackers, do not change the order between waves unless the client agrees.
+
+## FAQ
+Q: Should screeners come first?
+A: Yes, so people who do not qualify leave quickly.
+Q: Should demographic questions be last?
+A: Except those needed for screening, often yes.
+
+=== Data Skills That Help Survey Project Managers Grow
+cat: Careers & Skills
+kw: data skills market research, project manager data skills, learn data analysis research, survey career skills
+desc: Beyond running projects, a few data skills open new roles. What to learn and in which order.
+date: 2027-03-24
+---
+Project managers who understand data move into senior roles faster. You do not need a degree in statistics; a few practical skills go a long way.
+
+## 1. Spreadsheets, well
+Sorting, filtering, lookups and pivot tables solve most daily questions.
+
+## 2. Basic statistics
+Medians, percentages, sample sizes and why small groups are unreliable.
+
+## 3. Reading data files
+Understand how survey data is laid out: one row per respondent, one column per question.
+
+## 4. Simple charts
+Choose charts that make one point clearly. A bar chart is often enough.
+
+## 5. A query language
+Learning the basics of SQL helps if your company keeps data in databases.
+
+## How to practise
+Use your own project data (with personal details removed) to answer real questions.
+
+## FAQ
+Q: Do I need to learn programming?
+A: Not for most operations roles. It helps if you want to move into data roles.
+Q: How long does this take?
+A: A few months of regular practice covers the basics.
+
+=== How PrimeBzr Stops the Same Respondent Entering Twice
+cat: PrimeBzr Guides
+kw: duplicate respondent protection, one entry per ip survey, primebzr duplicate check, block repeat survey entries
+desc: Duplicate entries waste budget and cause rejections. How PrimeBzr blocks repeat respondents and closed-project traffic.
+date: 2027-03-25
+image: screens/desktop-fraud.webp
+---
+The same person entering a survey twice causes rejections and wasted money. PrimeBzr checks every entry before it reaches the client survey.
+
+## One entry per IP per project
+If an IP address has already entered a project, it is not sent to the client survey again.
+
+## Sent back with the same result
+The repeat respondent goes back to the vendor page that matches their first result, so vendors see a clear outcome.
+
+## Closed means closed
+Paused and closed projects, and links that reached their target, take no new respondents.
+
+## Security terminates tracked
+Security terminates from the client's checks are counted per vendor, so you can see who sends risky traffic.
+
+See [duplicate protection](/features/duplicate-protection) for details.
+
+## FAQ
+Q: Does this replace the client's own checks?
+A: No. It works before the survey; the client's checks work inside it. Together they are stronger.
+Q: Can two people in one office share an IP?
+A: Yes, it can happen. Keep this in mind for studies inside one company.
+
+=== Mystery Shopping vs Surveys: Which Answers Your Question?
+cat: Market Research Basics
+kw: mystery shopping vs survey, mystery shopper research, customer experience research methods, service quality research
+desc: Mystery shopping and surveys both measure customer experience, but in different ways. When to use each.
+date: 2027-03-26
+---
+Both methods help businesses understand customer experience, but they answer different questions.
+
+## Surveys
+Ask real customers what they think and feel. They measure satisfaction, loyalty and opinions from many people.
+
+## Mystery shopping
+Trained people visit or call as customers and record what actually happened: waiting time, greeting, product knowledge, cleanliness.
+
+## When to use which
+- **Surveys:** "How satisfied are our customers?"
+- **Mystery shopping:** "Do our staff follow the service standards?"
+
+## Using both
+Many businesses combine them. Surveys show how customers feel; mystery shopping shows whether processes are followed.
+
+## FAQ
+Q: Which is cheaper?
+A: Online surveys usually cost less per response. Mystery shopping costs more per visit but gives detailed facts.
+Q: Is mystery shopping honest?
+A: When done openly within the company's own policy and local rules, it is an accepted research method.
+
+=== Quoting Rush Projects: Charging Fairly for Tight Deadlines
+cat: Growth & Business
+kw: rush survey project pricing, tight deadline fieldwork quote, urgent survey cost, express fieldwork pricing
+desc: Clients sometimes need results in days. How to quote rush projects fairly and protect quality.
+date: 2027-03-27
+---
+A client needs 500 completes by Friday. Rush projects can be good business, but only if they are priced and planned properly.
+
+## Why rush costs more
+- More vendors are needed at the same time, often at higher CPIs.
+- Teams work longer hours.
+- Less time for checks means more risk.
+
+## How to quote
+1. Check feasibility with vendors first.
+2. Add a clear rush premium to the price.
+3. State what is possible: exact counts, quotas and delivery time.
+
+## Protect quality
+Do not drop quality checks to save time. Rejections after a rushed delivery cost more than the premium earned.
+
+## Be honest
+If the deadline is impossible, say so and offer the best alternative.
+
+## FAQ
+Q: How much extra should a rush project cost?
+A: It varies. Base it on the real extra cost plus a fair margin.
+Q: Will clients accept a premium?
+A: Most understand that speed has a cost, especially when explained clearly.
+
+=== Respondent Support: Answering Panelist Questions Well
+cat: Panel & Sampling
+kw: panelist support, respondent questions survey, panel member support, survey reward questions
+desc: Panel members write in with questions about surveys and rewards. How good support keeps your panel loyal.
+date: 2027-03-28
+---
+Every panel receives messages from members: a survey that did not load, a missing reward or a question about privacy. How you answer shapes how they feel about your panel.
+
+## Common questions
+- "I finished the survey but did not get my reward."
+- "Why was I screened out after ten minutes?"
+- "The survey would not load on my phone."
+- "What do you do with my data?"
+
+## Good support habits
+1. Reply within a set time, such as one working day.
+2. Check the respondent's record before answering.
+3. Explain clearly and politely, without jargon.
+4. Fix the cause, not just the single case.
+
+## Prepare standard answers
+Write short, friendly answers for the most common questions, and update them as things change.
+
+## Learn from the messages
+Many complaints about one survey often point to a real problem. Tell the client.
+
+## FAQ
+Q: Should screened-out members get something?
+A: Many panels give a small reward for long screeners. It keeps members loyal.
+Q: How do I handle abusive messages?
+A: Stay polite, follow your policy and close the account if needed.
