@@ -33,6 +33,13 @@ $pbSite = (string) setting('site_name');
 $pbTitle = !empty($seo['title']) ? $seo['title'] : (isset($page_title) ? $page_title : $pbSite . ' – Survey Project & Vendor Management Dashboard (Free Plan)');
 $pbDescription = !empty($seo['description']) ? $seo['description'] : (isset($page_description) ? $page_description
     : 'Run survey projects, vendors, redirects and live reports from one dashboard. Free plan for beginners, powerful tools for agencies. Start free – no card needed.');
+// Google shows about 160 characters of a description: cut longer ones at a word, so the snippet ends cleanly.
+$pbDescription = trim(preg_replace('/\s+/', ' ', (string) $pbDescription));
+if (mb_strlen($pbDescription) > 160) {
+    $pbCut = mb_substr($pbDescription, 0, 157);
+    $pbSpace = mb_strrpos($pbCut, ' ');
+    $pbDescription = preg_replace('/[\s,.;:&\x{2013}\x{2014}-]+$/u', '', mb_substr($pbCut, 0, $pbSpace > 100 ? $pbSpace : 157)) . '…';
+}
 $pbKeywords = !empty($seo['keywords']) ? $seo['keywords'] : (isset($page_keywords) ? $page_keywords
     : 'survey dashboard, survey project management, vendor management, survey redirects, panel management software, fieldwork tool, market research software india');
 // Canonical = live site URL + the path of this request (without the install sub-folder twice).

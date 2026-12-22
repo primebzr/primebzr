@@ -36,6 +36,11 @@ $descs = [
     'register' => 'Create a free ' . $site . ' account in 30 seconds. Manage survey projects, vendors and redirects. No card needed.',
     'partner' => 'Partner log in for ' . $site . ': see the projects, vendors and leads shared with you.',
 ];
+$kws = [
+    'login' => $site . ' login, survey dashboard login, survey project management, vendor management, survey redirects',
+    'register' => 'free survey dashboard, ' . $site . ' sign up, survey project management software, vendor management tool, survey redirect tracking',
+    'partner' => $site . ' partner login, survey partner dashboard',
+];
 $logo = storage_url('1744216590_67f6a20e04e5a.png');
 $pbAppBase = app_base();
 ?>
@@ -46,6 +51,7 @@ $pbAppBase = app_base();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title><?= e($titles[$authTab]) ?> | <?= e($site) ?></title>
     <meta name="description" content="<?= e($descs[$authTab]) ?>">
+    <meta name="keywords" content="<?= e($kws[$authTab]) ?>">
     <link rel="canonical" href="<?= e($urls[$authTab]) ?>">
     <meta name="robots" content="<?= $authTab === 'partner' ? 'noindex, follow' : 'index, follow' ?>">
     <meta property="og:title" content="<?= e($titles[$authTab] . ' | ' . $site) ?>">

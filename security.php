@@ -6,7 +6,7 @@ require_once PB_ROOT . '/includes/site-ui.php';
 $site = (string) setting('site_name');
 $page_name = 'Security';
 $page_title = 'Security & Data Protection | ' . $site;
-$page_description = 'How ' . $site . ' protects your account and survey data: hashed passwords, rate-limited logins, forgery protection, login alerts, partner permissions and private vendor IDs.';
+$page_description = 'How ' . $site . ' protects your account and survey data: hashed passwords, rate-limited logins, login alerts, partner permissions and private vendor IDs.';
 $crumbs = [['Security', main_url() . '/security']];
 $page_jsonld = [site_breadcrumb_ld($crumbs)];
 $items = [
