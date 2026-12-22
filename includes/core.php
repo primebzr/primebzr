@@ -651,7 +651,7 @@ function store_upload($file, $dir, array $allowedMimes, $maxBytes, &$error = '')
         $error = 'This file type is not allowed.';
         return false;
     }
-    if (strpos($mime, 'image/') === 0 && @getimagesize($file['tmp_name']) === false) {
+    if (in_array($mime, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true) && @getimagesize($file['tmp_name']) === false) {
         $error = 'The uploaded image is not valid.';
         return false;
     }

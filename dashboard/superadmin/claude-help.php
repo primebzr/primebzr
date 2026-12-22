@@ -14,6 +14,7 @@ $chStatuses = [
 ];
 $chMimes = [
     'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/gif' => 'gif',
+    'image/heic' => 'heic', 'image/heif' => 'heic',
     'application/pdf' => 'pdf', 'text/plain' => 'txt', 'text/csv' => 'csv', 'application/csv' => 'csv',
 ];
 
@@ -33,7 +34,7 @@ function ch_dir()
 
 function ch_file_ok($name)
 {
-    return (bool) preg_match('/^\d{10}_[a-f0-9]{16}\.(png|jpg|webp|gif|pdf|txt|csv)$/', (string) $name);
+    return (bool) preg_match('/^\d{10}_[a-f0-9]{16}\.(png|jpg|webp|gif|heic|pdf|txt|csv)$/', (string) $name);
 }
 
 /* ---- view an attachment ---- */
@@ -45,7 +46,7 @@ if (isset($_GET['file'])) {
         exit('File not found.');
     }
     $ext = pathinfo($name, PATHINFO_EXTENSION);
-    $types = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp', 'gif' => 'image/gif', 'pdf' => 'application/pdf', 'txt' => 'text/plain; charset=utf-8', 'csv' => 'text/plain; charset=utf-8'];
+    $types = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp', 'gif' => 'image/gif', 'heic' => 'image/heic', 'pdf' => 'application/pdf', 'txt' => 'text/plain; charset=utf-8', 'csv' => 'text/plain; charset=utf-8'];
     header('Content-Type: ' . $types[$ext]);
     header('Content-Length: ' . filesize($path));
     header('X-Content-Type-Options: nosniff');
@@ -71,7 +72,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $first = trim((string) strtok(str_replace("\r", '', $body), "\n"));
         $title = mb_strlen($first) > 80 ? mb_substr($first, 0, 77) . '...' : $first;
 
-        // Attachments: up to 5 files, 5 MB each.
+        // Attachments: up to 5 files, 15 MB each (images are made smaller after upload).
         $saved = [];
         $errors = [];
         $f = $_FILES['files'] ?? null;
@@ -88,11 +89,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 }
                 $one = ['name' => $orig, 'type' => $f['type'][$i], 'tmp_name' => $f['tmp_name'][$i], 'error' => $f['error'][$i], 'size' => $f['size'][$i]];
                 $err = '';
-                $name = store_upload($one, $dir, $chMimes, 5 * 1024 * 1024, $err);
+                $name = store_upload($one, $dir, $chMimes, 15 * 1024 * 1024, $err);
                 if ($name) {
                     $saved[] = ['file' => $name, 'name' => substr(preg_replace('/[^\w .()-]/u', '', (string) $orig), 0, 120)];
                 } elseif ($name === false) {
                     $errors[] = e((string) $orig) . ': ' . $err;
+                    $mime = class_exists('finfo') && is_file((string) $one['tmp_name']) ? (string) (new finfo(FILEINFO_MIME_TYPE))->file($one['tmp_name']) : '?';
+                    error_log('[PrimeBzr] Claude Help upload failed: ' . $orig . ' (' . $mime . ', ' . (int) $one['size'] . ' bytes, error ' . (int) $one['error'] . '): ' . $err);
                 }
             }
         }
@@ -152,12 +155,12 @@ include __DIR__ . '/../header.php';
             <div class="card-body">
                 <form method="post" enctype="multipart/form-data" action="<?= e($self) ?>">
                     <input type="hidden" name="action" value="create">
-                    <textarea class="form-control mb-2" name="body" rows="4" required maxlength="20000" aria-label="What is wrong or what do you want?" placeholder="Kya problem hai ya kya chahiye? Hindi, Hinglish ya English - kuch bhi."></textarea>
+                    <textarea class="form-control mb-2" name="body" rows="4" required maxlength="20000" aria-label="What is wrong or what do you want?" placeholder="What is wrong, or what do you want? Any language is fine."></textarea>
                     <div class="d-flex flex-wrap gap-2 align-items-center">
-                        <input class="form-control pb-ch-files-in" name="files[]" type="file" multiple aria-label="Screenshots or files" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/csv,.csv,.txt,.log">
+                        <input class="form-control pb-ch-files-in" name="files[]" type="file" multiple aria-label="Screenshots or files" accept="image/*,.heic,.heif,application/pdf,text/plain,text/csv,.csv,.txt,.log">
                         <button class="btn btn-primary ms-auto"><i class="ri-send-plane-line"></i> Send</button>
                     </div>
-                    <div class="form-text">Screenshots or files are optional (up to 5, max 5 MB each) and stay private.</div>
+                    <div class="form-text">Screenshots or files are optional (up to 5, max 15 MB each) and stay private.</div>
                 </form>
             </div>
         </div>
@@ -195,14 +198,14 @@ include __DIR__ . '/../header.php';
                             <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                             <?php if ($r['status'] === 'fixed'): ?>
                                 <button class="btn btn-sm btn-success" name="action" value="close"><i class="ri-check-line"></i> OK, done</button>
-                                <input class="form-control form-control-sm pb-ch-more" name="more" maxlength="5000" aria-label="What is still wrong" placeholder="Abhi bhi galat? Likho kya">
+                                <input class="form-control form-control-sm pb-ch-more" name="more" maxlength="5000" aria-label="What is still wrong" placeholder="Still wrong? Say what">
                                 <button class="btn btn-sm btn-soft-warning" name="action" value="reopen">Not fixed</button>
                             <?php endif; ?>
                             <button class="btn btn-sm btn-link text-danger ms-auto" name="action" value="delete" onclick="return confirm('Delete this?');"><i class="ri-delete-bin-line"></i></button>
                         </form>
                     </div>
                 <?php endforeach; ?>
-                <?php list_pager($st, $total); ?>
+                <?php if ($total > 0) { list_pager($st, $total); } ?>
             </div>
         </div>
     </div>
