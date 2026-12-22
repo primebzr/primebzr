@@ -187,13 +187,21 @@ function pb_defer(callable $fn)
         register_shutdown_function(function () use (&$queue) {
             ignore_user_abort(true);
             @set_time_limit(60);
+            // Send everything first (the output filter may still add a CSRF token to the session).
+            while (ob_get_level() > 0) {
+                @ob_end_flush();
+            }
+            @flush();
+            // Then let go of the session: background jobs (mail, webhooks) can take seconds,
+            // and the user's next page or image request must not wait for them.
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close();
+            }
+            // Finish the response so the browser is done; the jobs run after it.
             if (function_exists('fastcgi_finish_request')) {
                 @fastcgi_finish_request();
-            } else {
-                while (ob_get_level() > 0) {
-                    @ob_end_flush();
-                }
-                @flush();
+            } elseif (function_exists('litespeed_finish_request')) {
+                @litespeed_finish_request(); // Hostinger (LiteSpeed)
             }
             foreach ($queue as $job) {
                 try {

@@ -39,6 +39,9 @@ function ch_file_ok($name)
 
 /* ---- view an attachment ---- */
 if (isset($_GET['file'])) {
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close(); // images load in parallel instead of one by one
+    }
     $name = (string) $_GET['file'];
     $path = ch_dir() . '/' . $name;
     if (!ch_file_ok($name) || !is_file($path)) {
@@ -209,7 +212,7 @@ include __DIR__ . '/../header.php';
                                     }
                                     $url = $self . '?file=' . rawurlencode($fl['file']); ?>
                                     <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="pb-ch-file" title="<?= e($fl['name'] ?? $fl['file']) ?>">
-                                        <?php if (preg_match('/\.(png|jpg|webp|gif)$/', $fl['file'])): ?><img src="<?= e($url) ?>" alt="<?= e($fl['name'] ?? '') ?>" loading="lazy"><?php else: ?><i class="ri-file-text-line"></i><span><?= e($fl['name'] ?? $fl['file']) ?></span><?php endif; ?>
+                                        <?php if (preg_match('/\.(png|jpg|webp|gif)$/', $fl['file'])): ?><img src="<?= e($url) ?>" alt="<?= e($fl['name'] ?? '') ?>" loading="lazy" decoding="async"><?php else: ?><i class="ri-file-text-line"></i><span><?= e($fl['name'] ?? $fl['file']) ?></span><?php endif; ?>
                                     </a>
                                 <?php endforeach; ?>
                             </div>
