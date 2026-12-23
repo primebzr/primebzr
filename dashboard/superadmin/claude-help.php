@@ -204,7 +204,6 @@ include __DIR__ . '/../header.php';
             </div>
         </div>
 
-        <div class="pb-ch-new alert alert-info d-flex align-items-center gap-2 py-2" id="pbChNew" hidden><i class="ri-robot-2-line"></i><span class="me-auto">Claude has an update for you.</span><button type="button" class="btn btn-sm btn-info" id="pbChNewBtn">Show it</button></div>
         <div class="card" id="pbChList" data-v="<?= e(ch_version()) ?>">
             <div class="card-body">
                 <?php if (!$rows): ?><div class="p-4 text-center text-muted"><i class="ri-robot-2-line fs-1 d-block mb-2"></i>Nothing yet. Write above when something needs fixing.</div><?php endif; ?>
@@ -268,7 +267,7 @@ include __DIR__ . '/../header.php';
 <script>
 (function () {
     // Checks every 15 s whether Claude changed something; updates the list by itself.
-    // While you are typing a reply it only shows a button, so nothing you wrote is lost.
+    // While you are typing it waits, so nothing you wrote is lost, and updates once the boxes are empty.
     var pingUrl = <?= json_encode($self . '?ping=1') ?>, busy = false, timer = null;
     function list() { return document.getElementById('pbChList'); }
     function typing(l) {
@@ -285,8 +284,6 @@ include __DIR__ . '/../header.php';
         fetch(location.href, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
             var d = new DOMParser().parseFromString(html, 'text/html'), n = d.getElementById('pbChList');
             if (n && list()) { list().replaceWith(n); }
-            var nb = document.getElementById('pbChNew');
-            if (nb) { nb.hidden = true; }
         }).catch(function () {}).then(function () { busy = false; });
     }
     function check() {
@@ -296,12 +293,10 @@ include __DIR__ . '/../header.php';
         fetch(pingUrl, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
             var l2 = list();
             if (!l2 || !j || !j.v || j.v === l2.getAttribute('data-v')) { return; }
-            if (typing(l2)) { var nb = document.getElementById('pbChNew'); if (nb) { nb.hidden = false; } return; }
+            if (typing(l2)) { return; }
             load();
         }).catch(function () {});
     }
-    var btn = document.getElementById('pbChNewBtn');
-    if (btn) { btn.addEventListener('click', load); }
     timer = setInterval(check, 15000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { check(); } });
 })();
