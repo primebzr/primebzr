@@ -40,7 +40,8 @@ $pct = max(0, min(28, (float) setting('invoice_gst_pct')));
 // Prices include GST: show the split.
 $base = $pct > 0 ? round($total / (1 + $pct / 100), 2) : $total;
 $tax = round($total - $base, 2);
-$m = function ($v) { return '₹' . number_format((float) $v, 2); };
+$cur = (string) ($inv['currency'] ?? '') ?: 'INR';
+$m = function ($v) use ($cur) { return fmt_money((float) $v, $cur, 2); };
 $q = function ($v) { return rtrim(rtrim(number_format((float) $v, 2), '0'), '.'); };
 ?><!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">

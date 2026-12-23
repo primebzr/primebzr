@@ -521,6 +521,9 @@ function pb_migrate(mysqli $db, $out)
         'items_json' => 'text NULL',
         'invoice_date' => 'int(11) NOT NULL DEFAULT 0',
         'status' => "varchar(10) NOT NULL DEFAULT 'paid'",
+        'payment_id' => 'int(11) NOT NULL DEFAULT 0',
+        'currency' => "char(3) NOT NULL DEFAULT 'INR'",
+        'mailed_at' => 'int(11) NOT NULL DEFAULT 0',
     ] as $col => $def) {
         if (!column_exists($db, 'store_invoices', $col)) {
             $db->query("ALTER TABLE `store_invoices` ADD `$col` $def");

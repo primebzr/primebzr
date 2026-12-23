@@ -733,7 +733,8 @@ function pb_invoice_create(array $d)
     ]);
     global $conn;
     $id = (int) $conn->insert_id;
-    db_exec('UPDATE store_invoices SET number = ? WHERE id = ?', 'si', [(string) (setting('invoice_prefix') ?: 'INV') . '-' . date('Y') . '-' . sprintf('%04d', $id), $id]);
+    db_exec('UPDATE store_invoices SET number = ?, payment_id = ?, currency = ? WHERE id = ?', 'sisi', [(string) (setting('invoice_prefix') ?: 'INV') . '-' . date('Y') . '-' . sprintf('%04d', $id),
+        (int) ($d['payment_id'] ?? 0), strtoupper(substr((string) ($d['currency'] ?? '') ?: 'INR', 0, 3)), $id]);
     return db_rows('SELECT * FROM store_invoices WHERE id = ?', 'i', [$id])[0];
 }
 
@@ -753,9 +754,41 @@ function pb_invoice_mail(array $inv)
         return false;
     }
     $paid = $inv['status'] !== 'unpaid';
-    return pb_send_mail($inv['bill_email'], 'Invoice ' . $inv['number'] . ' from ' . (setting('invoice_name') ?: setting('site_name')),
-        '<p>Hi ' . e(strtok((string) $inv['bill_name'], ' ') ?: 'there') . ',</p><p>' . ($paid ? 'Thank you for your payment of' : 'Here is your invoice for') . ' <b>₹' . number_format((int) $inv['amount']) . '</b>.</p>'
+    $ok = pb_send_mail($inv['bill_email'], 'Invoice ' . $inv['number'] . ' from ' . (setting('invoice_name') ?: setting('site_name')),
+        '<p>Hi ' . e(strtok((string) $inv['bill_name'], ' ') ?: 'there') . ',</p><p>' . ($paid ? 'Thank you for your payment of' : 'Here is your invoice for') . ' <b>' . e(fmt_money((int) $inv['amount'], (string) ($inv['currency'] ?? '') ?: 'INR')) . '</b>.</p>'
         . '<p><a href="' . e(pb_store_invoice_url($inv)) . '">View / print invoice ' . e($inv['number']) . '</a></p>');
+    if ($ok) {
+        db_exec('UPDATE store_invoices SET mailed_at = ? WHERE id = ?', 'ii', [time(), (int) $inv['id']]);
+    }
+    return $ok;
+}
+
+/** Invoice of an approved plan payment (payments row): the one already made, else a new one. */
+function pb_payment_invoice($paymentId)
+{
+    $inv = db_rows('SELECT * FROM store_invoices WHERE payment_id = ? ORDER BY id LIMIT 1', 'i', [(int) $paymentId]);
+    if ($inv) {
+        return $inv[0];
+    }
+    $pay = db_rows('SELECT * FROM payments WHERE id = ? AND status = 1', 'i', [(int) $paymentId]);
+    if (!$pay) {
+        return null;
+    }
+    $pay = $pay[0];
+    $u = db_rows('SELECT id, name, phone, company FROM loginadmin WHERE email = ?', 's', [$pay['email']]);
+    $u = $u ? $u[0] : ['id' => 0, 'name' => '', 'phone' => '', 'company' => ''];
+    $plan = (string) $pay['plan'];
+    $days = function_exists('plan_days_for') ? (int) plan_days_for($plan) : ($plan === 'pro' ? 365 : 30);
+    $renew = (int) db_value('SELECT COUNT(*) FROM payments WHERE email = ? AND status = 1 AND id < ?', 'si', [$pay['email'], (int) $pay['id']]) > 0;
+    $name = (plan_names()[$plan] ?? ucfirst($plan)) . ' plan ' . ($renew ? 'renewal' : 'subscription') . ' (' . ($days >= 365 ? round($days / 365) . ' year' : $days . ' days') . ')';
+    $ts = (int) $pay['timestamp'] ?: time();
+    return pb_invoice_create([
+        'user_id' => (int) $u['id'], 'payment_id' => (int) $pay['id'], 'currency' => (string) $pay['currency'],
+        'items' => [[$name, 1, (int) $pay['amount']]], 'date' => $ts,
+        'bill_name' => $u['name'] !== '' ? $u['name'] : $pay['email'], 'bill_email' => $pay['email'], 'bill_phone' => (string) $u['phone'],
+        'bill_address' => (string) $u['company'],
+        'paid_via' => $pay['gateway'] !== '' ? ucfirst($pay['gateway']) : 'UPI', 'ref' => (string) $pay['payment_id'],
+    ]);
 }
 
 function pb_store_invoice_url(array $inv)

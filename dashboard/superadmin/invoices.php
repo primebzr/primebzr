@@ -47,13 +47,44 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         flash('success', 'Invoice ' . $inv['number'] . ' made.' . $note);
         safe_redirect($self . '?open=' . (int) $inv['id']);
     }
+    // Plan payments: their invoice is made on first use, then mailed or opened.
+    if ($act === 'pay_mail' || $act === 'pay_view') {
+        $inv = pb_payment_invoice($id);
+        if (!$inv) {
+            flash('error', 'This payment is not approved yet.');
+            safe_redirect($self . '#plan-payments');
+        }
+        if ($act === 'pay_view') {
+            safe_redirect(pb_store_invoice_url($inv));
+        }
+        $ok = pb_invoice_mail($inv);
+        flash($ok ? 'success' : 'error', 'Invoice ' . $inv['number'] . ($ok ? ' mailed to ' . $inv['bill_email'] . '.' : (filter_var($inv['bill_email'], FILTER_VALIDATE_EMAIL) ? ' could not be mailed (see Customer mails).' : ': no valid e-mail.')));
+        safe_redirect($self . '#plan-payments');
+    }
+    if ($act === 'pay_mail_all') {
+        @set_time_limit(300);
+        $sent = 0;
+        $failed = 0;
+        foreach (db_rows('SELECT p.id FROM payments p LEFT JOIN store_invoices i ON i.payment_id = p.id WHERE p.status = 1 AND (i.id IS NULL OR i.mailed_at = 0) ORDER BY p.id DESC LIMIT 30') as $row) {
+            $inv = pb_payment_invoice((int) $row['id']);
+            if ($inv && pb_invoice_mail($inv)) {
+                $sent++;
+            } else {
+                $failed++;
+            }
+        }
+        log_activity('invoice_mailed', $sent . ' plan payment invoices');
+        flash($failed && !$sent ? 'error' : 'success', $sent . ' invoice' . ($sent === 1 ? '' : 's') . ' mailed.' . ($failed ? ' ' . $failed . ' could not be sent (see Customer mails).' : '') . ' Up to 30 go per click.');
+        safe_redirect($self . '#plan-payments');
+    }
     $inv = $id > 0 ? db_rows('SELECT * FROM store_invoices WHERE id = ?', 'i', [$id]) : [];
     if (!$inv) {
         safe_redirect($self);
     }
     $inv = $inv[0];
     if ($act === 'mail') {
-        flash(pb_invoice_mail($inv) ? 'success' : 'error', filter_var($inv['bill_email'], FILTER_VALIDATE_EMAIL) ? 'Invoice ' . $inv['number'] . ' mailed to ' . $inv['bill_email'] . '.' : 'This invoice has no e-mail address.');
+        $ok = pb_invoice_mail($inv);
+        flash($ok ? 'success' : 'error', $ok ? 'Invoice ' . $inv['number'] . ' mailed to ' . $inv['bill_email'] . '.' : (filter_var($inv['bill_email'], FILTER_VALIDATE_EMAIL) ? 'Invoice ' . $inv['number'] . ' could not be mailed (see Customer mails).' : 'This invoice has no e-mail address.'));
     } elseif ($act === 'paid' || $act === 'unpaid') {
         db_exec('UPDATE store_invoices SET status = ? WHERE id = ?', 'si', [$act, $id]);
         flash('success', 'Invoice ' . $inv['number'] . ' marked ' . $act . '.');
@@ -96,6 +127,14 @@ foreach ($sum as $s) {
     $sums[$s['status'] === 'unpaid' ? 'unpaid' : 'paid'] = [(int) $s['s'], (int) $s['c']];
 }
 $open = (int) ($_GET['open'] ?? 0);
+// Approved plan payments (new plans and renewals), each with its ready invoice.
+$pAll = !empty($_GET['pall']);
+$payTotal = (int) db_value('SELECT COUNT(*) FROM payments WHERE status = 1');
+$payNotMailed = (int) db_value('SELECT COUNT(*) FROM payments p LEFT JOIN store_invoices i ON i.payment_id = p.id WHERE p.status = 1 AND (i.id IS NULL OR i.mailed_at = 0)');
+$pays = db_rows('SELECT p.id, p.email, p.plan, p.amount, p.currency, p.payment_id, p.timestamp, p.created_at, u.name, i.id inv_id, i.number, i.token, i.mailed_at,
+        (SELECT COUNT(*) FROM payments p2 WHERE p2.email = p.email AND p2.status = 1 AND p2.id < p.id) earlier
+    FROM payments p LEFT JOIN loginadmin u ON u.email = p.email LEFT JOIN store_invoices i ON i.payment_id = p.id
+    WHERE p.status = 1 ORDER BY p.id DESC LIMIT ' . ($pAll ? 2000 : 30));
 include __DIR__ . '/../header.php';
 ?>
 <div class="page-content">
@@ -145,13 +184,13 @@ include __DIR__ . '/../header.php';
                         <div class="d-flex align-items-center gap-3"><label class="small"><input type="checkbox" name="mail" value="1" checked> Mail it to the customer</label><button class="btn btn-primary ms-auto"><i class="ri-bill-line"></i> Make invoice</button></div>
                     </form>
                     <hr>
-                    <p class="small text-muted mb-0">Your company name, address, GSTIN and GST % come from <a href="<?= e(main_url()) ?>/dashboard/superadmin/plugins">Plugins &amp; updates › Invoice details</a>. Plugin payments make their invoice by themselves.</p>
+                    <p class="small text-muted mb-0">Your company name, address, GSTIN and GST % come from <a href="<?= e(main_url()) ?>/dashboard/superadmin/plugins">Plugins &amp; updates › Invoice details</a>. Plugin payments make their invoice by themselves; plan payments have theirs ready below.</p>
                 </div></div>
             </div>
             <div class="col-xl-7">
                 <div class="row g-2 mb-2">
-                    <div class="col-6"><div class="card mb-0"><div class="card-body py-2"><div class="small text-muted">Paid · <?= $sums['paid'][1] ?></div><div class="fs-5 fw-semibold text-success">₹<?= number_format($sums['paid'][0]) ?></div></div></div></div>
-                    <div class="col-6"><div class="card mb-0"><div class="card-body py-2"><div class="small text-muted">Not paid yet · <?= $sums['unpaid'][1] ?></div><div class="fs-5 fw-semibold text-danger">₹<?= number_format($sums['unpaid'][0]) ?></div></div></div></div>
+                    <div class="col-6"><div class="card mb-0"><div class="card-body py-2"><div class="small text-muted">Paid · <?= $sums['paid'][1] ?></div><div class="fs-5 fw-semibold text-success"><?= e(fmt_money($sums['paid'][0], 'INR')) ?></div></div></div></div>
+                    <div class="col-6"><div class="card mb-0"><div class="card-body py-2"><div class="small text-muted">Not paid yet · <?= $sums['unpaid'][1] ?></div><div class="fs-5 fw-semibold text-danger"><?= e(fmt_money($sums['unpaid'][0], 'INR')) ?></div></div></div></div>
                 </div>
                 <div class="card"><div class="card-body">
                     <?php list_toolbar($st, ['placeholder' => 'Number, customer, e-mail or item', 'short' => 'Number, customer', 'dates' => false]); ?>
@@ -165,7 +204,7 @@ include __DIR__ . '/../header.php';
                                 <span class="text-muted small">· <?= e(fmt_date((int) ($r['invoice_date'] ?: $r['created_at']))) ?></span>
                                 <div class="small text-truncate"><b><?= e($who) ?></b> <span class="text-muted">· <?= e($r['item']) ?></span></div>
                             </div>
-                            <div class="fw-semibold text-nowrap">₹<?= number_format((int) $r['amount']) ?></div>
+                            <div class="fw-semibold text-nowrap"><?= e(fmt_money((int) $r['amount'], (string) ($r['currency'] ?? '') ?: 'INR')) ?></div>
                             <form method="post" class="d-flex gap-1">
                                 <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                                 <a class="btn btn-sm btn-soft-secondary" href="<?= e(pb_store_invoice_url($r)) ?>" target="_blank" rel="noopener" data-no-pjax title="View / print"><i class="ri-printer-line"></i></a>
@@ -180,6 +219,36 @@ include __DIR__ . '/../header.php';
                 </div></div>
             </div>
         </div>
+        <div class="card mt-3" id="plan-payments"><div class="card-body">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <div class="flex-grow-1">
+                    <h5 class="fs-15 mb-0"><i class="ri-vip-crown-line text-warning"></i> Plan payments</h5>
+                    <div class="small text-muted">Everyone who bought or renewed a plan. The invoice is ready: one click mails it to the customer.</div>
+                </div>
+                <?php if ($payNotMailed): ?><form method="post"><button class="btn btn-primary btn-sm" name="action" value="pay_mail_all" onclick="return confirm('Mail the invoice to <?= min(30, $payNotMailed) ?> customer<?= $payNotMailed === 1 ? '' : 's' ?> who did not get one yet?');"><i class="ri-mail-send-line"></i> Mail all not sent (<?= $payNotMailed ?>)</button></form><?php endif; ?>
+            </div>
+            <?php if (!$pays): ?><div class="p-3 text-center text-muted small">No approved plan payments yet. They show here as soon as a payment is approved.</div><?php endif; ?>
+            <?php foreach ($pays as $py):
+                $ts = (int) $py['timestamp'];
+                $pname = (plan_names()[$py['plan']] ?? ucfirst((string) $py['plan'])); ?>
+                <div class="border rounded p-2 mb-2 d-flex flex-wrap gap-2 align-items-center">
+                    <div class="flex-grow-1" style="min-width:0">
+                        <b><?= e($py['name'] ?: $py['email']) ?></b>
+                        <span class="badge bg-primary-subtle text-primary"><?= e($pname) ?></span>
+                        <?= (int) $py['earlier'] ? '<span class="badge bg-info-subtle text-info">Renewal</span>' : '<span class="badge bg-light text-muted">New</span>' ?>
+                        <div class="small text-muted text-truncate"><?= e($py['email']) ?> · <?= e($ts ? fmt_date($ts) : (string) $py['created_at']) ?> · <?= e((string) $py['payment_id']) ?></div>
+                    </div>
+                    <div class="fw-semibold text-nowrap"><?= e(fmt_money((int) $py['amount'], (string) $py['currency'] ?: 'INR')) ?></div>
+                    <div class="small text-nowrap"><?php if ($py['inv_id']): ?><?= e($py['number']) ?> · <?= (int) $py['mailed_at'] ? '<span class="text-success"><i class="ri-check-line"></i> mailed ' . e(time_ago((int) $py['mailed_at'])) . '</span>' : '<span class="text-muted">not mailed</span>' ?><?php else: ?><span class="text-muted">not mailed</span><?php endif; ?></div>
+                    <form method="post" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="<?= (int) $py['id'] ?>">
+                        <button class="btn btn-sm btn-soft-secondary" name="action" value="pay_view" formtarget="_blank" title="View / print"><i class="ri-printer-line"></i></button>
+                        <button class="btn btn-sm <?= (int) $py['mailed_at'] ? 'btn-soft-primary' : 'btn-primary' ?>" name="action" value="pay_mail"><i class="ri-mail-send-line"></i> <?= (int) $py['mailed_at'] ? 'Mail again' : 'Mail invoice' ?></button>
+                    </form>
+                </div>
+            <?php endforeach; ?>
+            <?php if (!$pAll && $payTotal > count($pays)): ?><a class="small" href="?pall=1#plan-payments">Show all <?= $payTotal ?> payments</a><?php endif; ?>
+        </div></div>
     </div>
 </div>
 <script>
