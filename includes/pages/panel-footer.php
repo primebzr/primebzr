@@ -15,7 +15,7 @@ if ($pbPlatform) {
     $pbNav = [
         ['superadmin/', 'ri-dashboard-3-line', 'Overview', true],
         ['superadmin/users', 'ri-team-line', 'Customers', true],
-        ['superadmin/payments', 'ri-bank-card-line', 'Payments', true],
+        ['superadmin/payments', 'ri-bank-card-line', 'Payments', true, (int) db_value('SELECT COUNT(*) FROM payments WHERE status = 0')],
         ['superadmin/support', 'ri-customer-service-2-line', 'Support', true, support_open_count()],
     ];
 } else {

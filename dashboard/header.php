@@ -218,7 +218,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['superadmin/support', 'ri-customer-service-2-line', 'Support inbox', support_open_count()],
                                 ['superadmin/enquiries', 'ri-mail-unread-line', 'Website enquiries', (int) db_value("SELECT COUNT(*) FROM website_enquiries WHERE status = 'new'")],
                                 ['superadmin/mails', 'ri-mail-send-line', 'Customer mails', (int) db_value("SELECT COUNT(*) FROM mail_log WHERE status = 'failed' AND created_at >= ?", 'i', [time() - 7 * 86400])],
-                                ['superadmin/payments', 'ri-bank-card-line', 'Payments & Plans'],
+                                ['superadmin/payments', 'ri-bank-card-line', 'Payments & Plans', (int) db_value('SELECT COUNT(*) FROM payments WHERE status = 0')],
                                 ['superadmin/partners', 'ri-user-shared-line', 'Partner logins'],
                                 ['superadmin/licenses', 'ri-key-2-line', 'Sell dashboard'],
                                 ['superadmin/invoices', 'ri-bill-line', 'Invoices'],
