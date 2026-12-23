@@ -17,7 +17,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
     setting_save('festival_cfg', json_encode(['v' => 2, 'on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
     // Dates of the festivals that move every year (shared with the festival mail).
-    $dates = mail_festival_saved();
+    $dates = pb_festival_dates();
     foreach ((array) ($_POST['date'] ?? []) as $slug => $d) {
         if (isset(pb_festival_list()[$slug]) && pb_festival_list()[$slug][1] === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)) {
             $dates[$slug] = (string) $d;
@@ -35,7 +35,7 @@ $themes = pb_festival_themes();
 $rows = [];
 foreach (pb_festival_list() as $slug => $fv) {
     $w = pb_festival_window($slug, $cfg);
-    $rows[] = ['slug' => $slug, 'f' => $fv, 'w' => $w, 'date' => $fv[1] === '' ? (string) (mail_festival_saved()[$slug] ?? '') : ($w ? $w['date'] : '')];
+    $rows[] = ['slug' => $slug, 'f' => $fv, 'w' => $w, 'date' => $fv[1] === '' ? (string) (pb_festival_dates()[$slug] ?? '') : ($w ? $w['date'] : '')];
 }
 usort($rows, function ($a, $b) {
     return strcmp($a['w'] ? $a['w']['from'] : '9999', $b['w'] ? $b['w']['from'] : '9999');

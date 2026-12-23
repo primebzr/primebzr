@@ -92,8 +92,8 @@ function pb_festival_default_days($slug)
         'diwali' => [4, 1], 'christmas' => [3, 1], 'new_year' => [1, 1], 'holi' => [2, 1], 'eid' => [1, 2], 'navratri' => [0, 8],
         'valentine' => [1, 0], 'womens_day' => [0, 0], 'mothers_day' => [0, 0], 'fathers_day' => [0, 0], 'friendship' => [0, 0],
         'teachers' => [0, 0], 'gandhi' => [0, 0], 'childrens' => [0, 0], 'lohri' => [0, 0], 'sankranti' => [0, 1],
-        'easter' => [1, 1], 'halloween' => [1, 0], 'phool_dei' => [0, 0], 'harela' => [0, 0], 'egas' => [0, 0], 'baisakhi' => [0, 0],
-        'shivratri' => [0, 0], 'ram_navami' => [0, 0], 'buddha' => [0, 0], 'janmashtami' => [0, 0], 'karwa_chauth' => [0, 0], 'bhai_dooj' => [0, 0],
+        'easter' => [1, 1], 'halloween' => [1, 0], 'phool_dei' => [0, 0], 'egas' => [0, 0], 'baisakhi' => [0, 0],
+        'shivratri' => [0, 0], 'ram_navami' => [0, 0], 'buddha' => [0, 0], 'janmashtami' => [1, 0], 'karwa_chauth' => [0, 0], 'bhai_dooj' => [0, 0], 'harela' => [0, 1],
     ];
     return $d[$slug] ?? [1, 1];
 }
@@ -131,6 +131,23 @@ function pb_festival_cfg()
     return $out;
 }
 
+/**
+ * Dates of the days that move every year: the ones saved on the Festivals page (shared with the
+ * festival mail), else the 2027 dates from the Indian calendar (panchang / government holiday lists).
+ */
+function pb_festival_dates()
+{
+    return array_merge([
+        'holi' => '2027-03-22', 'eid' => '2027-03-10', 'raksha' => '2027-08-17', 'ganesh' => '2027-09-04',
+        'dussehra' => '2027-10-09', 'diwali' => '2027-10-29', 'navratri' => '2027-09-30', 'karwa_chauth' => '2027-10-18',
+        'phool_dei' => '2027-03-15', 'harela' => '2027-07-16', 'egas' => '2027-11-10', 'baisakhi' => '2027-04-14',
+        'shivratri' => '2027-03-06', 'ram_navami' => '2027-04-15', 'buddha' => '2027-05-20', 'janmashtami' => '2027-08-25',
+        'bhai_dooj' => '2027-10-31', 'guru_nanak' => '2027-11-14',
+    ], array_filter(mail_festival_saved(), function ($d) {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d) && $d >= '2027-01-01';
+    }));
+}
+
 /** Date (Y-m-d) of a 'MM-DD' or 'sunN-MM' rule in a year. */
 function pb_festival_rule_date($rule, $year)
 {
@@ -162,7 +179,7 @@ function pb_festival_window($slug, array $cfg = null)
     $set = $cfg['f'][$slug];
     $y = (int) date('Y');
     $dates = $f[1] !== '' ? [pb_festival_rule_date($f[1], $y - 1), pb_festival_rule_date($f[1], $y), pb_festival_rule_date($f[1], $y + 1)]
-        : [(string) (mail_festival_saved()[$slug] ?? '')];
+        : [(string) (pb_festival_dates()[$slug] ?? '')];
     $today = date('Y-m-d');
     $best = null;
     foreach ($dates as $d) {
@@ -209,7 +226,8 @@ function pb_festival_current($allowPreview = true)
             $w = pb_festival_window($slug, $cfg);
             if ($w && $w['from'] <= $today && $today <= $w['to'] && isset($themes[$slug])) {
                 $gap = abs(strtotime($w['date']) - strtotime($today));
-                if ($gap < $bestGap) {
+                // Nearest day wins; on the same day the one with the bigger offer.
+                if ($gap < $bestGap || ($gap === $bestGap && $cfg['f'][$slug]['pct'] > $cfg['f'][$pick]['pct'])) {
                     $pick = $slug;
                     $bestGap = $gap;
                 }
