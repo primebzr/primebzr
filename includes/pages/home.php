@@ -290,6 +290,9 @@ if (!$isPartner && is_superadmin() && !is_impersonating()) { $pbQuick[] = [main_
             <?php endforeach; ?>
         </div>
 
+        <?php if (!empty($GLOBALS['pb_hooks']['home_widgets'])): ?>
+        <div class="pb-plugin-widgets d-grid gap-3 mb-3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><?php pb_fire('home_widgets'); ?></div>
+        <?php endif; ?>
         <div class="pb-ct-tabs d-md-none" role="tablist" aria-label="Charts">
             <button type="button" class="active" data-ct="0"><i class="ri-line-chart-line"></i> Trend</button>
             <button type="button" data-ct="1"><i class="ri-donut-chart-line"></i> Mix</button>

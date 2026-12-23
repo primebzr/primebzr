@@ -43,7 +43,9 @@ function pb_router_404($root)
 
 // Same blocks as .htaccess.
 if (preg_match('#(^|/)\.#', $path)
-    || preg_match('#^/(includes|setup|logs)(/|$)#i', $path)
+    || preg_match('#^/(includes|setup|logs|private)(/|$)#i', $path)
+    || preg_match('#^/plugins/(?![a-z0-9-]+/assets/)#i', $path)
+    || preg_match('#^/plugins/.*\.(php\d?|phtml|phar|json)$#i', $path)
     || preg_match('#^/config(\.sample)?\.php$#i', $path)
     || preg_match('#\.(sql|md|log|bak|old|ini|sh|bat|lock|dist|yml)$#i', $path)
     || preg_match('#/storage/.*\.(php\d?|phtml|phar|cgi|pl|py|sh|html?|svg|js)$#i', $path)) {

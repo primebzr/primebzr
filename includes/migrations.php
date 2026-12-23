@@ -424,6 +424,57 @@ function pb_migrate(mysqli $db, $out)
         PRIMARY KEY (`id`),
         UNIQUE KEY `uq_lic_key` (`lic_key`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    if (!column_exists($db, 'licenses', 'last_version')) {
+        $db->query("ALTER TABLE `licenses` ADD `last_version` varchar(20) NOT NULL DEFAULT ''");
+        $out('Added licenses.last_version.');
+    }
+    // Plugin store for sold copies: the plugins, who owns which (forever or until a date) and Razorpay orders.
+    $db->query('CREATE TABLE IF NOT EXISTS `plugins` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `slug` varchar(40) NOT NULL,
+        `name` varchar(80) NOT NULL,
+        `summary` varchar(200) NOT NULL DEFAULT \'\',
+        `description` text NULL,
+        `icon` varchar(120) NOT NULL DEFAULT \'\',
+        `price` int(11) NOT NULL DEFAULT 0,
+        `price_type` varchar(10) NOT NULL DEFAULT \'free\',
+        `version` varchar(20) NOT NULL DEFAULT \'\',
+        `file` varchar(120) NOT NULL DEFAULT \'\',
+        `sha256` char(64) NOT NULL DEFAULT \'\',
+        `size` int(11) NOT NULL DEFAULT 0,
+        `status` varchar(10) NOT NULL DEFAULT \'draft\',
+        `sort_order` int(11) NOT NULL DEFAULT 0,
+        `downloads` int(11) NOT NULL DEFAULT 0,
+        `created_at` int(11) NOT NULL,
+        `updated_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_plugin_slug` (`slug`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    $db->query('CREATE TABLE IF NOT EXISTS `plugin_grants` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `license_id` int(11) NOT NULL,
+        `plugin_id` int(11) NOT NULL,
+        `expires_at` int(11) NOT NULL DEFAULT 0,
+        `created_at` int(11) NOT NULL,
+        `updated_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_grant` (`license_id`, `plugin_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    $db->query('CREATE TABLE IF NOT EXISTS `plugin_orders` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `license_id` int(11) NOT NULL,
+        `plugin_id` int(11) NOT NULL,
+        `order_id` varchar(64) NOT NULL,
+        `payment_id` varchar(64) NOT NULL DEFAULT \'\',
+        `amount` int(11) NOT NULL DEFAULT 0,
+        `price_type` varchar(10) NOT NULL DEFAULT \'once\',
+        `status` varchar(10) NOT NULL DEFAULT \'started\',
+        `created_at` int(11) NOT NULL,
+        `paid_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_plugin_order` (`order_id`),
+        KEY `idx_po_license` (`license_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     // E-mails typed on the sign-up form, so a half-finished sign-up can get one reminder.
     $db->query('CREATE TABLE IF NOT EXISTS `signup_leads` (
         `id` int(11) NOT NULL AUTO_INCREMENT,

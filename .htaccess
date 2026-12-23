@@ -14,6 +14,9 @@ DirectoryIndex index.php index.html
     # --- 1. Block private files and folders ---
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
     RewriteRule ^(includes|setup|logs|private)(/|$) - [F,L,NC]
+    # Plugins of a sold copy: only their assets/ folder may be opened by the browser.
+    RewriteRule ^plugins/(?![a-z0-9-]+/assets/) - [F,L,NC]
+    RewriteRule ^plugins/.*\.(php\d?|phtml|phar|json)$ - [F,L,NC]
     RewriteRule ^config(\.sample)?\.php$ - [F,L,NC]
     RewriteRule \.(sql|md|log|bak|old|ini|sh|bat|lock|dist|yml|yaml)$ - [F,L,NC]
 

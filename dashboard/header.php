@@ -221,6 +221,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['superadmin/payments', 'ri-bank-card-line', 'Payments & Plans'],
                                 ['superadmin/partners', 'ri-user-shared-line', 'Partner logins'],
                                 ['superadmin/licenses', 'ri-key-2-line', 'Sell dashboard'],
+                                ['superadmin/plugins', 'ri-plug-line', 'Plugins & updates'],
                                 ['superadmin/activity', 'ri-shield-check-line', 'Activity & Security'],
                                 ['superadmin/claude-help', 'ri-robot-2-line', 'Claude Help', (int) db_value("SELECT COUNT(*) FROM claude_help WHERE status IN ('open', 'working')")],
                             ],
@@ -263,6 +264,10 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['branding', 'ri-palette-line', 'Branding'],
                                 ['backup', 'ri-database-2-line', 'Backup'],
                             ];
+                            if (pb_is_owner()) {
+                                // Plugins page, then the pages of the plugins that are running.
+                                $pbMenuSections['Plugins'] = array_merge([['plugins', 'ri-store-2-line', 'Plugin store']], pb_plugin_menu());
+                            }
                             if (!pb_partner_enabled()) {
                                 $pbMenuSections['Workspace'] = array_values(array_filter($pbMenuSections['Workspace'], function ($i) { return $i[0] !== 'add-partner'; }));
                                 $pbMenuSections['Grow'] = array_values(array_filter($pbMenuSections['Grow'], function ($i) { return $i[0] !== 'team'; }));

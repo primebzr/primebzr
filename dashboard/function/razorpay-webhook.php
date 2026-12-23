@@ -22,6 +22,8 @@ $pay = $data['payload']['payment']['entity'] ?? [];
 $orderId = (string) ($pay['order_id'] ?? ($data['payload']['order']['entity']['id'] ?? ''));
 $paymentId = (string) ($pay['id'] ?? '');
 if (in_array($event, ['payment.captured', 'order.paid'], true) && $orderId !== '' && $paymentId !== '') {
-    razorpay_activate($orderId, $paymentId);
+    if (!razorpay_activate($orderId, $paymentId)) {
+        plugin_order_activate($orderId, $paymentId); // a plugin bought for a sold copy
+    }
 }
 echo json_encode(['ok' => true]);

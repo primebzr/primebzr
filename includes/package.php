@@ -98,9 +98,14 @@ function pb_package_wanted($rel, $partner)
 
 /**
  * Writes the ZIP for license row $lic to a temp file and returns its path ('' on failure).
+ * $mode 'update': the files of a dashboard update only (no installer, license, brand icons).
  */
-function pb_package_build(array $lic, &$error = '')
+function pb_package_build(array $lic, &$error = '', $mode = 'full', $version = '')
 {
+    $full = $mode !== 'update';
+    if ($version === '') {
+        $version = function_exists('pb_core_release') && pb_core_release() !== '' ? pb_core_release() : '0';
+    }
     if (!class_exists('ZipArchive')) {
         $error = 'The PHP zip extension is missing on this server.';
         return '';
@@ -125,11 +130,12 @@ function pb_package_build(array $lic, &$error = '')
     }
 
     // Install files.
-    foreach (['install.php', 'index.php', '404.php'] as $f) {
+    foreach ($full ? ['install.php', 'index.php', '404.php'] : ['index.php', '404.php'] as $f) {
         $zip->addFile(PB_ROOT . '/setup/package/' . $f, $f);
     }
+    $zip->addFromString('version.json', json_encode(['core' => $version]));
     // Windows files need CRLF line ends (cmd.exe misreads a .bat with LF only).
-    foreach (['setup.bat', 'README.txt'] as $f) {
+    foreach ($full ? ['setup.bat', 'README.txt'] : [] as $f) {
         $zip->addFromString($f, str_replace("\n", "\r\n", str_replace("\r\n", "\n", (string) file_get_contents(PB_ROOT . '/setup/package/' . $f))));
     }
     $zip->addFile(PB_ROOT . '/setup/package/local-url.php', 'setup/local-url.php');
@@ -144,7 +150,7 @@ function pb_package_build(array $lic, &$error = '')
     $zip->addFromString('setup/schema.sql', $schema);
 
     // License of this copy.
-    $zip->addFromString('license.json', json_encode([
+    $full && $zip->addFromString('license.json', json_encode([
         'key' => $lic['lic_key'],
         'buyer' => $lic['buyer_name'],
         'partner' => $partner,
@@ -156,6 +162,15 @@ function pb_package_build(array $lic, &$error = '')
     $ht = (string) file_get_contents(PB_ROOT . '/.htaccess');
     $ht = preg_replace('/\n    # --- 2\. One address.*?\[R=301,L\]\n/s', "\n", $ht);
     $zip->addFromString('.htaccess', $ht);
+    $zip->addFromString('offline.html', str_replace('PrimeBzr', 'Dashboard', (string) file_get_contents(PB_ROOT . '/offline.html')));
+    if (!$full) {
+        if (!$zip->close()) {
+            $error = 'Cannot finish the ZIP file.';
+            @unlink($tmp);
+            return '';
+        }
+        return $tmp;
+    }
     $zip->addFromString('robots.txt', "User-agent: *\nDisallow: /\n");
 
     // Neutral app name and icons (the owner sets their own on the Branding page).
@@ -175,7 +190,6 @@ function pb_package_build(array $lic, &$error = '')
         $zip->addFromString('assets/icons/' . $name, pb_png_icon($o[0], $o[1]));
     }
     $zip->addFromString('favicon.ico', pb_ico_icon());
-    $zip->addFromString('offline.html', str_replace('PrimeBzr', 'Dashboard', (string) file_get_contents(PB_ROOT . '/offline.html')));
 
     if (!$zip->close()) {
         $error = 'Cannot finish the ZIP file.';

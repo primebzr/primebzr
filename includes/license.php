@@ -68,7 +68,7 @@ function pb_license_is_local($host)
 function pb_license_call($key, $domain, $server = '')
 {
     $server = rtrim($server !== '' ? $server : (string) (pb_license_info()['server'] ?? 'https://primebzr.com'), '/');
-    $body = http_build_query(['key' => (string) $key, 'domain' => pb_license_host($domain), 'version' => PB_SCHEMA_VERSION]);
+    $body = http_build_query(['key' => (string) $key, 'domain' => pb_license_host($domain), 'version' => function_exists('pb_core_version') ? pb_core_version() : (defined('PB_SCHEMA_VERSION') ? PB_SCHEMA_VERSION : '0')]);
     $resp = false;
     if (function_exists('curl_init')) {
         $ch = curl_init($server . '/api/license.php');

@@ -1131,13 +1131,14 @@ require __DIR__ . '/twofa.php';
 require __DIR__ . '/pro.php';
 require __DIR__ . '/mails.php';
 require_once __DIR__ . '/license.php';
+require_once __DIR__ . '/plugins.php';
 
 /* ------------------------------------------------------------------ */
 /* Automatic update: after new files are uploaded, the first request  */
 /* applies database migrations and imports the built-in guides once.  */
 /* No SSH needed on shared hosting. Bump PB_SCHEMA_VERSION on change. */
 /* ------------------------------------------------------------------ */
-define('PB_SCHEMA_VERSION', '2026.12.23f');
+define('PB_SCHEMA_VERSION', '2026.12.23g');
 if (isset($conn) && $conn instanceof mysqli && setting('schema_version', '') !== PB_SCHEMA_VERSION) {
     try {
         $pbLock = (int) $conn->query("SELECT GET_LOCK('primebzr_migrate', 20)")->fetch_row()[0];
@@ -1182,6 +1183,7 @@ if (isset($conn) && $conn instanceof mysqli && current_user_id() > 0) {
 /* A sold copy (licensed edition) stops its dashboard when the license is not valid for this website. */
 if (isset($conn) && $conn instanceof mysqli) {
     pb_license_guard();
+    pb_plugins_boot();
 }
 
 /**

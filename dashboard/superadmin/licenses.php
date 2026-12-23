@@ -22,9 +22,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $key = pb_license_new_key();
         db_exec('INSERT INTO licenses (lic_key, buyer_name, buyer_email, buyer_phone, partner, notes, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', 'ssssisii',
             [$key, $name, $email, trim(input($_POST, 'buyer_phone', 40)), !empty($_POST['partner']) ? 1 : 0, trim(input($_POST, 'notes', 2000)), time(), current_user_id()]);
+        $newId = (int) $conn->insert_id;
         log_activity('license_created', $key . ' ' . $name);
         flash('success', 'License ' . $key . ' made for ' . $name . '. Download the ZIP and send it to the buyer.');
-        safe_redirect($self . '?open=' . (int) $conn->insert_id);
+        safe_redirect($self . '?open=' . $newId);
     }
     $lic = $id > 0 ? db_rows('SELECT * FROM licenses WHERE id = ?', 'i', [$id]) : [];
     if (!$lic) {
@@ -65,7 +66,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         db_exec('UPDATE licenses SET buyer_name = ?, buyer_email = ?, buyer_phone = ?, partner = ?, notes = ? WHERE id = ?', 'sssisi',
             [trim(input($_POST, 'buyer_name', 150)) ?: $lic['buyer_name'], trim(input($_POST, 'buyer_email', 190)), trim(input($_POST, 'buyer_phone', 40)), !empty($_POST['partner']) ? 1 : 0, trim(input($_POST, 'notes', 2000)), $id]);
         flash('success', 'Saved.');
+    } elseif ($act === 'grant') {
+        $pid = (int) ($_POST['plugin_id'] ?? 0);
+        $len = in_array($_POST['len'] ?? '', ['once', 'month', 'year'], true) ? $_POST['len'] : 'once';
+        $pl = db_rows('SELECT name FROM plugins WHERE id = ?', 'i', [$pid]);
+        if ($pl) {
+            $exp = pb_store_grant($id, $pid, $len);
+            log_activity('plugin_given', $pl[0]['name'] . ' to ' . $lic['lic_key']);
+            flash('success', $pl[0]['name'] . ' given to ' . $lic['buyer_name'] . ($exp ? ' until ' . fmt_date($exp) : ' for ever') . '. It shows on their Plugins page.');
+        }
+    } elseif ($act === 'revoke') {
+        db_exec('DELETE FROM plugin_grants WHERE license_id = ? AND plugin_id = ?', 'ii', [$id, (int) ($_POST['plugin_id'] ?? 0)]);
+        flash('success', 'Plugin taken back. That copy stops using it at its next check.');
     } elseif ($act === 'delete') {
+        db_exec('DELETE FROM plugin_grants WHERE license_id = ?', 'i', [$id]);
         db_exec('DELETE FROM licenses WHERE id = ?', 'i', [$id]);
         log_activity('license_deleted', $lic['lic_key'] . ' ' . $lic['buyer_name']);
         flash('success', 'License deleted. That copy stops at its next check.');
@@ -86,6 +100,14 @@ if ($st['q'] !== '') {
 $total = (int) db_value("SELECT COUNT(*) FROM licenses WHERE $where", $types, $params);
 $rows = db_rows("SELECT * FROM licenses WHERE $where ORDER BY id DESC LIMIT ? OFFSET ?", $types . 'ii', array_merge($params, [$st['per'], $st['offset']]));
 $open = (int) ($_GET['open'] ?? 0);
+$allPlugins = db_rows('SELECT id, name, price_type FROM plugins ORDER BY name');
+$ownedBy = [];
+if ($rows) {
+    $ids = implode(',', array_map(function ($r) { return (int) $r['id']; }, $rows));
+    foreach (db_rows("SELECT g.license_id, g.plugin_id, g.expires_at, p.name FROM plugin_grants g JOIN plugins p ON p.id = g.plugin_id WHERE g.license_id IN ($ids) ORDER BY p.name") as $g) {
+        $ownedBy[(int) $g['license_id']][] = $g;
+    }
+}
 include __DIR__ . '/../header.php';
 ?>
 <div class="page-content">
@@ -127,6 +149,12 @@ include __DIR__ . '/../header.php';
                                     <div class="text-muted"><?= $seen ? 'Last check ' . e(time_ago($seen)) . ($r['last_domain'] !== '' && $r['last_domain'] !== $r['domain'] ? ' from ' . e($r['last_domain']) : '') : 'Never checked' ?> · <?= (int) $r['downloads'] ?> download<?= (int) $r['downloads'] === 1 ? '' : 's' ?></div>
                                 </div>
                             </div>
+                            <div class="small mt-1"><i class="ri-plug-line text-muted"></i> <?= $r['last_version'] !== '' ? '<span class="text-muted">Version ' . e($r['last_version']) . ' ·</span> ' : '' ?>
+                                <?php if (empty($ownedBy[(int) $r['id']])): ?><span class="text-muted">No paid plugins</span><?php endif; ?>
+                                <?php foreach ($ownedBy[(int) $r['id']] ?? [] as $g): $gone = (int) $g['expires_at'] > 0 && (int) $g['expires_at'] < time(); ?>
+                                    <form method="post" class="d-inline"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="plugin_id" value="<?= (int) $g['plugin_id'] ?>"><span class="badge <?= $gone ? 'bg-danger-subtle text-danger' : 'bg-primary-subtle text-primary' ?>"><?= e($g['name']) ?> · <?= (int) $g['expires_at'] === 0 ? 'for ever' : ($gone ? 'ended ' : 'until ') . e(fmt_date((int) $g['expires_at'])) ?> <button class="btn btn-link p-0 text-reset" name="action" value="revoke" title="Take back" onclick="return confirm('Take this plugin back?');" style="font-size:inherit">×</button></span></form>
+                                <?php endforeach; ?>
+                            </div>
                             <?php if ((string) $r['notes'] !== ''): ?><div class="small mt-1 text-muted"><i class="ri-sticky-note-line"></i> <?= nl2br(e($r['notes'])) ?></div><?php endif; ?>
                             <div class="d-flex flex-wrap gap-2 mt-2">
                                 <form method="post"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><button class="btn btn-sm btn-primary" name="action" value="download"><i class="ri-download-2-line"></i> Download ZIP</button></form>
@@ -148,6 +176,7 @@ include __DIR__ . '/../header.php';
                                     <div class="col-12 d-flex flex-wrap align-items-center gap-3">
                                         <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" name="partner" value="1" id="lp<?= (int) $r['id'] ?>"<?= (int) $r['partner'] ? ' checked' : '' ?>><label class="form-check-label small" for="lp<?= (int) $r['id'] ?>">Partner panel (for the next ZIP download)</label></div>
                                         <button class="btn btn-sm btn-primary" name="action" value="save">Save</button>
+                                        <?php if ($allPlugins): ?><span class="d-inline-flex gap-1 align-items-center"><select name="plugin_id" class="form-select form-select-sm" style="width:auto"><?php foreach ($allPlugins as $ap): ?><option value="<?= (int) $ap['id'] ?>"><?= e($ap['name']) ?></option><?php endforeach; ?></select><select name="len" class="form-select form-select-sm" style="width:auto"><option value="once">for ever</option><option value="month">+1 month</option><option value="year">+1 year</option></select><button class="btn btn-sm btn-soft-primary text-nowrap" name="action" value="grant">Give plugin</button></span><?php endif; ?>
                                         <button class="btn btn-sm btn-link text-danger ms-auto" name="action" value="delete" onclick="return confirm('Delete this license? That copy stops at its next check.');">Delete license</button>
                                     </div>
                                 </form>
