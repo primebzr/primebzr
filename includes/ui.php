@@ -146,11 +146,12 @@ function leads_by_day_rows($days, array $rows)
 }
 
 /** Logo of the dashboard; with no logo uploaded (a fresh sold copy) the name as text, or its first letter when small. */
-function brand_logo_img($file, $small = false)
+function brand_logo_img($file, $small = false, $fit = true)
 {
     $file = basename((string) $file);
     if ($file !== '' && is_file(PB_ROOT . '/dashboard/storage/' . $file)) {
-        return '<img src="' . e(storage_url($file)) . '" alt="' . e(setting('site_name')) . '" style="max-width: 100%; max-height: 100%; object-fit: contain;">';
+        // $fit = false: the page CSS sizes it (phone top bar).
+        return '<img src="' . e(storage_url($file)) . '" alt="' . e(setting('site_name')) . '"' . ($fit ? ' style="max-width: 100%; max-height: 100%; object-fit: contain;"' : '') . '>';
     }
     $name = (string) setting('site_name');
     if ($small) {

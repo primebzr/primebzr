@@ -120,7 +120,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                             id="topnav-hamburger-icon">
                             <i class="ri-menu-2-line pb-burger-ico" aria-hidden="true"></i><span class="hamburger-icon d-none" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
                         </button>
-                        <a href="<?= e(base_url()) ?>/dashboard" class="pb-m-logo d-md-none" aria-label="Home"><?= brand_logo_img($hlogo) ?></a>
+                        <a href="<?= e(base_url()) ?>/dashboard" class="pb-m-logo d-md-none" aria-label="Home"><?= brand_logo_img($hlogo, false, false) ?></a>
                     </div>
 
                     <div class="d-flex align-items-center">
