@@ -127,5 +127,6 @@ $pbU = main_url();
         <script src="<?= e(base_url()) ?>/assets/js/pb-site.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-site.js') ?>"></script>
         <script src="<?= e(base_url()) ?>/assets/js/pb-loader.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-loader.js') ?>" data-icon="<?= e(main_url()) ?>/assets/icons/icon-192.png" data-name="<?= e(setting('site_name')) ?>"></script>
         <?= function_exists('pb_festival_html') ? pb_festival_html('site') : '' ?>
+        <script>/* Links and forms of this site open in the same tab (no pile of tabs); other sites still open in a new tab. Ctrl/Cmd/Shift-click still opens a new tab. */(function(){function same(u){try{return new URL(u,location.href).origin===location.origin;}catch(e){return false;}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[target=_blank]"):null;if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0||a.hasAttribute("download")||!same(a.href)){return;}a.removeAttribute("target");},true);document.addEventListener("submit",function(e){var f=e.target,b=e.submitter;if(b&&b.getAttribute("formtarget")==="_blank"&&same(b.formAction||f.action)){b.removeAttribute("formtarget");}if(f.getAttribute("target")==="_blank"&&same(f.action)){f.removeAttribute("target");}},true);})();</script>
     </body>
 </html>

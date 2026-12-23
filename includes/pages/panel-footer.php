@@ -215,6 +215,7 @@ document.addEventListener('pb:load', function () { document.documentElement.clas
 </script>
 <script src="<?= e(main_url()) ?>/dashboard/assets/js/pb-nav.js?v=<?= (int) @filemtime(PB_ROOT . '/dashboard/assets/js/pb-nav.js') ?>" data-root="<?= e(rtrim((string) parse_url(app_url(''), PHP_URL_PATH), '/')) ?>/"></script>
 <?= strpos((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/partner/') === false && function_exists('pb_festival_html') ? pb_festival_html('dash') : '' ?>
+<script>/* Links and forms of this site open in the same tab (no pile of tabs); other sites still open in a new tab. Ctrl/Cmd/Shift-click still opens a new tab. */(function(){function same(u){try{return new URL(u,location.href).origin===location.origin;}catch(e){return false;}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[target=_blank]"):null;if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0||a.hasAttribute("download")||!same(a.href)){return;}a.removeAttribute("target");},true);document.addEventListener("submit",function(e){var f=e.target,b=e.submitter;if(b&&b.getAttribute("formtarget")==="_blank"&&same(b.formAction||f.action)){b.removeAttribute("formtarget");}if(f.getAttribute("target")==="_blank"&&same(f.action)){f.removeAttribute("target");}},true);})();</script>
 </body>
 
 </html>
