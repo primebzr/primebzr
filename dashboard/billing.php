@@ -105,6 +105,7 @@ include __DIR__ . '/header.php';
 
             <!-- Plans -->
             <div class="col-xl-8" id="plans">
+                <?= pb_festival_offer_banner_html() ?>
                 <?php if ($proSaves > 0 && $plan !== 'pro'): ?>
                     <div class="pb-bill-save"><i class="ri-price-tag-3-line"></i> <div><b>Pro for a year costs less than 12 months of Basic.</b> You save <?= e($money($proSaves)) ?> and get everything unlimited.</div></div>
                 <?php endif; ?>

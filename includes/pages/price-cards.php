@@ -23,6 +23,7 @@ $plans = [
     'pro' => ['Pro', 'For agencies at full speed', 'per year', true],
 ];
 ?>
+            <?= function_exists('pb_festival_offer_banner_html') ? pb_festival_offer_banner_html() : '' ?>
             <div class="row g-4 justify-content-center">
                 <?php foreach ($plans as $key => $p): $l = $limits[$key]; ?>
                 <div class="col-lg-4 col-md-6">
