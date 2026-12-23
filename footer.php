@@ -126,5 +126,6 @@ $pbU = main_url();
         <script src="<?= e(base_url()) ?>/assets/libs/bootstrap/js/bootstrap.min.js"></script>
         <script src="<?= e(base_url()) ?>/assets/js/pb-site.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-site.js') ?>"></script>
         <script src="<?= e(base_url()) ?>/assets/js/pb-loader.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/pb-loader.js') ?>" data-icon="<?= e(main_url()) ?>/assets/icons/icon-192.png" data-name="<?= e(setting('site_name')) ?>"></script>
+        <?= function_exists('pb_festival_html') ? pb_festival_html('site') : '' ?>
     </body>
 </html>

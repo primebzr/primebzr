@@ -30,7 +30,7 @@ $plans = [
                         <?php if ($p[3]): $save = $prices['basic'] > 0 ? (int) round(100 - $prices['pro'] * 100 / ($prices['basic'] * 12)) : 0; ?><span class="badge-pop">Best value<?= $save >= 5 ? ' · save ' . $save . '%' : '' ?></span><?php endif; ?>
                         <h2 class="h4 fw-bold mb-1"><?= e($p[0]) ?></h2>
                         <div class="text-muted mb-3"><?= e($p[1]) ?></div>
-                        <div class="amount"><?= e(fmt_money($prices[$key], $cur)) ?></div>
+                        <div class="amount"><?= pb_festival_old_price_html($key, $cur) ?><?= e(fmt_money($prices[$key], $cur)) ?></div>
                         <div class="per"><?= e($p[2]) ?></div>
                         <ul>
                             <li><i class="las la-check"></i><?= e($fmt($l['projects'], 'projects')) ?></li>

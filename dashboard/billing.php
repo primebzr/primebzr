@@ -116,7 +116,7 @@ include __DIR__ . '/header.php';
                                 <div class="card-body p-4 d-flex flex-column">
                                     <h5 class="mb-1"><?= e($name) ?></h5>
                                     <div class="small text-muted mb-3"><?= e($tagline[$key]) ?></div>
-                                    <div class="mb-1"><span class="h2 mb-0"><?= e(fmt_money($prices[$key], $cur)) ?></span> <span class="text-muted"><?= $period[$key] ?></span></div>
+                                    <div class="mb-1"><span class="h2 mb-0"><?= pb_festival_old_price_html($key, $cur) ?><?= e(fmt_money($prices[$key], $cur)) ?></span> <span class="text-muted"><?= $period[$key] ?></span></div>
                                     <div class="small text-muted mb-3"><?= $key === 'free' ? 'No card, no time limit' : e('≈ ' . $money($yearCost[$key] / 365) . ' a day' . ($key === 'pro' ? ' · ' . $money($yearCost['pro'] / 12) . ' a month' : '')) ?></div>
                                     <ul class="list-unstyled small mb-4 pb-plan-list">
                                         <?php foreach ($features as $f => $fi): ?>

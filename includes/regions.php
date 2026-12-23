@@ -327,8 +327,15 @@ function pricing_currency_fix_script($cur)
         . 'if(c!==' . json_encode((string) $cur) . '&&!/(^|; )pb_cur=/.test(document.cookie)){document.cookie="pb_cur="+c+"; path=/; max-age=31536000; samesite=lax";location.reload();}}catch(e){}})();</script>';
 }
 
-/** Price of a plan in a sale currency (whole units). */
+/** Price of a plan in a sale currency (whole units), after a running festival offer. */
 function plan_price($plan, $currency)
+{
+    $p = plan_price_full($plan, $currency);
+    return function_exists('pb_festival_price') ? pb_festival_price($p) : $p;
+}
+
+/** Normal price of a plan in a sale currency (whole units), without any offer. */
+function plan_price_full($plan, $currency)
 {
     $currency = strtoupper((string) $currency);
     if ($plan === 'free') {

@@ -1,0 +1,103 @@
+<?php
+/* Super Admin: festival look on the website and dashboard, and festival offers on plan prices. */
+require __DIR__ . '/../db.php';
+require_admin();
+$self = main_url() . '/dashboard/superadmin/festivals';
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $f = [];
+    foreach (array_keys(mail_festivals()) as $slug) {
+        $row = (array) ($_POST['f'][$slug] ?? []);
+        $f[$slug] = [
+            'b' => max(0, min(15, (int) ($row['b'] ?? 1))),
+            'a' => max(0, min(15, (int) ($row['a'] ?? 1))),
+            'pct' => max(0, min(90, (int) ($row['pct'] ?? 0))),
+            'txt' => trim(mb_substr((string) ($row['txt'] ?? ''), 0, 80)),
+        ];
+    }
+    setting_save('festival_cfg', json_encode(['on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
+    // Dates of the festivals that move every year (shared with the festival mail).
+    $dates = mail_festival_saved();
+    foreach ((array) ($_POST['date'] ?? []) as $slug => $d) {
+        if (isset(mail_festivals()[$slug]) && mail_festivals()[$slug][1] === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)) {
+            $dates[$slug] = (string) $d;
+        }
+    }
+    setting_save('festival_dates', json_encode($dates));
+    log_activity('festival_settings');
+    flash('success', 'Festival settings saved.');
+    safe_redirect($self);
+}
+
+$cfg = pb_festival_cfg();
+$now = pb_festival_current(false);
+$themes = pb_festival_themes();
+$rows = [];
+foreach (mail_festivals() as $slug => $fv) {
+    $w = pb_festival_window($slug, $cfg);
+    $rows[] = ['slug' => $slug, 'f' => $fv, 'w' => $w, 'date' => $fv[1] === '' ? (string) (mail_festival_saved()[$slug] ?? '') : ($w ? $w['date'] : '')];
+}
+usort($rows, function ($a, $b) {
+    return strcmp($a['w'] ? $a['w']['from'] : '9999', $b['w'] ? $b['w']['from'] : '9999');
+});
+$today = date('Y-m-d');
+include __DIR__ . '/../header.php';
+?>
+<div class="page-content">
+    <div class="container-fluid">
+        <?php ui_title('Festivals & offers', 'Around each festival the website and the dashboard get a small greeting card, a festive line and a few falling decorations. Add an offer and plan prices really drop for those days.'); ?>
+        <form method="post">
+            <div class="card"><div class="card-body d-flex flex-wrap gap-3 align-items-center">
+                <div class="form-check form-switch mb-0 fs-15"><input class="form-check-input" type="checkbox" role="switch" name="on" value="1" id="festOn"<?= $cfg['on'] ? ' checked' : '' ?>><label class="form-check-label fw-semibold" for="festOn">Decorate the website and dashboard on festivals</label></div>
+                <div class="ms-md-auto small">
+                    <?php if ($now): ?><span class="badge bg-success-subtle text-success fs-12"><i class="ri-gift-line"></i> Now: <?= e($now['name']) ?> till <?= e(date('j M', strtotime($now['to']))) ?><?= $now['pct'] ? ' · ' . (int) $now['pct'] . '% off' : '' ?></span>
+                    <?php else: ?><span class="text-muted">No festival running today.</span><?php endif; ?>
+                </div>
+            </div></div>
+            <div class="card"><div class="card-body">
+                <div class="table-responsive">
+                    <style>@media(max-width:767.98px){.pb-fest-tbl thead{display:none}.pb-fest-tbl,.pb-fest-tbl tbody{display:block}.pb-fest-tbl tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border:1px solid var(--vz-border-color,#e9ebec);border-radius:8px;padding:10px;margin-bottom:10px}.pb-fest-tbl td{display:block;border:0;padding:0;background:none!important}.pb-fest-tbl td.w{grid-column:1/-1}.pb-fest-tbl td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:#878a99;margin-bottom:2px}}</style>
+                    <table class="table align-middle mb-0 pb-fest-tbl">
+                        <thead><tr class="small text-muted"><th>Festival</th><th>Date</th><th>Shows</th><th style="width:90px">Days before</th><th style="width:90px">Days after</th><th style="width:100px">Offer % off</th><th>Offer note <span class="fw-normal">(optional)</span></th><th></th></tr></thead>
+                        <tbody>
+                        <?php foreach ($rows as $r):
+                            $slug = $r['slug'];
+                            $c = $cfg['f'][$slug];
+                            $w = $r['w'];
+                            $running = $w && $w['from'] <= $today && $today <= $w['to'];
+                            $th = $themes[$slug] ?? ['#6b7280', '#9ca3af']; ?>
+                            <tr<?= $running ? ' class="table-success"' : '' ?>>
+                                <td class="text-nowrap w"><span class="d-inline-block rounded-circle me-1 align-middle" style="width:12px;height:12px;background:linear-gradient(135deg,<?= e($th[0]) ?>,<?= e($th[1]) ?>)"></span><b><?= e($r['f'][0]) ?></b><?= $running ? ' <span class="badge bg-success">Now</span>' : '' ?></td>
+                                <td class="w" data-l="Date"><?php if ($r['f'][1] !== ''): ?><span class="text-nowrap"><?= e($w ? date('d M Y', strtotime($w['date'])) : '') ?></span>
+                                    <?php else: ?><input type="date" name="date[<?= e($slug) ?>]" value="<?= e($r['date']) ?>" class="form-control form-control-sm<?= !$w ? ' is-invalid' : '' ?>" style="min-width:min(140px,100%)" title="<?= !$w ? 'This date has passed: set next year\'s date' : 'Date changes every year' ?>"><?php endif; ?></td>
+                                <td class="small text-nowrap w" data-l="Shows"><?= $w ? e(date('j M', strtotime($w['from'])) . ' – ' . date('j M Y', strtotime($w['to']))) : '<span class="text-danger">set the date</span>' ?></td>
+                                <td data-l="Days before"><input type="number" name="f[<?= e($slug) ?>][b]" min="0" max="15" value="<?= (int) $c['b'] ?>" class="form-control form-control-sm"></td>
+                                <td data-l="Days after"><input type="number" name="f[<?= e($slug) ?>][a]" min="0" max="15" value="<?= (int) $c['a'] ?>" class="form-control form-control-sm"></td>
+                                <td data-l="Offer % off"><input type="number" name="f[<?= e($slug) ?>][pct]" min="0" max="90" value="<?= (int) $c['pct'] ?>" class="form-control form-control-sm" placeholder="0"></td>
+                                <td class="w" data-l="Offer note"><input type="text" name="f[<?= e($slug) ?>][txt]" maxlength="80" value="<?= e($c['txt']) ?>" class="form-control form-control-sm" placeholder="e.g. Diwali offer: 20% off all plans" style="min-width:min(200px,100%)"></td>
+                                <td class="text-nowrap w">
+                                    <a class="btn btn-sm btn-soft-secondary" href="<?= e(main_url()) ?>/?fest_preview=<?= e($slug) ?>" target="_blank" rel="noopener" data-no-pjax title="See it on the website"><i class="ri-global-line"></i></a>
+                                    <a class="btn btn-sm btn-soft-secondary" href="<?= e(main_url()) ?>/dashboard/superadmin/festivals?fest_preview=<?= e($slug) ?>" data-no-pjax title="See it on the dashboard"><i class="ri-dashboard-line"></i></a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+                    <button class="btn btn-primary"><i class="ri-save-line"></i> Save</button>
+                    <span class="small text-muted">Preview buttons show only the look (only you see it); prices change only on the real days.</span>
+                </div>
+            </div></div>
+        </form>
+        <div class="card"><div class="card-body small">
+            <h5 class="fs-15"><i class="ri-information-line text-primary"></i> How it works</h5>
+            <ul class="mb-0">
+                <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. A visitor who closes the card does not see it again for that festival; the falling decorations run once per visit, a few seconds only.</li>
+                <li><b>Offer % off:</b> 0 = no offer, only the greeting. With a number, Basic and Pro prices on the website, the pay window and Billing drop by that % for the days shown, with the old price struck through. The card says "<i>20% off all plans till 1 Nov</i>" unless you write your own note.</li>
+                <li><b>Dates:</b> New Year, Republic Day, Independence Day and Christmas are fixed. Holi, Eid, Raksha Bandhan, Ganesh Chaturthi, Dussehra and Diwali move every year: set them once a year (red = date has passed). The festival mail uses the same dates.</li>
+            </ul>
+        </div></div>
+    </div>
+</div>
+<?php include __DIR__ . '/../footer.php'; ?>

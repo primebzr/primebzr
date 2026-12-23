@@ -1132,6 +1132,7 @@ require __DIR__ . '/pro.php';
 require __DIR__ . '/mails.php';
 require_once __DIR__ . '/license.php';
 require_once __DIR__ . '/plugins.php';
+require_once __DIR__ . '/festival.php';
 
 /* ------------------------------------------------------------------ */
 /* Automatic update: after new files are uploaded, the first request  */

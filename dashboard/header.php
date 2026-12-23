@@ -229,6 +229,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                             'Website' => [
                                 ['superadmin/settings', 'ri-settings-4-line', 'Site Settings'],
                                 ['add-blogs', 'ri-article-line', 'Blogs & SEO'],
+                                ['superadmin/festivals', 'ri-gift-line', 'Festivals & offers'],
                             ],
                         ];
                     } else {

@@ -214,6 +214,7 @@ document.addEventListener('pb:load', function (e) { pbShowFlash(e.detail.root); 
 document.addEventListener('pb:load', function () { document.documentElement.classList.remove('pb-sel-lock'); if (window.innerWidth < 768) { document.body.classList.remove('vertical-sidebar-enable'); } });
 </script>
 <script src="<?= e(main_url()) ?>/dashboard/assets/js/pb-nav.js?v=<?= (int) @filemtime(PB_ROOT . '/dashboard/assets/js/pb-nav.js') ?>" data-root="<?= e(rtrim((string) parse_url(app_url(''), PHP_URL_PATH), '/')) ?>/"></script>
+<?= strpos((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/partner/') === false && function_exists('pb_festival_html') ? pb_festival_html('dash') : '' ?>
 </body>
 
 </html>
