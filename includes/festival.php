@@ -702,5 +702,20 @@ function pb_festival_html($where = 'site')
         . 'n.style.left=(Math.random()*100)+"%";n.style.fontSize=(it[j]==="•"?(8+Math.random()*6):(8+Math.random()*6))+"px";n.style.opacity=(.45+Math.random()*.35).toFixed(2);'
         . 'n.style.animationDuration=(4+Math.random()*4)+"s";n.style.animationDelay=(-Math.random()*8)+"s";box.appendChild(n);}'
         . 'bar.appendChild(box);window.addEventListener("resize",function(){if(box){box.style.setProperty("--bh",(bar.offsetHeight+22)+"px");}});})();</script>';
+    if ($f['preview']) {
+        // Same address without ?fest_preview= : leaving the preview.
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        $path = (string) strtok($uri, '?');
+        $q = [];
+        parse_str((string) parse_url($uri, PHP_URL_QUERY), $q);
+        unset($q['fest_preview']);
+        $exit = $path . ($q ? '?' . http_build_query($q) : '');
+        $h .= '<style>.pb-pv-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 20px);padding:8px 8px 8px 16px;border-radius:999px;background:#0f172a;color:#fff;font:600 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}'
+            . '.pb-pv-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb-pv-bar small{display:block;font-weight:400;opacity:.75;font-size:12px}'
+            . '.pb-pv-bar a{flex:none;background:#fff;color:#0f172a!important;text-decoration:none!important;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}.pb-pv-bar a:hover{background:#e2e8f0}'
+            . '@media(max-width:991px){.pb-pv-bar{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}@media print{.pb-pv-bar{display:none}}</style>'
+            . '<div class="pb-pv-bar" role="status"><span>👀 Preview: ' . e($f['name']) . '<small>Only you see this</small></span>'
+            . '<a href="' . e($exit) . '" data-no-pjax>✕ Exit preview</a></div>';
+    }
     return $h;
 }
