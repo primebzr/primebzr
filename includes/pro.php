@@ -97,6 +97,7 @@ function acct_pref_defaults()
         'webhook_secret' => '',
         'webhook_created' => '1',     // send lead.created
         'webhook_result' => '1',      // send lead.result
+        'sa_seen_security' => '0',    // Super Admin: last time Activity & Security was opened (menu number)
     ];
 }
 

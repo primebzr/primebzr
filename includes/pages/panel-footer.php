@@ -15,7 +15,7 @@ if ($pbPlatform) {
     $pbNav = [
         ['superadmin/', 'ri-dashboard-3-line', 'Overview', true],
         ['superadmin/users', 'ri-team-line', 'Customers', true],
-        ['superadmin/payments', 'ri-bank-card-line', 'Payments', true, (int) db_value('SELECT COUNT(*) FROM payments WHERE status = 0')],
+        ['superadmin/payments', 'ri-bank-card-line', 'Payments', true, sa_attention_counts()['payments']],
         ['superadmin/support', 'ri-customer-service-2-line', 'Support', true, support_open_count()],
     ];
 } else {
@@ -32,7 +32,12 @@ if ($pbPlatform) {
         $badge = (int) ($n[4] ?? 0); ?>
         <a href="<?= e($href) ?>" class="<?= $on ? 'active' : '' ?>"<?= $on ? ' aria-current="page"' : '' ?>><i class="<?= $n[1] ?>"></i><span><?= e($n[2]) ?></span><?= $badge ? '<b class="pb-bn-badge">' . ($badge > 99 ? '99+' : $badge) . '</b>' : '' ?></a>
     <?php endforeach; ?>
-    <a href="#" onclick="document.getElementById('topnav-hamburger-icon').click();return false;"><i class="ri-apps-2-line"></i><span>More</span></a>
+    <?php $pbMore = 0;
+    if ($pbPlatform) {
+        $pbAc = sa_attention_counts();
+        $pbMore = $pbAc['enquiries'] + $pbAc['mails'] + $pbAc['security'] + $pbAc['claude'];
+    } ?>
+    <a href="#" onclick="document.getElementById('topnav-hamburger-icon').click();return false;"><i class="ri-apps-2-line"></i><span>More</span><?= $pbMore ? '<b class="pb-bn-badge">' . ($pbMore > 99 ? '99+' : $pbMore) . '</b>' : '' ?></a>
 </nav>
 <script>(function () { var n = document.querySelector('.pb-bottom-nav'); document.body.classList.add('pb-has-bottom-nav'); function m() { document.documentElement.style.setProperty('--pb-bn-h', (n ? n.offsetHeight : 0) + 'px'); } m(); window.addEventListener('resize', m); })();</script>
 <?php

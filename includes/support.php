@@ -17,6 +17,34 @@ function support_status_meta()
     return ['open' => ['Waiting for reply', 'warning'], 'answered' => ['Answered', 'success'], 'closed' => ['Closed', 'secondary']];
 }
 
+/**
+ * Everything waiting for the Super Admin, for the menu numbers:
+ * payments to approve, new website enquiries, mails that failed this week,
+ * security alerts since the Activity page was last opened, and open Claude Help queries.
+ */
+function sa_attention_counts()
+{
+    static $c = null;
+    if ($c !== null) {
+        return $c;
+    }
+    $c = ['payments' => 0, 'enquiries' => 0, 'mails' => 0, 'security' => 0, 'claude' => 0];
+    $q = function ($sql, $types = '', array $args = []) {
+        try {
+            return (int) db_value($sql, $types, $args);
+        } catch (Throwable $e) {
+            return 0;
+        }
+    };
+    $c['payments'] = $q('SELECT COUNT(*) FROM payments WHERE status = 0');
+    $c['enquiries'] = $q("SELECT COUNT(*) FROM website_enquiries WHERE status = 'new'");
+    $c['mails'] = $q("SELECT COUNT(*) FROM mail_log WHERE status = 'failed' AND created_at >= ?", 'i', [time() - 7 * 86400]);
+    $seen = function_exists('acct_pref') ? (int) acct_pref(current_user_id(), 'sa_seen_security') : 0;
+    $c['security'] = $q("SELECT COUNT(*) FROM activity_log WHERE action = 'security_alert' AND created_at > ?", 'i', [max($seen, time() - 7 * 86400)]);
+    $c['claude'] = $q("SELECT COUNT(*) FROM claude_help WHERE status IN ('open', 'working')");
+    return $c;
+}
+
 /** Open tickets waiting for the Super Admin (for the menu badge). */
 function support_open_count()
 {
