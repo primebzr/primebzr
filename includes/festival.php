@@ -90,13 +90,25 @@ function pb_festival_themes()
 function pb_festival_default_days($slug)
 {
     $d = [
-        'diwali' => [4, 1], 'christmas' => [3, 1], 'new_year' => [1, 1], 'holi' => [2, 1], 'eid' => [1, 2], 'navratri' => [0, 8],
-        'valentine' => [1, 0], 'womens_day' => [0, 0], 'mothers_day' => [0, 0], 'fathers_day' => [0, 0], 'friendship' => [0, 0],
-        'teachers' => [0, 0], 'gandhi' => [0, 0], 'childrens' => [0, 0], 'lohri' => [0, 0], 'sankranti' => [0, 1],
-        'easter' => [1, 1], 'halloween' => [1, 0], 'phool_dei' => [0, 0], 'egas' => [0, 0], 'baisakhi' => [0, 0],
-        'shivratri' => [0, 0], 'ram_navami' => [0, 0], 'buddha' => [0, 0], 'janmashtami' => [1, 0], 'karwa_chauth' => [0, 0], 'bhai_dooj' => [0, 0], 'harela' => [0, 1],
+        'diwali' => [4, 2], 'christmas' => [3, 1], 'new_year' => [2, 1], 'holi' => [3, 1], 'eid' => [2, 2], 'navratri' => [0, 6],
+        'dussehra' => [2, 1], 'independence' => [2, 1], 'republic' => [2, 1], 'raksha' => [2, 1],
+        'valentine' => [2, 0], 'sankranti' => [1, 1], 'halloween' => [2, 0], 'janmashtami' => [1, 1], 'harela' => [1, 1],
     ];
     return $d[$slug] ?? [1, 1];
+}
+
+/** Every day runs at least 3 and at most 7 days in all (days before + the day + days after). */
+function pb_festival_fit_days($b, $a)
+{
+    $b = max(0, min(6, (int) $b));
+    $a = max(0, min(6, (int) $a));
+    while ($b + $a + 1 < 3) {
+        if ($b <= $a) { $b++; } else { $a++; }
+    }
+    while ($b + $a + 1 > 7) {
+        if ($b >= $a) { $b--; } else { $a--; }
+    }
+    return [$b, $a];
 }
 
 /** Offer % used until the Super Admin saves their own: bigger festivals get more. */
@@ -122,9 +134,11 @@ function pb_festival_cfg()
     foreach (array_keys(pb_festival_list()) as $slug) {
         $s = isset($c['f'][$slug]) && is_array($c['f'][$slug]) ? $c['f'][$slug] : [];
         list($b, $a) = pb_festival_default_days($slug);
+        // Settings saved before the 3-7 day rule (v < 3) take the new default days.
+        list($b, $a) = (int) ($c['v'] ?? 0) >= 3 ? pb_festival_fit_days($s['b'] ?? $b, $s['a'] ?? $a) : pb_festival_fit_days($b, $a);
         $out['f'][$slug] = [
-            'b' => max(0, min(15, (int) ($s['b'] ?? $b))),
-            'a' => max(0, min(15, (int) ($s['a'] ?? $a))),
+            'b' => $b,
+            'a' => $a,
             'pct' => max(0, min(90, (int) (!isset($s['pct']) || ($old && (int) $s['pct'] === 0) ? pb_festival_default_pct($slug) : $s['pct']))),
             'txt' => mb_substr((string) ($s['txt'] ?? ''), 0, 80),
             'pic' => preg_match('/^[A-Za-z0-9_\-.]+$/', (string) ($s['pic'] ?? '')) ? (string) $s['pic'] : '',
@@ -272,6 +286,33 @@ function pb_festival_old_price_html($plan, $cur)
     return $full > 0 ? '<s class="pb-fest-old" style="opacity:.55;font-size:.6em;font-weight:500;margin-right:6px">' . e(fmt_money($full, $cur)) . '</s>' : '';
 }
 
+/** The day's own emoji (the first of its decorations that is not a plain dot or snowflake). */
+function pb_festival_emoji(array $f)
+{
+    foreach ($f['theme'][2] as $it) {
+        if ($it !== '●' && $it !== '❄' && $it !== '•') {
+            return $it;
+        }
+    }
+    return $f['slug'] === 'christmas' ? '🎄' : '✨';
+}
+
+/** Under a plan price while an offer runs: '% OFF' tag on the card ($tag) and 'Christmas price · you save X'. */
+function pb_festival_save_html($plan, $cur, $tag = true)
+{
+    $f = pb_festival_current(false);
+    if (!$f || $f['pct'] <= 0 || $plan === 'free') {
+        return '';
+    }
+    $save = plan_price_full($plan, $cur) - plan_price($plan, $cur);
+    if ($save <= 0) {
+        return '';
+    }
+    $bg = 'linear-gradient(135deg,' . e($f['theme'][0]) . ',' . e($f['theme'][1]) . ')';
+    return ($tag ? '<span class="pb-fest-tag" style="position:absolute;top:16px;right:16px;z-index:2;background:' . $bg . ';color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.15);white-space:nowrap">' . pb_festival_emoji($f) . ' ' . (int) $f['pct'] . '% OFF</span>' : '')
+        . '<div class="pb-fest-save" style="display:inline-block;margin:6px 0 4px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:' . $bg . '">' . e($f['name'] . ' price · you save ' . fmt_money($save, $cur) . ' · till ' . date('j M', strtotime($f['to']))) . '</div>';
+}
+
 /** Offer note used when none is saved; {pct} and {till} fill themselves. */
 function pb_festival_default_note($slug)
 {
@@ -313,6 +354,13 @@ function pb_festival_picture_url($slug, array $cfg = null)
     return is_file($own) ? main_url() . '/assets/img/festivals/' . $slug . '.webp?v=' . (int) filemtime($own) : '';
 }
 
+/** URL of one of a day's decoration pictures (assets/img/festivals/{slug}-{name}.webp), '' when there is none. */
+function pb_festival_art($slug, $name)
+{
+    $file = PB_ROOT . '/assets/img/festivals/' . $slug . '-' . $name . '.webp';
+    return is_file($file) ? main_url() . '/assets/img/festivals/' . $slug . '-' . $name . '.webp?v=' . (int) filemtime($file) : '';
+}
+
 /** Emoji that move in the top bar when the day has no picture. */
 function pb_festival_ride($slug)
 {
@@ -336,7 +384,8 @@ function pb_festival_offer_banner_html()
     $note = str_replace(['{pct}', '{till}'], [(string) $f['pct'], date('j M', strtotime($f['to']))], $note);
     return '<div class="pb-offer-strip" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px 16px;border-radius:14px;color:#fff;'
         . 'background:linear-gradient(135deg,' . e($f['theme'][0]) . ',' . e($f['theme'][1]) . ');box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:600">'
-        . '<span style="font-size:24px;line-height:1">🎁</span><span style="flex:1;min-width:200px">' . e($note) . '<span style="display:block;font-size:13px;opacity:.95">⏳ Hurry, ends in <b data-pb-end="' . (strtotime($f['to'] . ' 23:59:59') * 1000) . '" style="font-variant-numeric:tabular-nums"></b></span></span>'
+        . (($wr = pb_festival_art($f['slug'], 'wreath')) !== '' ? '<img src="' . e($wr) . '" alt="" width="52" height="46" style="width:52px;height:auto;margin:-8px 0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))">' : '<span style="font-size:24px;line-height:1">🎁</span>')
+        . '<span style="flex:1;min-width:200px">' . e($note) . '<span style="display:block;font-size:13px;opacity:.95">⏳ Hurry, ends in <b data-pb-end="' . (strtotime($f['to'] . ' 23:59:59') * 1000) . '" style="font-variant-numeric:tabular-nums"></b></span></span>'
         . '<span style="background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600">Prices below already include it</span></div>';
 }
 
@@ -398,6 +447,12 @@ function pb_festival_html($where = 'site')
     $key = $f['slug'] . '-' . $f['to'] . ($f['preview'] ? '-p' : '');
     $vars = '--f1:' . e($c1) . ';--f2:' . e($c2);
     $pic = pb_festival_picture_url($f['slug']);
+    $cfgNow = pb_festival_cfg();
+    $ban = (string) ($cfgNow['f'][$f['slug']]['pic'] ?? '') === '' ? pb_festival_art($f['slug'], 'banner') : '';
+    $art = [];
+    foreach (['garland', 'tree', 'reindeer', 'snowman', 'stocking'] as $an) {
+        $art[$an] = pb_festival_art($f['slug'], $an);
+    }
     $ride = $pic === '' ? pb_festival_ride($f['slug']) : '';
     $snow = $f['slug'] === 'christmas';
     $endMs = strtotime($f['to'] . ' 23:59:59') * 1000;
@@ -447,19 +502,30 @@ function pb_festival_html($where = 'site')
         . '.pb-orn-i i{position:absolute;left:50%;top:100%;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--c) 32%,var(--c) 60%,rgba(0,0,0,.35) 100%);box-shadow:0 5px 12px rgba(0,0,0,.16)}'
         . '.pb-orn-i i:before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:6px;margin-left:-4px;background:#d4a017;border-radius:2px}.pb-orn-i b{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:var(--s);line-height:1;font-weight:400}'
         . '@keyframes pbSwing{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}'
+        . '.pb-fpop-top img.pb-fpop-ban{width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:5/2;object-fit:cover;margin:-22px -20px 12px;filter:none;animation:none}'
+        . '.pb-fband.has-gar{margin-top:64px;padding-top:76px}.pb-fband-gar{position:absolute;left:50%;top:-58px;width:min(520px,94%);transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}'
+        . '.pb-fband-st{position:absolute;bottom:0;height:118px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}.pb-orn img{position:absolute;bottom:6px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}'
+        . '.pb-celeb-w{position:relative;z-index:2;margin:0 0 18px}.pb-celeb{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 8px 7px 12px;border-radius:999px;background:#fff;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,var(--f1),var(--f2),#facc15);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 8px 24px rgba(15,27,61,.1);font-size:14px;color:#111827;line-height:1.3}'
+        . '.pb-celeb-e{font-size:20px;line-height:1;animation:pbSantaBob 1.1s ease-in-out infinite alternate}.pb-celeb-o{color:var(--f1);font-weight:800}.pb-celeb-cd{font-size:12.5px;color:#6b7280;font-variant-numeric:tabular-nums}.pb-celeb-cd b{color:#b91c1c}'
+        . '.pb-celeb a{background:linear-gradient(135deg,var(--f1),var(--f2));color:#fff!important;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;text-decoration:none!important;white-space:nowrap}'
+        . '@media(max-width:575px){.pb-celeb{border-radius:16px;font-size:13px;padding:8px 10px}.pb-celeb-cd{width:100%}}'
         . '.pb-eb-e{display:inline-block;margin-right:7px;letter-spacing:0;animation:pbSantaBob 1.1s ease-in-out infinite alternate}'
         . '.pb-fest-on .pb-card{background-image:linear-gradient(90deg,var(--f1),var(--f2));background-size:100% 3px;background-repeat:no-repeat;background-position:top}'
-        . '.pb-fband{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--f1),var(--f2));color:#fff;padding:24px 0}.pb-fband:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.14) 0 2px,transparent 3px);background-size:90px 70px;pointer-events:none}'
+        . '.pb-fband{position:relative;background:linear-gradient(135deg,var(--f1),var(--f2));color:#fff;padding:24px 0}.pb-fband:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.14) 0 2px,transparent 3px);background-size:90px 70px;pointer-events:none}'
         . '.pb-fband-in{position:relative;display:flex;align-items:center;justify-content:center;gap:14px 20px;flex-wrap:wrap}.pb-fband-e{font-size:42px;line-height:1}.pb-fband-t b{display:block;font-size:20px;font-weight:800}.pb-fband-t span{font-size:14px;opacity:.95}'
         . '.pb-fband-cd{background:rgba(255,255,255,.2);border-radius:20px;padding:6px 13px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}'
         . '.pb-fband-b{display:inline-block;background:#fff;color:#111827!important;font-weight:800;border-radius:30px;padding:10px 22px;text-decoration:none!important;box-shadow:0 8px 20px rgba(0,0,0,.18);white-space:nowrap}'
-        . '@media(max-width:767px){.pb-fband-in{flex-direction:column;text-align:center;gap:10px}.pb-fband-t b{font-size:18px}}'
-        . '@media(prefers-reduced-motion:reduce){.pb-orn-i,.pb-eb-e{animation:none!important}}'
-        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-ladi,.pb-santa,.pb-fpop,.pb-hat,.pb-orn,.pb-fband,.pb-eb-e{display:none}}'
+        . '@media(max-width:767px){.pb-fband-in{flex-direction:column;text-align:center;gap:10px}.pb-fband-t b{font-size:18px}.pb-fband.has-gar{margin-top:44px;padding-top:54px}.pb-fband-gar{top:-40px}}'
+        . '@media(prefers-reduced-motion:reduce){.pb-orn-i,.pb-eb-e,.pb-celeb-e{animation:none!important}}'
+        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-ladi,.pb-santa,.pb-fpop,.pb-hat,.pb-orn,.pb-fband,.pb-eb-e,.pb-celeb-w{display:none}}'
         . '</style>';
     $h .= '<div class="pb-fest-line" style="' . $vars . '"></div>';
     $h .= '<template id="pbLadiT">' . pb_festival_lights_html() . '</template>';
     if ($where === 'site') {
+        $h .= '<template id="pbCelebT"><div class="pb-celeb-w" id="pbCeleb"><div class="pb-celeb" style="' . $vars . '"><span class="pb-celeb-e" aria-hidden="true">' . $emoji . '</span>'
+            . '<b>We are celebrating ' . e($f['name']) . '!</b>'
+            . ($offer !== '' ? '<span class="pb-celeb-o">' . (int) $f['pct'] . '% off every plan</span><span class="pb-celeb-cd">ends in <b data-pb-end="' . $endMs . '"></b></span><a href="' . e(main_url() . '/pricing') . '">Grab offer →</a>' : '<span>Warm wishes from ' . e($site) . '</span>')
+            . '</div></div></template>';
         $h .= '<template id="pbBandT"><div class="pb-fband" id="pbBand" style="' . $vars . '"><div class="container"><div class="pb-fband-in">'
             . '<span class="pb-fband-e" aria-hidden="true">' . $emoji . '</span>'
             . '<div class="pb-fband-t"><b>' . e($f['greeting']) . ' from all of us at ' . e($site) . '!</b>'
@@ -474,7 +540,7 @@ function pb_festival_html($where = 'site')
         $ctaLink = $where === 'dash' ? main_url() . '/dashboard/billing' : main_url() . '/pricing';
         $h .= '<div class="pb-fpop" id="pbFPop" hidden role="dialog" aria-modal="true" aria-labelledby="pbFPopT" style="' . $vars . '"><div class="pb-fpop-c">'
             . '<button type="button" class="pb-fpop-x" aria-label="Close">&times;</button><div class="pb-fpop-conf"></div>'
-            . '<div class="pb-fpop-top">' . ($pic !== '' ? '<img src="' . e($pic) . '" alt="">' : '<div class="pb-fpop-e">' . $emoji . '</div>')
+            . '<div class="pb-fpop-top">' . ($ban !== '' ? '<img class="pb-fpop-ban" src="' . e($ban) . '" alt="">' : ($pic !== '' ? '<img src="' . e($pic) . '" alt="">' : '<div class="pb-fpop-e">' . $emoji . '</div>'))
             . '<h3 id="pbFPopT">' . e($f['greeting']) . '!' . ($f['preview'] ? ' <small style="font-size:12px;opacity:.8">(preview)</small>' : '') . '</h3>'
             . '<p>Thank you for being part of the ' . e($site) . ' family. We are so happy to celebrate with you!</p></div>'
             . '<div class="pb-fpop-body">';
@@ -524,21 +590,28 @@ function pb_festival_html($where = 'site')
         . 'document.querySelectorAll("[data-pb-end]").forEach(function(b){var l=Math.max(0,+b.getAttribute("data-pb-end")-now),d=Math.floor(l/864e5),hh=Math.floor(l/36e5)%24,mm=Math.floor(l/6e4)%60,ss=Math.floor(l/1e3)%60;b.textContent=l<=0?"today":(d?d+"d ":"")+two(hh)+"h "+two(mm)+"m "+two(ss)+"s";});'
         . 'document.querySelectorAll("[data-pb-chips]").forEach(function(b){var l=Math.max(0,+b.getAttribute("data-pb-chips")-now),v=[Math.floor(l/864e5),Math.floor(l/36e5)%24,Math.floor(l/6e4)%60,Math.floor(l/1e3)%60],n=["days","hours","mins","secs"],o="";v.forEach(function(x,i){o+="<span><b>"+two(x)+"</b>"+n[i]+"</span>";});b.innerHTML=o;});}'
         . 'cd();setInterval(cd,1000);'
-        . 'var pp=document.getElementById("pbFPop"),pk="pbFPop:"+k;if(pp&&(' . ($f['preview'] ? 'true' : 'false') . '||!st||!st.getItem(pk))){setTimeout(function(){pp.hidden=false;try{st.setItem(pk,"1");}catch(e){}'
+        . 'var pp=document.getElementById("pbFPop"),pk="pbFPop:"+k;if(pp&&(' . ($f['preview'] ? 'true' : 'false') . '||!st||!st.getItem(pk))){setTimeout(function(){var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){return;}pp.hidden=false;try{st.setItem(pk,"1");}catch(e){}'
         . 'if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var cf=pp.querySelector(".pb-fpop-conf"),cc=["#facc15","#ef4444","#22c55e","#3b82f6","#ec4899",' . json_encode($c1) . ',' . json_encode($c2) . '];for(var i=0;i<36;i++){var q=document.createElement("i");q.style.left=(Math.random()*100)+"%";q.style.background=cc[i%cc.length];q.style.animationDelay=(Math.random()*.9)+"s";cf.appendChild(q);}}'
         . 'var b=pp.querySelector(".pb-fpop-b");if(b){b.focus();}},' . ($f['preview'] ? 600 : 1800) . ');'
         . 'var shut=function(){pp.hidden=true;};pp.querySelectorAll(".pb-fpop-x,.pb-fpop-l,.pb-fpop-ok").forEach(function(x){x.addEventListener("click",shut);});pp.addEventListener("click",function(e){if(e.target===pp){shut();}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){shut();}});}'
         . 'var box=null;el.querySelector(".pb-fest-x").addEventListener("click",function(){el.remove();if(box){box.remove();}try{st.setItem(k,"1");}catch(e){}});'
         . 'if(!dash){var cs0=[' . json_encode($c1) . ',' . json_encode($c2) . ',"#facc15"].concat(' . json_encode(array_values($colors)) . '),em=' . json_encode($emoji, JSON_UNESCAPED_UNICODE) . ';document.body.classList.add("pb-fest-on");document.body.style.setProperty("--f1",cs0[0]);document.body.style.setProperty("--f2",cs0[1]);'
         . 'document.querySelectorAll(".pb-eyebrow").forEach(function(e){if(e.querySelector(".pb-eb-e")){return;}var x=document.createElement("span");x.className="pb-eb-e";x.setAttribute("aria-hidden","true");x.textContent=em;e.insertBefore(x,e.firstChild);});'
+        . 'var cl=document.getElementById("pbCelebT"),hc=document.querySelector(".pb-hero-site .container");if(cl&&hc&&!document.getElementById("pbCeleb")){hc.insertBefore(cl.content.firstElementChild.cloneNode(true),hc.firstChild);}'
         . 'var ft=document.getElementById("footer"),bt=document.getElementById("pbBandT");if(ft&&bt&&!document.getElementById("pbBand")){ft.parentNode.insertBefore(bt.content.firstElementChild.cloneNode(true),ft);}'
+        . 'var art=' . json_encode($art) . ',bd=document.getElementById("pbBand");function artImg(u,c){var m=new Image();m.src=u;m.alt="";m.className=c;m.setAttribute("aria-hidden","true");return m;}'
+        . 'if(bd&&art.garland&&!bd.querySelector(".pb-fband-gar")){bd.classList.add("has-gar");bd.appendChild(artImg(art.garland,"pb-fband-gar"));}'
+        . 'function bst(){if(!bd){return;}bd.querySelectorAll(".pb-fband-st").forEach(function(x){x.remove();});var inr=bd.querySelector(".pb-fband-in"),r=inr.getBoundingClientRect(),br=bd.getBoundingClientRect(),kids=inr.children,lo=r.right,hi=r.left;'
+        . 'for(var q=0;q<kids.length;q++){var kr=kids[q].getBoundingClientRect();lo=Math.min(lo,kr.left);hi=Math.max(hi,kr.right);}'
+        . '[["snowman","left",lo-br.left],["reindeer","right",br.right-hi]].forEach(function(s){if(art[s[0]]&&s[2]>=140){var m=artImg(art[s[0]],"pb-fband-st");m.style[s[1]]=Math.max(8,(s[2]-120)/2)+"px";bd.appendChild(m);}});}'
+        . 'setTimeout(bst,250);window.addEventListener("load",bst);'
         . 'var hero=document.querySelector(".pb-hero-site"),xmas=' . ($snow ? 'true' : 'false') . ';function orn(){if(!hero){return;}var o=hero.querySelector(".pb-orn");if(o){o.remove();}var hr=hero.getBoundingClientRect(),cn=hero.querySelector(".container");if(!cn||hr.width<1){return;}'
         . 'var cr=cn.getBoundingClientRect(),hb=document.getElementById("header"),y0=hb?Math.max(0,hb.getBoundingClientRect().bottom-hr.top):0,tt=hr.bottom;cn.querySelectorAll("h1,h2,p,a,.pb-eyebrow,span,img").forEach(function(e){var r=e.getBoundingClientRect();if(r.height>1&&r.top<tt){tt=r.top;}});'
         . 'var g=cr.left-hr.left+4,side=g>=60,maxL=side?190:(tt-hr.top)-y0-26;if(maxL<26){return;}o=document.createElement("div");o.className="pb-orn";o.setAttribute("aria-hidden","true");'
         . 'var pos=side?[[.22,.55],[.55,1],[.85,.7]]:[[0,.6],[1,1]],n=0;[0,1].forEach(function(r){pos.forEach(function(p){var w=side?g-26:44,x=8+p[0]*w,L=Math.max(18,maxL*p[1]),sz=side?(14+((n*7)%10)):12,q=document.createElement("span");q.className="pb-orn-i";'
         . 'q.style.top=y0+"px";q.style.height=L+"px";q.style[r?"right":"left"]=x+"px";q.style.setProperty("--s",sz+"px");q.style.setProperty("--c",cs0[n%cs0.length]);q.style.animationDelay=(-n*0.7)+"s";'
-        . 'var d=document.createElement(xmas&&n%3===1?"b":"i");if(d.tagName==="B"){d.textContent="⭐";}q.appendChild(d);o.appendChild(q);n++;});});hero.insertBefore(o,hero.firstChild);}'
-        . 'setTimeout(orn,200);var ot=null;window.addEventListener("load",function(){setTimeout(orn,50);});window.addEventListener("resize",function(){clearTimeout(ot);ot=setTimeout(orn,250);});}'
+        . 'var d=document.createElement(xmas&&n%3===1?"b":"i");if(d.tagName==="B"){d.textContent="⭐";}q.appendChild(d);o.appendChild(q);n++;});});if(side&&g>=110){[["tree","left",170],["reindeer","right",120]].forEach(function(s){if(!art[s[0]]){return;}var m=artImg(art[s[0]],"");m.style[s[1]]="8px";m.style.maxWidth=(g-20)+"px";m.style.maxHeight=s[2]+"px";m.style.width="auto";o.appendChild(m);});}hero.insertBefore(o,hero.firstChild);}'
+        . 'setTimeout(orn,200);var ot=null;window.addEventListener("load",function(){setTimeout(orn,50);});window.addEventListener("resize",function(){clearTimeout(ot);ot=setTimeout(function(){orn();bst();},250);});}'
         . 'if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){return;}'
         . 'var s,fk="pbFall:"+k;try{s=window.sessionStorage;}catch(e){}if(s&&s.getItem(fk)){return;}try{s.setItem(fk,"1");}catch(e){}'
         . 'if(!dash&&st&&st.getItem(k)&&!' . ($snow ? 'true' : 'false') . '){return;}'

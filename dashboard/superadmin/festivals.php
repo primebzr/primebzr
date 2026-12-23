@@ -11,9 +11,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $f = [];
     foreach (array_keys(pb_festival_list()) as $slug) {
         $row = (array) ($_POST['f'][$slug] ?? []);
+        list($db, $da) = pb_festival_fit_days($row['b'] ?? 1, $row['a'] ?? 1);
         $f[$slug] = [
-            'b' => max(0, min(15, (int) ($row['b'] ?? 1))),
-            'a' => max(0, min(15, (int) ($row['a'] ?? 1))),
+            'b' => $db,
+            'a' => $da,
             'pct' => max(0, min(90, (int) ($row['pct'] ?? 0))),
             'txt' => trim(mb_substr((string) ($row['txt'] ?? ''), 0, 80)),
             'pic' => $oldCfg['f'][$slug]['pic'] ?? '',
@@ -38,7 +39,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             }
         }
     }
-    setting_save('festival_cfg', json_encode(['v' => 2, 'on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
+    setting_save('festival_cfg', json_encode(['v' => 3, 'on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
     // Dates of the festivals that move every year (shared with the festival mail).
     $dates = pb_festival_dates();
     foreach ((array) ($_POST['date'] ?? []) as $slug => $d) {
@@ -94,8 +95,8 @@ include __DIR__ . '/../header.php';
                                 <td class="w" data-l="Date"><?php if ($r['f'][1] !== ''): ?><span class="text-nowrap"><?= e($w ? date('d M Y', strtotime($w['date'])) : '') ?></span>
                                     <?php else: ?><input type="date" name="date[<?= e($slug) ?>]" value="<?= e($r['date']) ?>" class="form-control form-control-sm<?= !$w ? ' is-invalid' : '' ?>" style="min-width:min(140px,100%)" title="<?= !$w ? 'This date has passed: set next year\'s date' : 'Date changes every year' ?>"><?php endif; ?></td>
                                 <td class="small text-nowrap w" data-l="Shows"><?= $w ? e($w['from'] === $w['to'] ? date('j M Y', strtotime($w['from'])) . ' (1 day)' : date('j M', strtotime($w['from'])) . ' – ' . date('j M Y', strtotime($w['to']))) : '<span class="text-danger">set the date</span>' ?></td>
-                                <td data-l="Days before"><input type="number" name="f[<?= e($slug) ?>][b]" min="0" max="15" value="<?= (int) $c['b'] ?>" class="form-control form-control-sm"></td>
-                                <td data-l="Days after"><input type="number" name="f[<?= e($slug) ?>][a]" min="0" max="15" value="<?= (int) $c['a'] ?>" class="form-control form-control-sm"></td>
+                                <td data-l="Days before"><input type="number" name="f[<?= e($slug) ?>][b]" min="0" max="6" value="<?= (int) $c['b'] ?>" class="form-control form-control-sm"></td>
+                                <td data-l="Days after"><input type="number" name="f[<?= e($slug) ?>][a]" min="0" max="6" value="<?= (int) $c['a'] ?>" class="form-control form-control-sm"></td>
                                 <td data-l="Offer % off"><input type="number" name="f[<?= e($slug) ?>][pct]" min="0" max="90" value="<?= (int) $c['pct'] ?>" class="form-control form-control-sm" placeholder="0"></td>
                                 <td class="w" data-l="Offer note"><input type="text" name="f[<?= e($slug) ?>][txt]" maxlength="80" value="<?= e($c['txt'] !== '' ? $c['txt'] : pb_festival_default_note($slug)) ?>" class="form-control form-control-sm" placeholder="e.g. Diwali offer: 20% off all plans" style="min-width:min(200px,100%)"></td>
                                 <td class="w" data-l="Picture in the top bar"><?php $pu = pb_festival_picture_url($slug, $cfg); ?>
@@ -123,7 +124,7 @@ include __DIR__ . '/../header.php';
         <div class="card"><div class="card-body small">
             <h5 class="fs-15"><i class="ri-information-line text-primary"></i> How it works</h5>
             <ul class="mb-0">
-                <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. A visitor who closes the card does not see it again for that festival; the falling decorations run once per visit, a few seconds only.</li>
+                <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. Every festival runs at least 3 and at most 7 days in all (the day itself counts as one); other numbers are set right by themselves when you save. A visitor who closes the card does not see it again for that festival; the light snow falls once per visit and stops by itself.</li>
                 <li><b>Picture:</b> moves to and fro in the empty part of the top bar of the website and the dashboard (never over its text; left out on small phones). Christmas has Santa's sleigh built in; upload your own for any day, best a PNG or WebP with a see-through background. Days without a picture show their emoji there.</li>
                 <li><b>Offer note:</b> shown on the card while the offer runs. <code>{pct}</code> becomes the % and <code>{till}</code> the last day, so the note stays right when you change the %.</li>
                 <li><b>Offer % off:</b> 0 = no offer, only the greeting. With a number, Basic and Pro prices on the website, the pay window and Billing drop by that % for the days shown, with the old price struck through. The card says "<i>20% off all plans till 1 Nov</i>" unless you write your own note.</li>

@@ -33,6 +33,7 @@ $plans = [
                         <div class="text-muted mb-3"><?= e($p[1]) ?></div>
                         <div class="amount"><?= pb_festival_old_price_html($key, $cur) ?><?= e(fmt_money($prices[$key], $cur)) ?></div>
                         <div class="per"><?= e($p[2]) ?></div>
+                        <?= function_exists('pb_festival_save_html') ? pb_festival_save_html($key, $cur) : '' ?>
                         <ul>
                             <li><i class="las la-check"></i><?= e($fmt($l['projects'], 'projects')) ?></li>
                             <li><i class="las la-check"></i><?= e($fmt($l['vendors'], 'vendors')) ?></li>
