@@ -45,7 +45,7 @@ include __DIR__ . '/../header.php';
 ?>
 <div class="page-content">
     <div class="container-fluid">
-        <?php ui_title('Festivals & offers', 'Around each festival the website and the dashboard get a small greeting card, a festive line and a few falling decorations. Add an offer and plan prices really drop for those days.'); ?>
+        <?php ui_title('Festivals & offers', 'Around each festival the website and the dashboard get a greeting card, a cap on the logo, something flying by (Santa\'s sleigh, kites, balloons) and a few falling decorations. Add an offer and plan prices really drop for those days.'); ?>
         <form method="post">
             <div class="card"><div class="card-body d-flex flex-wrap gap-3 align-items-center">
                 <div class="form-check form-switch mb-0 fs-15"><input class="form-check-input" type="checkbox" role="switch" name="on" value="1" id="festOn"<?= $cfg['on'] ? ' checked' : '' ?>><label class="form-check-label fw-semibold" for="festOn">Decorate the website and dashboard on festivals</label></div>
@@ -74,7 +74,7 @@ include __DIR__ . '/../header.php';
                                 <td data-l="Days before"><input type="number" name="f[<?= e($slug) ?>][b]" min="0" max="15" value="<?= (int) $c['b'] ?>" class="form-control form-control-sm"></td>
                                 <td data-l="Days after"><input type="number" name="f[<?= e($slug) ?>][a]" min="0" max="15" value="<?= (int) $c['a'] ?>" class="form-control form-control-sm"></td>
                                 <td data-l="Offer % off"><input type="number" name="f[<?= e($slug) ?>][pct]" min="0" max="90" value="<?= (int) $c['pct'] ?>" class="form-control form-control-sm" placeholder="0"></td>
-                                <td class="w" data-l="Offer note"><input type="text" name="f[<?= e($slug) ?>][txt]" maxlength="80" value="<?= e($c['txt']) ?>" class="form-control form-control-sm" placeholder="e.g. Diwali offer: 20% off all plans" style="min-width:min(200px,100%)"></td>
+                                <td class="w" data-l="Offer note"><input type="text" name="f[<?= e($slug) ?>][txt]" maxlength="80" value="<?= e($c['txt'] !== '' ? $c['txt'] : pb_festival_default_note($slug)) ?>" class="form-control form-control-sm" placeholder="e.g. Diwali offer: 20% off all plans" style="min-width:min(200px,100%)"></td>
                                 <td class="text-nowrap w">
                                     <a class="btn btn-sm btn-soft-secondary" href="<?= e(main_url()) ?>/?fest_preview=<?= e($slug) ?>" target="_blank" rel="noopener" data-no-pjax title="See it on the website"><i class="ri-global-line"></i></a>
                                     <a class="btn btn-sm btn-soft-secondary" href="<?= e(main_url()) ?>/dashboard/superadmin/festivals?fest_preview=<?= e($slug) ?>" data-no-pjax title="See it on the dashboard"><i class="ri-dashboard-line"></i></a>
@@ -94,6 +94,7 @@ include __DIR__ . '/../header.php';
             <h5 class="fs-15"><i class="ri-information-line text-primary"></i> How it works</h5>
             <ul class="mb-0">
                 <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. A visitor who closes the card does not see it again for that festival; the falling decorations run once per visit, a few seconds only.</li>
+                <li><b>Offer note:</b> shown on the card while the offer runs. <code>{pct}</code> becomes the % and <code>{till}</code> the last day, so the note stays right when you change the %.</li>
                 <li><b>Offer % off:</b> 0 = no offer, only the greeting. With a number, Basic and Pro prices on the website, the pay window and Billing drop by that % for the days shown, with the old price struck through. The card says "<i>20% off all plans till 1 Nov</i>" unless you write your own note.</li>
                 <li><b>Dates:</b> most days are fixed or worked out by themselves (Mother's, Father's and Friendship Day). Easter is worked out by itself too. Festivals that follow the Hindu or Islamic calendar (Holi, Eid, Navratri, Diwali, Karwa Chauth, Phool Dei, Harela, Egas and others) move every year: set them once a year (red = date not set or passed; a day without a date simply does not run). The festival mail uses the same dates; special days like Women's Day only change the look.</li>
             </ul>

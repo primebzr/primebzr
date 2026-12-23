@@ -1,7 +1,7 @@
 <?php
 /*
  * Festival look and offers: around each festival or special day the website and the dashboard get a
- * hanging garland (flags and twinkling lights) under the top bar, a greeting card, a thin festive line
+ * cap on the logo, something flying by (Santa's sleigh, kites...), a greeting card, a thin festive line
  * and falling decorations. An offer % set for the day really lowers plan prices for those days
  * (plan_price uses it). Super Admin > Festivals & offers. Not used in sold copies.
  */
@@ -270,30 +270,62 @@ function pb_festival_old_price_html($plan, $cur)
     return $full > 0 ? '<s class="pb-fest-old" style="opacity:.55;font-size:.6em;font-weight:500;margin-right:6px">' . e(fmt_money($full, $cur)) . '</s>' : '';
 }
 
-/** Garland that hangs under the top bar: pennant flags, twinkling bulbs and the day's items. */
-function pb_festival_garland_html(array $theme, $style = '')
+/** Offer note used when none is saved; {pct} and {till} fill themselves. */
+function pb_festival_default_note($slug)
 {
-    list($c1, $c2, $items, $colors) = $theme;
-    $flagColors = [$c1, $c2, '#facc15'];
-    $bulbs = ['#facc15', '#f87171', '#4ade80', '#60a5fa', '#f472b6'];
-    $h = '';
-    for ($i = 0; $i < 40; $i++) {
-        $delay = number_format(($i % 7) * 0.35, 2, '.', '');
-        if ($i % 4 === 3) {
-            $j = intdiv($i, 4) % count($items);
-            $col = !empty($colors[$j]) ? 'color:' . $colors[$j] . ';' : '';
-            $h .= '<span class="pb-g-e" style="' . $col . 'animation-delay:-' . $delay . 's">' . e($items[$j]) . '</span>';
-        } elseif ($i % 2 === 1) {
-            $b = $bulbs[$i % count($bulbs)];
-            $h .= '<span class="pb-g-b" style="background:' . $b . ';box-shadow:0 0 8px ' . $b . ';animation-delay:-' . $delay . 's"></span>';
-        } else {
-            $h .= '<span class="pb-g-f" style="border-top-color:' . $flagColors[intdiv($i, 2) % 3] . ';animation-delay:-' . $delay . 's"></span>';
-        }
-    }
-    return '<div class="pb-garland" id="pbGarland" aria-hidden="true" style="' . $style . '">' . $h . '</div>';
+    $n = [
+        'new_year' => 'New Year offer: {pct}% off all plans till {till}',
+        'christmas' => 'Christmas sale: {pct}% off all plans till {till}',
+        'diwali' => 'Diwali Dhamaka: {pct}% off all plans till {till}',
+        'holi' => 'Holi rang offer: {pct}% off all plans till {till}',
+        'dussehra' => 'Dussehra offer: {pct}% off all plans till {till}',
+        'navratri' => 'Navratri special: {pct}% off all plans till {till}',
+        'eid' => 'Eid special: {pct}% off all plans till {till}',
+        'republic' => 'Republic Day offer: {pct}% off all plans till {till}',
+        'independence' => 'Freedom offer: {pct}% off all plans till {till}',
+        'raksha' => 'Rakhi special: {pct}% off all plans till {till}',
+        'ganesh' => 'Ganpati Bappa offer: {pct}% off all plans till {till}',
+        'valentine' => "Valentine's treat: {pct}% off all plans till {till}",
+        'womens_day' => "Women's Day special: {pct}% off all plans today",
+        'mothers_day' => "Mother's Day special: {pct}% off all plans today",
+        'fathers_day' => "Father's Day special: {pct}% off all plans today",
+        'friendship' => 'Friendship Day offer: {pct}% off all plans today',
+        'teachers' => "Teachers' Day offer: {pct}% off all plans today",
+        'childrens' => "Children's Day offer: {pct}% off all plans today",
+        'halloween' => 'Spooky Halloween deal: {pct}% off all plans till {till}',
+        'easter' => 'Easter offer: {pct}% off all plans till {till}',
+    ];
+    $name = pb_festival_list()[$slug][0] ?? 'Festival';
+    return $n[$slug] ?? ($name . ' offer: {pct}% off all plans till {till}');
 }
 
-/** The festive garland, greeting card, line and falling decorations. $where: 'site' or 'dash'. */
+/** Small picture put on the logo: a Santa cap, a party cap, or the day's own sign. */
+function pb_festival_hat_html($slug, $emoji)
+{
+    if ($slug === 'christmas') {
+        return '<svg viewBox="0 0 64 50" width="38" height="30" aria-hidden="true"><path d="M8 40C12 20 28 6 48 8c-4 6-6 14-4 24z" style="fill:#dc2626!important"/>'
+            . '<path d="M48 8c4 2 6 6 6 10" style="stroke:#dc2626!important;fill:none!important" stroke-width="7" stroke-linecap="round"/>'
+            . '<rect x="2" y="36" width="46" height="11" rx="5.5" style="fill:#fff!important" stroke="#e5e7eb"/><circle cx="55" cy="22" r="6.5" style="fill:#fff!important" stroke="#e5e7eb"/></svg>';
+    }
+    if ($slug === 'new_year' || $slug === 'childrens') {
+        return '<svg viewBox="0 0 40 50" width="26" height="32" aria-hidden="true"><path d="M20 6L35 46H5z" style="fill:#4f46e5!important"/>'
+            . '<path d="M14 22h12l2.5 7h-17zM9.5 34h21l2.5 7h-26z" style="fill:#facc15!important"/><circle cx="20" cy="6" r="5" style="fill:#db2777!important"/></svg>';
+    }
+    return '<span style="font-size:22px;line-height:1">' . $emoji . '</span>';
+}
+
+/** What flies across the screen now and then: Santa's sleigh, kites, balloons... ('' = nothing). */
+function pb_festival_ride($slug)
+{
+    $r = [
+        'christmas' => '🦌🦌🛷🎅', 'new_year' => '🎈🎈🎉🎈', 'sankranti' => '🪁 🪁   🪁', 'lohri' => '🪁 🪁',
+        'childrens' => '🎈🎈🎈', 'diwali' => '🚀✨', 'holi' => '💦🎨💦', 'independence' => '🪁 🪁 🪁', 'republic' => '🎈🎈🎈',
+        'easter' => '🐇🥚', 'halloween' => '🧹🦇🦇', 'eid' => '🌙⭐', 'friendship' => '🎈🎈', 'valentine' => '💘',
+    ];
+    return $r[$slug] ?? '';
+}
+
+/** The festive greeting card, line, logo cap, flying ride and falling decorations. $where: 'site' or 'dash'. */
 function pb_festival_html($where = 'site')
 {
     $f = pb_festival_current();
@@ -311,7 +343,8 @@ function pb_festival_html($where = 'site')
     $emoji = $emoji ?: '✨';
     $offer = '';
     if ($f['pct'] > 0) {
-        $offer = $f['txt'] !== '' ? $f['txt'] : $f['pct'] . '% off all plans till ' . date('j M', strtotime($f['to']));
+        $note = $f['txt'] !== '' ? $f['txt'] : pb_festival_default_note($f['slug']);
+        $offer = str_replace(['{pct}', '{till}'], [(string) $f['pct'], date('j M', strtotime($f['to']))], $note);
     }
     $isAdmin = function_exists('is_superadmin') && is_superadmin();
     if ($where === 'dash') {
@@ -323,47 +356,53 @@ function pb_festival_html($where = 'site')
     }
     $key = $f['slug'] . '-' . $f['to'] . ($f['preview'] ? '-p' : '');
     $vars = '--f1:' . e($c1) . ';--f2:' . e($c2);
+    $ride = pb_festival_ride($f['slug']);
     $h = '<style>'
         . '.pb-fest-line{position:fixed;top:0;left:0;right:0;height:4px;z-index:2000;pointer-events:none;background:linear-gradient(90deg,var(--f1),var(--f2),#facc15,var(--f1));background-size:200% 100%;animation:pbFestSlide 6s linear infinite}'
-        . '.pb-garland{position:absolute;left:0;right:0;top:100%;height:34px;display:flex;justify-content:space-around;align-items:flex-start;overflow:hidden;pointer-events:none;z-index:5}'
-        . '.pb-garland:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--f1),var(--f2),var(--f1));opacity:.75}'
-        . '.pb-garland span{flex:none;transform-origin:50% 0;animation:pbFestSwing 2.6s ease-in-out infinite alternate}'
-        . '.pb-g-f{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:17px solid;margin-top:2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}'
-        . '.pb-g-b{width:9px;height:12px;border-radius:50% 50% 45% 45%;margin-top:4px;animation:pbFestBlink 1.4s ease-in-out infinite alternate!important}'
-        . '.pb-g-e{font-size:17px;line-height:1;margin-top:3px;font-style:normal}'
-        . '.pb-fest{position:fixed;left:20px;bottom:20px;z-index:1040;max-width:400px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:#fff;'
+        . '.pb-hat-host{position:relative!important}.pb-hat{position:absolute;left:-14px;top:-16px;z-index:3;pointer-events:none;transform:rotate(-18deg);transform-origin:60% 90%;animation:pbHatWiggle 3s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}'
+        . '.pb-hat svg{display:block}.logo-sm .pb-hat{left:-6px;top:-14px;transform:rotate(-18deg) scale(.7)}'
+        . '.pb-ride{position:fixed;left:0;top:var(--rt,110px);z-index:1038;pointer-events:none;font-size:34px;white-space:nowrap;line-height:1;will-change:transform;animation:pbRide 13s linear forwards}'
+        . '.pb-ride i{display:inline-block;font-style:normal;white-space:pre;animation:pbRideBob 1s ease-in-out infinite alternate}.pb-ride i:nth-child(even){animation-delay:.5s}'
+        . '.pb-fest{position:fixed;left:20px;bottom:20px;z-index:1040;max-width:420px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:#fff;'
         . 'background:linear-gradient(135deg,var(--f1),var(--f2));box-shadow:0 12px 32px rgba(0,0,0,.22);font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;animation:pbFestIn .5s ease-out}'
-        . '.pb-fest[hidden]{display:none}.pb-fest-e{font-size:30px;line-height:1;animation:pbFestPulse 1.8s ease-in-out infinite}.pb-fest-t{flex:1;min-width:0}.pb-fest-t b{display:block;font-size:15px}.pb-fest-t span{opacity:.95;font-size:13px}'
+        . '.pb-fs{display:none!important}.pb-fest[hidden]{display:none}.pb-fest-e{font-size:30px;line-height:1;animation:pbFestPulse 1.8s ease-in-out infinite}.pb-fest-t{flex:1;min-width:0}.pb-fest-t b{display:block;font-size:15px}.pb-fest-t span{opacity:.95;font-size:13px}'
         . '.pb-fest-b{flex:none;background:#fff;color:#111827!important;border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;text-decoration:none!important;white-space:nowrap}'
         . '.pb-fest-x{flex:none;background:rgba(255,255,255,.2);border:0;color:#fff;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:26px;padding:0;cursor:pointer}'
         . '.pb-fest-fall{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1039;overflow:hidden}.pb-fest-fall i{position:absolute;top:-40px;font-style:normal;animation:pbFestFall linear infinite}'
         . '@keyframes pbFestFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(300deg)}}@keyframes pbFestIn{from{transform:translateY(20px);opacity:0}}'
-        . '@keyframes pbFestSwing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}@keyframes pbFestBlink{from{opacity:.35}to{opacity:1}}'
+        . '@keyframes pbHatWiggle{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-8deg)}}@keyframes pbRideBob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}'
+        . '@keyframes pbRide{from{transform:translateX(105vw)}to{transform:translateX(-120%)}}'
         . '@keyframes pbFestPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}@keyframes pbFestSlide{to{background-position:200% 0}}'
-        . 'body.pb-has-garland .page-content{padding-top:calc(70px + 1.5rem + 24px)!important}@media(min-width:992px){.pb-fest.pb-fest-dash{left:auto;right:20px}}'
-        . '@media(max-width:991.98px){.pb-fest{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}.pb-garland{height:28px}.pb-g-e{font-size:14px}.pb-fest:not(.pb-fest-dash){right:84px}}'
-        . '@media(prefers-reduced-motion:reduce){.pb-fest-fall{display:none}.pb-fest,.pb-fest-e,.pb-garland span,.pb-fest-line{animation:none!important}}'
-        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-garland{display:none}}'
+        . '@media(min-width:992px){.pb-fest.pb-fest-dash{left:auto;right:20px}}'
+        . '@media(max-width:991.98px){.pb-fest{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}.pb-fest:not(.pb-fest-dash){right:84px}.pb-fl{display:none!important}.pb-fs{display:inline!important}.pb-fest{gap:8px;padding:8px 10px}.pb-fest-e{font-size:24px}.pb-fest-t b{font-size:14px}.pb-fest-t span{font-size:12px}.pb-fest-b{padding:5px 10px;font-size:12px}.pb-ride{font-size:26px}.pb-hat{left:-10px;top:-13px}.pb-hat svg{width:30px;height:24px}}'
+        . '@media(prefers-reduced-motion:reduce){.pb-fest-fall,.pb-ride{display:none}.pb-fest,.pb-fest-e,.pb-hat,.pb-fest-line{animation:none!important}}'
+        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-ride,.pb-hat{display:none}}'
         . '</style>';
     $h .= '<div class="pb-fest-line" style="' . $vars . '"></div>';
-    $h .= '<template id="pbGarlandT">' . pb_festival_garland_html($f['theme'], $vars) . '</template>';
+    $h .= '<template id="pbHatT"><span class="pb-hat" aria-hidden="true">' . pb_festival_hat_html($f['slug'], $emoji) . '</span></template>';
     $h .= '<div class="pb-fest' . ($where === 'dash' ? ' pb-fest-dash' : '') . '" id="pbFest" role="note" hidden style="' . $vars . '">'
         . '<span class="pb-fest-e" aria-hidden="true">' . $emoji . '</span>'
         . '<div class="pb-fest-t"><b>' . e($f['greeting']) . ($f['preview'] ? ' (preview)' : '') . '</b>'
-        . ($offer !== '' ? '<span>' . e($offer) . '</span>' : '<span>Warm wishes from ' . e((string) setting('site_name')) . '</span>') . '</div>'
+        . ($offer !== '' ? '<span class="pb-fl">' . e($offer) . '</span><span class="pb-fs">' . e($f['pct'] . '% off all plans till ' . date('j M', strtotime($f['to']))) . '</span>' : '<span>Warm wishes from ' . e((string) setting('site_name')) . '</span>') . '</div>'
         . ($btn !== '' ? '<a class="pb-fest-b" href="' . e($link) . '" data-no-pjax>' . e($btn) . '</a>' : '')
         . '<button type="button" class="pb-fest-x" aria-label="Close">&times;</button></div>';
-    // Garland goes under the top bar (it moves with it); the card can be closed; decorations fall
-    // gently all the time on the website, a short burst once per visit on the dashboard.
+    // Cap on every logo; the card can be closed; on the website decorations keep falling gently and the
+    // ride flies by every 35 s; on the dashboard one burst and one ride per visit.
+    $rideChars = $ride === '' ? [] : preg_split('//u', $ride, -1, PREG_SPLIT_NO_EMPTY);
     $h .= '<script>(function(){var k=' . json_encode('pbFest:' . $key) . ',el=document.getElementById("pbFest"),dash=' . ($where === 'dash' ? 'true' : 'false') . ';if(!el){return;}'
-        . 'var bar=document.getElementById(dash?"page-topbar":"header"),t=document.getElementById("pbGarlandT");'
-        . 'if(bar&&t&&!document.getElementById("pbGarland")){bar.appendChild(t.content.firstElementChild.cloneNode(true));if(dash){document.body.classList.add("pb-has-garland");}}'
+        . 'var t=document.getElementById("pbHatT");'
+        . 'if(t){document.querySelectorAll(dash?".navbar-brand-box .logo-lg,.navbar-brand-box .logo-sm,.pb-m-logo":"#header .logo a").forEach(function(h){if(h.querySelector(".pb-hat")){return;}h.classList.add("pb-hat-host");if(getComputedStyle(h).display==="inline"){h.style.display="inline-block";}var ht=t.content.firstElementChild.cloneNode(true);h.appendChild(ht);var im=h.querySelector("img");if(im){var fit=function(){if(im.offsetHeight){ht.style.top=(im.offsetTop-15)+"px";ht.style.left=(im.offsetLeft-14)+"px";}};fit();im.addEventListener("load",fit);window.addEventListener("load",fit);}});}'
         . 'var st;try{st=window.localStorage;}catch(e){}'
         . 'if(!st||!st.getItem(k)){el.hidden=false;}'
         . 'var box=null;el.querySelector(".pb-fest-x").addEventListener("click",function(){el.remove();if(box){box.remove();}try{st.setItem(k,"1");}catch(e){}});'
         . 'if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){return;}'
+        . 'var rc=' . json_encode($rideChars, JSON_UNESCAPED_UNICODE) . ';'
+        . 'function ride(){if(!rc.length||document.hidden){return;}var r=document.createElement("div");r.className="pb-ride";r.setAttribute("aria-hidden","true");'
+        . 'var bar=document.getElementById(dash?"page-topbar":"header");r.style.setProperty("--rt",((bar?bar.getBoundingClientRect().bottom:70)+10+Math.random()*60)+"px");'
+        . 'rc.forEach(function(c){var i=document.createElement("i");i.textContent=c;r.appendChild(i);});document.body.appendChild(r);setTimeout(function(){r.remove();},13500);}'
         . 'var s;try{s=window.sessionStorage;}catch(e){}'
         . 'if(dash&&s&&s.getItem(k)){return;}if(dash){try{s.setItem(k,"1");}catch(e){}}'
+        . 'setTimeout(ride,1500);if(!dash){setInterval(ride,35000);}'
         . 'if(!dash&&st&&st.getItem(k)){return;}'
         . 'var it=' . json_encode(array_values($items), JSON_UNESCAPED_UNICODE) . ',co=' . json_encode(array_values($colors)) . ';box=document.createElement("div");box.className="pb-fest-fall";box.setAttribute("aria-hidden","true");'
         . 'var n0=dash?14:(window.innerWidth<768?10:16);for(var i=0;i<n0;i++){var n=document.createElement("i"),j=i%it.length;n.textContent=it[j];if(co[j]){n.style.color=co[j];}'
