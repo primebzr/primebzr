@@ -57,7 +57,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
     <meta name="author" content="Prime Bzr">
     <meta name="robots" content="noindex, nofollow">
 
-    <meta property="og:title" content="PrimeBzr | Free Survey Dashboard">
+    <meta property="og:title" content="<?= e(setting('site_name')) ?> | Dashboard">
     <meta property="og:description" content="Manage surveys, vendors, and results easily with our free dashboard. Perfect for marketers, researchers &amp; businesses.">
     <meta property="og:image" content="<?= e(pb_share_image()[0]) ?>">
     <meta property="og:url" content="<?= e(base_url()) ?>">
@@ -120,7 +120,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                             id="topnav-hamburger-icon">
                             <i class="ri-menu-2-line pb-burger-ico" aria-hidden="true"></i><span class="hamburger-icon d-none" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
                         </button>
-                        <a href="<?= e(base_url()) ?>/dashboard" class="pb-m-logo d-md-none" aria-label="Home"><img src="<?= e(base_url()) ?>/dashboard/storage/<?= e($hlogo) ?>" alt="<?= e(setting('site_name')) ?>"></a>
+                        <a href="<?= e(base_url()) ?>/dashboard" class="pb-m-logo d-md-none" aria-label="Home"><?= brand_logo_img($hlogo) ?></a>
                     </div>
 
                     <div class="d-flex align-items-center">
@@ -182,18 +182,18 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
             <div class="navbar-brand-box bg-white">
                 <a href="<?= base_url() ?>/dashboard" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="<?= base_url() ?>/dashboard/storage/<?= e($hlogo) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <?= brand_logo_img($hlogo, true) ?>
                     </span>
                     <span class="logo-lg">
-                        <img src="<?= base_url() ?>/dashboard/storage/<?= e($hlogo) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <?= brand_logo_img($hlogo) ?>
                     </span>
                 </a>
                 <a href="<?= base_url() ?>/dashboard" class="logo logo-light">
                     <span class="logo-sm">
-                        <img src="<?= base_url() ?>/dashboard/storage/<?= e($hlogo) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <?= brand_logo_img($hlogo, true) ?>
                     </span>
                     <span class="logo-lg">
-                        <img src="<?= base_url() ?>/dashboard/storage/<?= e($hlogo) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <?= brand_logo_img($hlogo) ?>
                     </span>
                 </a>
                 <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
@@ -220,6 +220,7 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['superadmin/mails', 'ri-mail-send-line', 'Customer mails', (int) db_value("SELECT COUNT(*) FROM mail_log WHERE status = 'failed' AND created_at >= ?", 'i', [time() - 7 * 86400])],
                                 ['superadmin/payments', 'ri-bank-card-line', 'Payments & Plans'],
                                 ['superadmin/partners', 'ri-user-shared-line', 'Partner logins'],
+                                ['superadmin/licenses', 'ri-key-2-line', 'Sell dashboard'],
                                 ['superadmin/activity', 'ri-shield-check-line', 'Activity & Security'],
                                 ['superadmin/claude-help', 'ri-robot-2-line', 'Claude Help', (int) db_value("SELECT COUNT(*) FROM claude_help WHERE status IN ('open', 'working')")],
                             ],
@@ -255,7 +256,18 @@ $pbUserName = $_SESSION['user']['name'] ?? '';
                                 ['support', 'ri-customer-service-2-line', 'Help & Support'],
                             ],
                         ];
-                        if (setting('referral_enabled') === '1') {
+                        if (pb_licensed()) {
+                            // A sold copy: no plans, billing or PrimeBzr support; the owner sets their own brand and takes backups.
+                            $pbMenuSections['Account'] = [
+                                ['profile', 'ri-user-settings-line', 'Profile & Password'],
+                                ['branding', 'ri-palette-line', 'Branding'],
+                                ['backup', 'ri-database-2-line', 'Backup'],
+                            ];
+                            if (!pb_partner_enabled()) {
+                                $pbMenuSections['Workspace'] = array_values(array_filter($pbMenuSections['Workspace'], function ($i) { return $i[0] !== 'add-partner'; }));
+                                $pbMenuSections['Grow'] = array_values(array_filter($pbMenuSections['Grow'], function ($i) { return $i[0] !== 'team'; }));
+                            }
+                        } elseif (setting('referral_enabled') === '1') {
                             array_splice($pbMenuSections['Account'], 1, 0, [['referrals', 'ri-gift-line', 'Refer & earn']]);
                         }
                     }

@@ -403,6 +403,27 @@ function pb_migrate(mysqli $db, $out)
             $out("Removed old index $old.");
         }
     }
+    // Sold copies of the dashboard (Super Admin > Licenses) and the website each one is tied to.
+    $db->query('CREATE TABLE IF NOT EXISTS `licenses` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `lic_key` varchar(32) NOT NULL,
+        `buyer_name` varchar(150) NOT NULL DEFAULT \'\',
+        `buyer_email` varchar(190) NOT NULL DEFAULT \'\',
+        `buyer_phone` varchar(40) NOT NULL DEFAULT \'\',
+        `domain` varchar(190) NOT NULL DEFAULT \'\',
+        `partner` tinyint(1) NOT NULL DEFAULT 1,
+        `status` varchar(10) NOT NULL DEFAULT \'active\',
+        `notes` text NULL,
+        `created_at` int(11) NOT NULL,
+        `created_by` int(11) NOT NULL DEFAULT 0,
+        `activated_at` int(11) NOT NULL DEFAULT 0,
+        `last_check_at` int(11) NOT NULL DEFAULT 0,
+        `last_domain` varchar(190) NOT NULL DEFAULT \'\',
+        `last_ip` varchar(64) NOT NULL DEFAULT \'\',
+        `downloads` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_lic_key` (`lic_key`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     // E-mails typed on the sign-up form, so a half-finished sign-up can get one reminder.
     $db->query('CREATE TABLE IF NOT EXISTS `signup_leads` (
         `id` int(11) NOT NULL AUTO_INCREMENT,

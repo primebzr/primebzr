@@ -113,7 +113,7 @@ $pbMenu = [
                         <button type="button" class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger shadow-none" id="topnav-hamburger-icon">
                             <i class="ri-menu-2-line pb-burger-ico" aria-hidden="true"></i><span class="hamburger-icon d-none" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
                         </button>
-                        <a href="<?= e(app_url('')) ?>" class="pb-m-logo d-md-none" aria-label="Home"><img src="<?= e(storage_url($hlogo)) ?>" alt="<?= e(setting('site_name')) ?>"></a>
+                        <a href="<?= e(app_url('')) ?>" class="pb-m-logo d-md-none" aria-label="Home"><?= brand_logo_img($hlogo) ?></a>
                     </div>
 
                     <div class="d-flex align-items-center">
@@ -159,8 +159,8 @@ $pbMenu = [
             <div class="navbar-brand-box bg-white">
                 <?php foreach (['logo-dark', 'logo-light'] as $pbLogoClass): ?>
                 <a href="<?= e(base_url()) ?>/" class="logo <?= $pbLogoClass ?>">
-                    <span class="logo-sm"><img src="<?= e(storage_url($hlogo)) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;"></span>
-                    <span class="logo-lg"><img src="<?= e(storage_url($hlogo)) ?>" alt="logo" style="max-width: 100%; max-height: 100%; object-fit: contain;"></span>
+                    <span class="logo-sm"><?= brand_logo_img($hlogo, true) ?></span>
+                    <span class="logo-lg"><?= brand_logo_img($hlogo) ?></span>
                 </a>
                 <?php endforeach; ?>
                 <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">

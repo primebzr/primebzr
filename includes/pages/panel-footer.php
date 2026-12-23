@@ -50,12 +50,14 @@ foreach (['success' => 'success', 'error' => 'error'] as $pbKey => $pbIcon) {
             <?php if ($pbPlatform): ?>
             <a href="<?= e(app_url('superadmin/support')) ?>"><i class="ri-customer-service-2-line"></i> Support inbox</a>
             <a href="<?= e(main_url()) ?>/" target="_blank" rel="noopener" data-no-pjax><i class="ri-global-line"></i> Website</a>
-            <?php elseif (APP_CONTEXT !== 'partner'): ?>
+            <?php elseif (APP_CONTEXT !== 'partner' && !pb_licensed()): ?>
             <a href="<?= e(app_url('support')) ?>"><i class="ri-customer-service-2-line"></i> Help &amp; Support</a>
             <a href="<?= e(main_url()) ?>/faq" target="_blank" rel="noopener" data-no-pjax><i class="ri-question-line"></i> FAQ</a>
             <?php endif; ?>
+            <?php if (!pb_licensed()): ?>
             <a href="<?= e(main_url()) ?>/privacy-policy" target="_blank" rel="noopener" data-no-pjax>Privacy</a>
             <a href="<?= e(main_url()) ?>/terms-and-conditions" target="_blank" rel="noopener" data-no-pjax>Terms</a>
+            <?php endif; ?>
         </nav>
     </div>
 </footer>

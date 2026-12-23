@@ -144,3 +144,17 @@ function leads_by_day_rows($days, array $rows)
         return date('d M', strtotime($d));
     }, array_keys(ui_days($days))), 'colors' => array_column(array_values(result_meta()), 2)];
 }
+
+/** Logo of the dashboard; with no logo uploaded (a fresh sold copy) the name as text, or its first letter when small. */
+function brand_logo_img($file, $small = false)
+{
+    $file = basename((string) $file);
+    if ($file !== '' && is_file(PB_ROOT . '/dashboard/storage/' . $file)) {
+        return '<img src="' . e(storage_url($file)) . '" alt="' . e(setting('site_name')) . '" style="max-width: 100%; max-height: 100%; object-fit: contain;">';
+    }
+    $name = (string) setting('site_name');
+    if ($small) {
+        return '<span style="display:inline-flex;width:32px;height:32px;border-radius:8px;background:#4f46e5;color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:16px;vertical-align:middle">' . e(mb_strtoupper(mb_substr($name, 0, 1))) . '</span>';
+    }
+    return '<span style="font-weight:700;font-size:19px;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:middle">' . e($name) . '</span>';
+}

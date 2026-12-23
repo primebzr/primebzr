@@ -116,7 +116,7 @@ if (isset($_POST['forgot-password'])) {
     <div style="background: #f4f4f4; color: #666; text-align: center; padding: 15px; font-size: 14px;">
       <p>If the button does not work, copy this link into your browser:</p>
       <p><a href="' . $link . '" style="color: #007070;">' . $link . '</a></p>
-      <p>Thank you,<br>The PrimeBzr Pvt. Ltd. Team</p>
+      <p>Thank you,<br>The ' . e(setting('site_name')) . ' team</p>
     </div>
   </div>
 </body></html>';

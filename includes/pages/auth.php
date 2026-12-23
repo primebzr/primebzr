@@ -41,7 +41,15 @@ $kws = [
     'register' => 'free survey dashboard, ' . $site . ' sign up, survey project management software, vendor management tool, survey redirect tracking',
     'partner' => $site . ' partner login, survey partner dashboard',
 ];
-$logo = storage_url('1744216590_67f6a20e04e5a.png');
+// The site's own logo (Site Settings / Branding); a sold copy without a logo shows its name instead.
+$pbLogoFile = (string) db_value('SELECT headerlogo FROM contactdetails WHERE id = 1');
+$logo = $pbLogoFile !== '' && is_file(PB_ROOT . '/dashboard/storage/' . basename($pbLogoFile)) ? storage_url($pbLogoFile) : '';
+// A sold copy has no public sign-up, and the Partner tab only when partners are part of it.
+$showRegister = !pb_licensed();
+$showPartner = pb_partner_enabled();
+if (!$showRegister && $authTab === 'register') {
+    $authTab = 'login';
+}
 $pbAppBase = app_base();
 ?>
 <!doctype html>
@@ -53,7 +61,7 @@ $pbAppBase = app_base();
     <meta name="description" content="<?= e($descs[$authTab]) ?>">
     <meta name="keywords" content="<?= e($kws[$authTab]) ?>">
     <link rel="canonical" href="<?= e($urls[$authTab]) ?>">
-    <meta name="robots" content="<?= $authTab === 'partner' ? 'noindex, follow' : 'index, follow' ?>">
+    <meta name="robots" content="<?= $authTab === 'partner' || pb_licensed() ? 'noindex, follow' : 'index, follow' ?>">
     <meta property="og:title" content="<?= e($titles[$authTab] . ' | ' . $site) ?>">
     <meta property="og:description" content="<?= e($descs[$authTab]) ?>">
     <meta property="og:url" content="<?= e($urls[$authTab]) ?>">
@@ -107,13 +115,13 @@ $pbAppBase = app_base();
 
     <section class="pb-auth-main">
         <div class="pb-auth-card">
-            <a href="<?= e(main_url()) ?>/" class="pb-auth-logo"><img src="<?= e($logo) ?>" alt="<?= e($site) ?>" width="150" height="58"></a>
+            <a href="<?= e(main_url()) ?>/" class="pb-auth-logo"><?php if ($logo !== ''): ?><img src="<?= e($logo) ?>" alt="<?= e($site) ?>" width="150" height="58"><?php else: ?><b style="font-size:24px;color:#0f1b3d"><?= e($site) ?></b><?php endif; ?></a>
 
             <h1 class="visually-hidden">Log in, create an account or partner log in to <?= e($site) ?></h1>
             <div class="pb-tabs" role="tablist" aria-label="Sign in options">
                 <button type="button" role="tab" id="t-login" aria-controls="p-login" data-tab="login">Log in</button>
-                <button type="button" role="tab" id="t-register" aria-controls="p-register" data-tab="register">Create account</button>
-                <button type="button" role="tab" id="t-partner" aria-controls="p-partner" data-tab="partner">Partner</button>
+                <?php if ($showRegister): ?><button type="button" role="tab" id="t-register" aria-controls="p-register" data-tab="register">Create account</button><?php endif; ?>
+                <?php if ($showPartner): ?><button type="button" role="tab" id="t-partner" aria-controls="p-partner" data-tab="partner">Partner</button><?php endif; ?>
                 <span class="pb-tab-ink" aria-hidden="true"></span>
             </div>
 
@@ -132,10 +140,11 @@ $pbAppBase = app_base();
                             <button type="button" class="pb-eye" aria-label="Show password">Show</button></div></label>
                     <div class="pb-row"><span></span><a href="<?= e(main_url()) ?>/dashboard/login/forgot-password">Forgot password?</a></div>
                     <button type="submit" class="pb-btn"><span>Log in</span></button>
-                    <p class="pb-alt">New here? <a href="<?= e($urls['register']) ?>" data-go="register">Create a free account</a></p>
+                    <?php if ($showRegister): ?><p class="pb-alt">New here? <a href="<?= e($urls['register']) ?>" data-go="register">Create a free account</a></p><?php endif; ?>
                 </form>
 
                 <!-- Create account -->
+                <?php if ($showRegister): ?>
                 <form class="pb-panel" id="p-register" role="tabpanel" aria-labelledby="t-register" method="post" novalidate
                       data-url="<?= e(main_url()) ?>/dashboard/login/register.php" data-token="<?= e(main_url()) ?>/dashboard/login/token.php">
                     <h2>Start free</h2>
@@ -158,7 +167,10 @@ $pbAppBase = app_base();
                     <p class="pb-alt">Already have an account? <a href="<?= e($urls['login']) ?>" data-go="login">Log in</a></p>
                 </form>
 
+                <?php endif; ?>
+
                 <!-- Partner -->
+                <?php if ($showPartner): ?>
                 <form class="pb-panel" id="p-partner" role="tabpanel" aria-labelledby="t-partner" method="post" novalidate
                       data-url="<?= e(partner_url()) ?>/login/loginfunction.php" data-token="<?= e(partner_url()) ?>/login/token.php"<?= $partnerInline ? '' : ' data-external="' . e($urls['partner']) . '"' ?>>
                     <h2>Partner log in</h2>
@@ -167,6 +179,7 @@ $pbAppBase = app_base();
                     <button type="submit" class="pb-btn"><span>Log in as partner</span></button>
                     <p class="pb-alt">No Partner ID? Ask the account owner who invited you.</p>
                 </form>
+                <?php endif; ?>
             </div>
 
             <div class="pb-auth-foot">

@@ -375,7 +375,7 @@ function webhook_post($url, $secret, $payload)
         CURLOPT_CONNECTTIMEOUT => 3,
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'User-Agent: PrimeBzr-Webhooks/1.0', 'X-PrimeBzr-Signature: ' . $sig],
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'User-Agent: ' . (pb_licensed() ? 'Dashboard' : 'PrimeBzr') . '-Webhooks/1.0', (pb_licensed() ? 'X-Webhook-Signature: ' : 'X-PrimeBzr-Signature: ') . $sig],
     ]);
     curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);

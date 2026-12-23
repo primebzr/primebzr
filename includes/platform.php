@@ -28,7 +28,11 @@ function role_label($role)
 /** Default value of every setting the superadmin can change. */
 function setting_defaults()
 {
-    return [
+    static $d = null;
+    if ($d !== null) {
+        return $d;
+    }
+    $d = [
         'site_name'            => 'PrimeBzr',
         'support_email'        => 'connect@primebzr.com',
         'support_phone'        => '+91 73030 96921',
@@ -95,6 +99,18 @@ function setting_defaults()
         'referral_enabled'     => '1',
         'referral_days'        => '30',
     ];
+    if (app_config('edition') === 'licensed') {
+        // A sold copy: nothing points to PrimeBzr; the owner fills these on the Branding page.
+        foreach ($d as $k => $v) {
+            if (stripos((string) $v, 'primebzr') !== false) {
+                $d[$k] = '';
+            }
+        }
+        $d['site_name'] = $d['mail_from_name'] = 'Dashboard';
+        $d['registration_open'] = '0';
+        $d['referral_enabled'] = '0';
+    }
+    return $d;
 }
 
 function setting($key, $default = null)
@@ -413,7 +429,7 @@ function pb_send_mail_now($to, $subject, $html)
     $subject = str_replace(["\r", "\n"], ' ', (string) $subject);
     $from = (string) setting('mail_from');
     if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
-        $from = 'connect@primebzr.com';
+        $from = app_config('edition') === 'licensed' ? 'no-reply@' . preg_replace('/^www\./', '', preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? 'localhost'))) : 'connect@primebzr.com';
     }
     $fromName = str_replace(["\r", "\n", '"'], '', (string) setting('mail_from_name'));
     $host = trim((string) setting('smtp_host'));

@@ -224,7 +224,7 @@ if (!$isPartner && is_superadmin() && !is_impersonating()) { $pbQuick[] = [main_
             <div class="pb-free-main">
                 <span class="pb-free-tag"><i class="ri-lock-2-line"></i> Free plan</span>
                 <h3 class="pb-free-title"><?= $pbFreeHit ? 'You have hit the Free limit. Your panel is held back.' : 'You are running your panel with the brakes on.' ?></h3>
-                <p class="pb-free-sub">Free is for trying PrimeBzr. Pro removes every limit, so you can add every client project, every vendor and your whole team, and send reports as CSV.</p>
+                <p class="pb-free-sub">Free is for trying <?= e(setting('site_name')) ?>. Pro removes every limit, so you can add every client project, every vendor and your whole team, and send reports as CSV.</p>
                 <ul class="pb-free-lose">
                     <li><i class="ri-close-circle-fill"></i> Only <?= (int) $limits['projects'] ?> projects and <?= (int) $limits['vendors'] ?> vendors</li>
                     <li><i class="ri-close-circle-fill"></i> <?= (int) $limits['partners'] ?> partner login only</li>
@@ -394,7 +394,8 @@ if (!$isPartner && is_superadmin() && !is_impersonating()) { $pbQuick[] = [main_
                             </div>
                         <?php endforeach; ?>
                         </div>
-                        <?php if ($plan !== 'pro'): ?>
+                        <?php if (pb_licensed()): ?>
+                        <?php elseif ($plan !== 'pro'): ?>
                             <a href="<?= e(app_url('billing')) ?>" class="btn btn-primary btn-sm w-100 mt-3 pb-shine"><i class="ri-rocket-line"></i> Upgrade for unlimited</a>
                         <?php else: ?>
                             <a href="<?= e(app_url('billing')) ?>" class="btn btn-soft-primary btn-sm w-100 mt-3">Manage plan & billing</a>

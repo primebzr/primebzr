@@ -65,7 +65,7 @@ $apiBase = main_url() . '/api/v1/';
 ?>
 <div class="page-content">
     <div class="container-fluid">
-        <?php ui_title('API & webhooks', 'Connect PrimeBzr to your own tools: pull projects and leads, and get every result the moment it happens.'); ?>
+        <?php ui_title('API & webhooks', 'Connect ' . setting('site_name') . ' to your own tools: pull projects and leads, and get every result the moment it happens.'); ?>
         <?php if (pro_gate('api')):
             $hint = (string) db_value('SELECT api_key_hint FROM loginadmin WHERE id = ?', 'i', [$uid]);
             $deliveries = db_rows('SELECT event, status, attempts, last_code, last_error, created_at FROM webhook_queue WHERE user_id = ? ORDER BY id DESC LIMIT 15', 'i', [$uid]);
@@ -98,7 +98,7 @@ $apiBase = main_url() . '/api/v1/';
                     <div class="card-body">
                         <form method="post" class="row g-3">
                             <div class="col-12"><label class="form-label" for="wh_url">Send events to (https URL)</label>
-                                <input type="url" class="form-control" id="wh_url" name="webhook_url" maxlength="500" value="<?= e(acct_pref($uid, 'webhook_url')) ?>" placeholder="https://your-app.com/primebzr-webhook">
+                                <input type="url" class="form-control" id="wh_url" name="webhook_url" maxlength="500" value="<?= e(acct_pref($uid, 'webhook_url')) ?>" placeholder="https://your-app.com/webhook">
                                 <div class="form-text">Empty = webhooks off. We POST JSON and retry up to 5 times if your server does not answer 2xx.</div></div>
                             <div class="col-12 d-flex flex-wrap gap-3">
                                 <label class="form-check m-0"><input type="checkbox" class="form-check-input" name="webhook_created" value="1" <?= acct_pref($uid, 'webhook_created') === '1' ? 'checked' : '' ?>> <code>lead.created</code> <span class="small text-muted">respondent started</span></label>
@@ -107,7 +107,7 @@ $apiBase = main_url() . '/api/v1/';
                             <?php if (acct_pref($uid, 'webhook_secret') !== ''): ?>
                             <div class="col-12"><label class="form-label">Signing secret</label>
                                 <div class="pb-cl-link"><input class="form-control form-control-sm font-monospace" value="<?= e(acct_pref($uid, 'webhook_secret')) ?>" readonly onclick="this.select()" aria-label="Signing secret"><label class="form-check m-0 small text-nowrap"><input type="checkbox" class="form-check-input" name="new_secret" value="1"> New secret</label></div>
-                                <div class="form-text">Check <code>X-PrimeBzr-Signature: sha256=HMAC_SHA256(body, secret)</code> to be sure a call came from us.</div></div>
+                                <div class="form-text">Check <code><?= pb_licensed() ? 'X-Webhook-Signature' : 'X-PrimeBzr-Signature' ?>: sha256=HMAC_SHA256(body, secret)</code> to be sure a call came from us.</div></div>
                             <?php endif; ?>
                             <div class="col-12 d-flex flex-wrap gap-2">
                                 <button type="submit" name="save_webhook" value="1" class="btn btn-primary">Save</button>
