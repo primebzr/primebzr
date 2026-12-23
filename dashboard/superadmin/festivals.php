@@ -15,7 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             'txt' => trim(mb_substr((string) ($row['txt'] ?? ''), 0, 80)),
         ];
     }
-    setting_save('festival_cfg', json_encode(['on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
+    setting_save('festival_cfg', json_encode(['v' => 2, 'on' => !empty($_POST['on']) ? 1 : 0, 'f' => $f], JSON_UNESCAPED_UNICODE));
     // Dates of the festivals that move every year (shared with the festival mail).
     $dates = mail_festival_saved();
     foreach ((array) ($_POST['date'] ?? []) as $slug => $d) {
@@ -95,7 +95,7 @@ include __DIR__ . '/../header.php';
             <ul class="mb-0">
                 <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. A visitor who closes the card does not see it again for that festival; the falling decorations run once per visit, a few seconds only.</li>
                 <li><b>Offer % off:</b> 0 = no offer, only the greeting. With a number, Basic and Pro prices on the website, the pay window and Billing drop by that % for the days shown, with the old price struck through. The card says "<i>20% off all plans till 1 Nov</i>" unless you write your own note.</li>
-                <li><b>Dates:</b> most days are fixed or worked out by themselves (Mother's, Father's and Friendship Day). Holi, Eid, Raksha Bandhan, Ganesh Chaturthi, Navratri, Dussehra, Diwali and Guru Nanak Jayanti move every year: set them once a year (red = date not set or passed). The festival mail uses the same dates; special days like Women's Day only change the look.</li>
+                <li><b>Dates:</b> most days are fixed or worked out by themselves (Mother's, Father's and Friendship Day). Easter is worked out by itself too. Festivals that follow the Hindu or Islamic calendar (Holi, Eid, Navratri, Diwali, Karwa Chauth, Phool Dei, Harela, Egas and others) move every year: set them once a year (red = date not set or passed; a day without a date simply does not run). The festival mail uses the same dates; special days like Women's Day only change the look.</li>
             </ul>
         </div></div>
     </div>

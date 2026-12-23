@@ -29,6 +29,18 @@ function pb_festival_list()
         'navratri' => ['Navratri', '', 'Happy Navratri'],
         'childrens' => ["Children's Day", '11-14', "Happy Children's Day"],
         'guru_nanak' => ['Guru Nanak Jayanti', '', 'Happy Gurpurab'],
+        'easter' => ['Easter', 'easter', 'Happy Easter'],
+        'halloween' => ['Halloween', '10-31', 'Happy Halloween'],
+        'phool_dei' => ['Phool Dei', '', 'Phool Dei ki shubhkamnayein'],
+        'harela' => ['Harela', '', 'Happy Harela'],
+        'egas' => ['Egas Bagwal', '', 'Egas Bagwal ki shubhkamnayein'],
+        'baisakhi' => ['Baisakhi', '', 'Happy Baisakhi'],
+        'shivratri' => ['Maha Shivratri', '', 'Happy Maha Shivratri'],
+        'ram_navami' => ['Ram Navami', '', 'Happy Ram Navami'],
+        'buddha' => ['Buddha Purnima', '', 'Happy Buddha Purnima'],
+        'janmashtami' => ['Janmashtami', '', 'Happy Janmashtami'],
+        'karwa_chauth' => ['Karwa Chauth', '', 'Happy Karwa Chauth'],
+        'bhai_dooj' => ['Bhai Dooj', '', 'Happy Bhai Dooj'],
     ];
 }
 
@@ -58,6 +70,18 @@ function pb_festival_themes()
         'navratri' => ['#dc2626', '#f59e0b', ['🌺', '🪔', '✨'], []],
         'childrens' => ['#22c55e', '#3b82f6', ['🎈', '🎨', '⭐'], []],
         'guru_nanak' => ['#f59e0b', '#1e3a8a', ['🪔', '✨', '🙏'], []],
+        'easter' => ['#a855f7', '#f59e0b', ['🐣', '🌷', '🥚'], []],
+        'halloween' => ['#f97316', '#1f2937', ['🎃', '🦇', '👻'], []],
+        'phool_dei' => ['#f59e0b', '#ec4899', ['🌼', '🌸', '🌺'], []],
+        'harela' => ['#16a34a', '#84cc16', ['🌱', '🌿', '🍃'], []],
+        'egas' => ['#f59e0b', '#b91c1c', ['🪔', '🔥', '✨'], []],
+        'baisakhi' => ['#f59e0b', '#16a34a', ['🌾', '🥁', '✨'], []],
+        'shivratri' => ['#1e40af', '#64748b', ['🔱', '🌙', '✨'], []],
+        'ram_navami' => ['#f97316', '#facc15', ['🏹', '🌼', '✨'], []],
+        'buddha' => ['#f59e0b', '#0ea5e9', ['🪷', '🌕', '✨'], []],
+        'janmashtami' => ['#1d4ed8', '#facc15', ['🦚', '🌼', '✨'], []],
+        'karwa_chauth' => ['#dc2626', '#f59e0b', ['🌕', '🪔', '💖'], []],
+        'bhai_dooj' => ['#f97316', '#db2777', ['🪔', '💛', '✨'], []],
     ];
 }
 
@@ -68,8 +92,22 @@ function pb_festival_default_days($slug)
         'diwali' => [4, 1], 'christmas' => [3, 1], 'new_year' => [1, 1], 'holi' => [2, 1], 'eid' => [1, 2], 'navratri' => [0, 8],
         'valentine' => [1, 0], 'womens_day' => [0, 0], 'mothers_day' => [0, 0], 'fathers_day' => [0, 0], 'friendship' => [0, 0],
         'teachers' => [0, 0], 'gandhi' => [0, 0], 'childrens' => [0, 0], 'lohri' => [0, 0], 'sankranti' => [0, 1],
+        'easter' => [1, 1], 'halloween' => [1, 0], 'phool_dei' => [0, 0], 'harela' => [0, 0], 'egas' => [0, 0], 'baisakhi' => [0, 0],
+        'shivratri' => [0, 0], 'ram_navami' => [0, 0], 'buddha' => [0, 0], 'janmashtami' => [0, 0], 'karwa_chauth' => [0, 0], 'bhai_dooj' => [0, 0],
     ];
     return $d[$slug] ?? [1, 1];
+}
+
+/** Offer % used until the Super Admin saves their own: bigger festivals get more. */
+function pb_festival_default_pct($slug)
+{
+    $p = [
+        'diwali' => 15, 'new_year' => 15, 'holi' => 15, 'christmas' => 15,
+        'dussehra' => 12, 'navratri' => 12, 'eid' => 12, 'independence' => 12, 'republic' => 12, 'raksha' => 12,
+        'valentine' => 5, 'womens_day' => 5, 'mothers_day' => 5, 'fathers_day' => 5, 'friendship' => 5, 'teachers' => 5,
+        'gandhi' => 5, 'childrens' => 5, 'halloween' => 5,
+    ];
+    return $p[$slug] ?? 10;
 }
 
 /** Saved settings: ['on' => bool, 'f' => [slug => ['b' => days before, 'a' => days after, 'pct' => offer %, 'txt' => offer note]]]. */
@@ -78,13 +116,15 @@ function pb_festival_cfg()
     $c = json_decode((string) setting('festival_cfg'), true);
     $c = is_array($c) ? $c : [];
     $out = ['on' => !isset($c['on']) || !empty($c['on']), 'f' => []];
+    // Settings saved before the default offers (no 'v' yet): an offer of 0 takes the default.
+    $old = (int) ($c['v'] ?? 0) < 2;
     foreach (array_keys(pb_festival_list()) as $slug) {
         $s = isset($c['f'][$slug]) && is_array($c['f'][$slug]) ? $c['f'][$slug] : [];
         list($b, $a) = pb_festival_default_days($slug);
         $out['f'][$slug] = [
             'b' => max(0, min(15, (int) ($s['b'] ?? $b))),
             'a' => max(0, min(15, (int) ($s['a'] ?? $a))),
-            'pct' => max(0, min(90, (int) ($s['pct'] ?? 0))),
+            'pct' => max(0, min(90, (int) (!isset($s['pct']) || ($old && (int) $s['pct'] === 0) ? pb_festival_default_pct($slug) : $s['pct']))),
             'txt' => mb_substr((string) ($s['txt'] ?? ''), 0, 80),
         ];
     }
@@ -94,6 +134,15 @@ function pb_festival_cfg()
 /** Date (Y-m-d) of a 'MM-DD' or 'sunN-MM' rule in a year. */
 function pb_festival_rule_date($rule, $year)
 {
+    if ($rule === 'easter') {
+        // Gregorian Easter Sunday (Meeus / Butcher).
+        $a = $year % 19; $b = intdiv($year, 100); $c = $year % 100; $d = intdiv($b, 4); $e = $b % 4;
+        $f = intdiv($b + 8, 25); $g = intdiv($b - $f + 1, 3); $h = (19 * $a + $b - $d - $g + 15) % 30;
+        $i = intdiv($c, 4); $k = $c % 4; $l = (32 + 2 * $e + 2 * $i - $h - $k) % 7; $m = intdiv($a + 11 * $h + 22 * $l, 451);
+        $month = intdiv($h + $l - 7 * $m + 114, 31);
+        $day = (($h + $l - 7 * $m + 114) % 31) + 1;
+        return sprintf('%04d-%02d-%02d', $year, $month, $day);
+    }
     if (preg_match('/^sun(\d)-(\d{2})$/', $rule, $m)) {
         $first = strtotime($year . '-' . $m[2] . '-01 12:00');
         $toSun = (7 - (int) date('w', $first)) % 7;
