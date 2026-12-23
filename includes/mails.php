@@ -522,18 +522,30 @@ function mail_audiences()
         'paid' => 'Customers on a paid plan',
         'ending' => 'Paid plan or trial ends in the next 14 days',
         'inactive' => 'No login in the last 30 days',
-        'one' => 'One customer (by e-mail)',
+        'one' => 'One person (a customer or any e-mail)',
     ];
 }
 
+/** A one-row list for an e-mail that has no account (custom mail to anyone), or [] if the address is not valid. */
+function mail_guest_rows($email, $name = '')
+{
+    $email = trim((string) $email);
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return [];
+    }
+    return [['id' => 0, 'name' => trim((string) $name), 'email' => $email, 'plan' => 'free', 'plan_expires' => 0, 'joined' => time(), 'last_login' => 0]];
+}
+
 /** Customer rows for an audience. */
-function mail_audience_rows($aud, $email = '')
+function mail_audience_rows($aud, $email = '', $name = '')
 {
     $now = time();
     $base = "SELECT id, name, email, plan, plan_expires, CAST(timestamp AS UNSIGNED) AS joined, last_login FROM loginadmin WHERE role = 2 AND status = 1 AND email LIKE '%@%'";
     switch ($aud) {
         case 'one':
-            return db_rows($base . ' AND email = ? LIMIT 1', 's', [trim((string) $email)]);
+            $rows = db_rows($base . ' AND email = ? LIMIT 1', 's', [trim((string) $email)]);
+            // Not a customer (any e-mail typed by the Super Admin): a mail to that address alone.
+            return $rows ?: mail_guest_rows($email, $name);
         case 'free':
             return db_rows($base . " AND (plan = 'free' OR plan_expires < ?) ORDER BY id", 'i', [$now]);
         case 'trial':
@@ -587,7 +599,7 @@ function mail_compose_build(array $m, array $u)
 function mail_queue_compose(array $m, $by)
 {
     global $conn;
-    $rows = mail_audience_rows($m['audience'], $m['email'] ?? '');
+    $rows = mail_audience_rows($m['audience'], $m['email'] ?? '', $m['name'] ?? '');
     $kind = $m['audience'] === 'one' ? 'personal' : (($m['kind'] ?? '') === 'notice' ? 'notice' : 'broadcast');
     $m['kind'] = $kind;
     $n = 0;

@@ -44,6 +44,11 @@ if (isset($_GET['view']) || isset($_GET['preview'])) {
 /* ------------------------------- Actions ------------------------------- */
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $act = input($_POST, 'action', 20);
+    // "Someone else" in the customer list: use the e-mail typed below it.
+    if (($_POST['email'] ?? '') === '__other') {
+        $_POST['email'] = trim((string) ($_POST['other_email'] ?? ''));
+    }
+    $otherName = trim(mb_substr((string) ($_POST['other_name'] ?? ''), 0, 100));
     $back = $self . '?' . http_build_query(array_intersect_key($_GET, array_flip(['tab', 'type', 'status', 'q', 'from', 'to', 'all', 'page', 'per'])));
     if ($act === 'resend') {
         $id = (int) ($_POST['id'] ?? 0);
@@ -95,8 +100,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $t = input($_POST, 'type', 20);
         $email = trim((string) ($_POST['email'] ?? ''));
         $u = db_rows("SELECT id, name, email, plan, plan_expires, CAST(timestamp AS UNSIGNED) AS joined, last_login FROM loginadmin WHERE email = ? AND role = 2 LIMIT 1", 's', [$email]);
+        $guest = !$u;
+        if ($guest) {
+            $u = mail_guest_rows($email, $otherName);
+        }
         if (!isset($auto[$t]) || $t === 'signup' || !$u) {
-            flash('error', 'No customer with that e-mail.');
+            flash('error', 'Pick a customer or type a valid e-mail address.');
+        } elseif ($guest && !in_array($t, ['review', 'festival'], true)) {
+            flash('error', 'This mail talks about their account, so it only goes to a customer. To someone else you can send the Review or Festival mail here, or write your own mail in "Write a mail".');
         } else {
             $ok = mail_send_to_user($t, $u[0], $me);
             flash($ok ? 'success' : 'error', $ok ? 'Sent to ' . $email . '.' : 'Not sent: this mail does not apply to that customer right now, or sending failed (see the log).');
@@ -105,6 +116,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $m = [
             'audience' => input($_POST, 'audience', 10),
             'email' => trim((string) ($_POST['email'] ?? '')),
+            'name' => $otherName,
             'kind' => input($_POST, 'kind', 10) === 'notice' ? 'notice' : 'broadcast',
             'subject' => trim((string) ($_POST['subject'] ?? '')),
             'message' => trim((string) ($_POST['message'] ?? '')),
@@ -119,7 +131,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             flash('error', 'The button link must start with https://');
         } elseif ($act === 'compose_test') {
             $meRow = db_rows('SELECT id, name, email, plan, plan_expires, CAST(timestamp AS UNSIGNED) AS joined, last_login FROM loginadmin WHERE id = ?', 'i', [$me]);
-            $sample = mail_audience_rows($m['audience'], $m['email']);
+            $sample = mail_audience_rows($m['audience'], $m['email'], $m['name']);
             $u = $sample ? $sample[0] : $meRow[0];
             list($subject, $html) = mail_compose_build($m, $u);
             mail_context(['type' => 'test', 'user_id' => $me, 'by' => $me]);
@@ -336,7 +348,7 @@ include __DIR__ . '/../header.php';
             <form method="post" class="row g-2 align-items-end">
                 <input type="hidden" name="action" value="auto_one">
                 <div class="col-md-4"><label class="form-label small mb-1">Mail</label><select name="type" class="form-select"><?php foreach ($auto as $t => $info): if ($t === 'signup') { continue; } ?><option value="<?= e($t) ?>"><?= e($types[$t][0]) ?></option><?php endforeach; ?></select></div>
-                <div class="col-md-5"><label class="form-label small mb-1">Customer</label><select name="email" class="form-select" data-search required><option value="">Pick a customer…</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select></div>
+                <div class="col-md-5"><label class="form-label small mb-1">Customer</label><select name="email" class="form-select" data-search required><option value="">Pick a customer…</option><option value="__other">+ Someone else (type an e-mail)</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select><div class="pb-mail-other row g-2 mt-0" hidden><div class="col-sm-7"><input type="email" name="other_email" class="form-control" placeholder="anyone@company.com" value=""></div><div class="col-sm-5"><input type="text" name="other_name" class="form-control" maxlength="100" placeholder="Name (optional)" value=""></div></div></div>
                 <div class="col-md-3"><button class="btn btn-success w-100"><i class="ri-send-plane-line"></i> Send</button></div>
             </form>
         </div></div>
@@ -362,8 +374,8 @@ include __DIR__ . '/../header.php';
                                 </select>
                             </div>
                             <div class="col-12" id="pb-mail-one"<?= $draft['audience'] === 'one' ? '' : ' hidden' ?>>
-                                <label class="form-label small mb-1">Customer</label>
-                                <select name="email" class="form-select" data-search><option value="">Pick a customer…</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"<?= $draft['email'] === $cu['email'] ? ' selected' : '' ?>><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select>
+                                <label class="form-label small mb-1">Customer or any e-mail</label>
+                                <select name="email" class="form-select" data-search><?php $draftOther = $draft['email'] !== '' && !in_array($draft['email'], array_column($customers, 'email'), true); ?><option value="">Pick a customer…</option><option value="__other"<?= $draftOther ? ' selected' : '' ?>>+ Someone else (type an e-mail)</option><?php foreach ($customers as $cu): ?><option value="<?= e($cu['email']) ?>"<?= $draft['email'] === $cu['email'] ? ' selected' : '' ?>><?= e(trim($cu['name']) !== '' ? $cu['name'] . ' – ' . $cu['email'] : $cu['email']) ?></option><?php endforeach; ?></select><div class="pb-mail-other row g-2 mt-0"<?= $draftOther ? '' : ' hidden' ?>><div class="col-sm-7"><input type="email" name="other_email" class="form-control" placeholder="anyone@company.com" value="<?= $draftOther ? e($draft['email']) : '' ?>"></div><div class="col-sm-5"><input type="text" name="other_name" class="form-control" maxlength="100" placeholder="Name (optional)" value="<?= e($draft['name'] ?? '') ?>"></div></div>
                             </div>
                         </div>
                         <label class="form-label small mb-1">Subject</label>
@@ -422,6 +434,13 @@ include __DIR__ . '/../header.php';
         bootstrap.Modal.getOrCreateInstance(m).show();
     });
     document.addEventListener('change', function (e) {
+        if (e.target && e.target.matches('.pb-mails select[name=email]')) {
+            var box = e.target.form ? e.target.form.querySelector('.pb-mail-other') : null;
+            if (box) {
+                box.hidden = e.target.value !== '__other';
+                if (!box.hidden) { box.querySelector('input').focus(); }
+            }
+        }
         if (e.target && e.target.id === 'pb-mail-aud') {
             document.getElementById('pb-mail-one').hidden = e.target.value !== 'one';
         }
