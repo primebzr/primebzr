@@ -269,6 +269,13 @@ function pb_festival_offer_pct()
     return $f ? (int) $f['pct'] : 0;
 }
 
+/** The day the price notes show: the previewed one for the Super Admin's preview, else the running one. */
+function pb_festival_shown()
+{
+    $p = pb_festival_current(true);
+    return $p && $p['preview'] ? $p : pb_festival_current(false);
+}
+
 /** A plan price after the running festival offer. */
 function pb_festival_price($price)
 {
@@ -300,11 +307,12 @@ function pb_festival_emoji(array $f)
 /** Under a plan price while an offer runs: '% OFF' tag on the card ($tag) and 'Christmas price · you save X'. */
 function pb_festival_save_html($plan, $cur, $tag = true)
 {
-    $f = pb_festival_current(false);
+    $f = pb_festival_shown();
     if (!$f || $f['pct'] <= 0 || $plan === 'free') {
         return '';
     }
-    $save = plan_price_full($plan, $cur) - plan_price($plan, $cur);
+    $full = plan_price_full($plan, $cur);
+    $save = $f['preview'] ? $full - (int) round($full * (100 - (int) $f['pct']) / 100) : $full - plan_price($plan, $cur);
     if ($save <= 0) {
         return '';
     }
@@ -428,7 +436,7 @@ function pb_festival_ride($slug)
 /** Offer strip above plan prices (website pricing, home, Billing) while a real offer runs. */
 function pb_festival_offer_banner_html()
 {
-    $f = pb_festival_current(false);
+    $f = pb_festival_shown();
     if (!$f || $f['pct'] <= 0) {
         return '';
     }
@@ -438,7 +446,7 @@ function pb_festival_offer_banner_html()
         . 'background:linear-gradient(135deg,' . e($f['theme'][0]) . ',' . e($f['theme'][1]) . ');box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:600">'
         . (($wr = pb_festival_art($f['slug'], 'wreath')) !== '' ? '<img src="' . e($wr) . '" alt="" width="52" height="46" style="width:52px;height:auto;margin:-8px 0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))">' : '<span style="font-size:24px;line-height:1">🎁</span>')
         . '<span style="flex:1;min-width:200px">' . e($note) . '<span style="display:block;font-size:13px;opacity:.95">⏳ Hurry, ends in <b data-pb-end="' . (strtotime($f['to'] . ' 23:59:59') * 1000) . '" style="font-variant-numeric:tabular-nums"></b></span></span>'
-        . '<span style="background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600">Prices below already include it</span></div>';
+        . '<span style="background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600">' . ($f['preview'] ? 'Preview only · real prices are not changed' : 'Prices below already include it') . '</span></div>';
 }
 
 /** String of twinkling lights along the top edge of the top bar. */
@@ -645,7 +653,7 @@ function pb_festival_html($where = 'site')
         . 'if(!dash){H=ph?30:36;W=pic?H*1.5:H*ride.length*0.55;b0=br.left+(ph?6:16);b1=br.right-(ph?6:16);}if(ph&&b1-b0<W+4){var k2=(b1-b0-4)/W;if(H*k2>=16){H*=k2;W*=k2;}}if(b1-b0<W+(ph?4:10)){return;}var dx=Math.max(0,b1-b0-W);sa=document.createElement("div");sa.className="pb-santa";sa.__w=Math.round(br.width);if(window.__pbSantaOnce){sa.style.animation="none";}window.__pbSantaOnce=1;sa.setAttribute("aria-hidden","true");'
         . 'sa.style.left=(b0-br.left)+"px";sa.style.top=(dash?(18+(br.height-18-H)/2):(bar.clientHeight+2))+"px";if(!dash){sa.className+=" pb-santa-under";}sa.style.height=H+"px";'
         . 'var m=document.createElement("div"),fl=document.createElement("div"),bo=document.createElement("div");m.className="pb-santa-m";fl.className=pic?"pb-santa-f":"";bo.className="pb-santa-b";'
-        . 'm.style.setProperty("--dx",dx+"px");m.style.setProperty("--t",Math.max(8,dx/(dash||ph?25:60))+"s");fl.style.setProperty("--t",Math.max(8,dx/(dash||ph?25:60))+"s");m.style.height=fl.style.height=bo.style.height="100%";'
+        . 'm.style.setProperty("--dx",dx+"px");m.style.setProperty("--t",Math.max(8,dx/(dash?28:(ph?25:24)))+"s");fl.style.setProperty("--t",Math.max(8,dx/(dash?28:(ph?25:24)))+"s");m.style.height=fl.style.height=bo.style.height="100%";'
         . 'if(pic){var im=new Image();im.src=pic;im.alt="";bo.appendChild(im);}else{bo.className+=" pb-santa-e";bo.style.fontSize=Math.round(H*0.8)+"px";bo.textContent=ride;}'
         . 'fl.appendChild(bo);m.appendChild(fl);sa.appendChild(m);bar.appendChild(sa);}'
         . 'var rt=null;function later(){clearTimeout(rt);rt=setTimeout(place,250);}setTimeout(place,300);window.addEventListener("load",later);window.addEventListener("resize",later);var bh0=bar?bar.offsetHeight:0;window.addEventListener("scroll",function(){if(bar){bar.classList.toggle("pb-santa-hide",window.scrollY>60);}if(bar&&bar.offsetHeight!==bh0){bh0=bar.offsetHeight;later();}},{passive:true});'
