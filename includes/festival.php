@@ -336,7 +336,7 @@ function pb_festival_offer_banner_html()
     $note = str_replace(['{pct}', '{till}'], [(string) $f['pct'], date('j M', strtotime($f['to']))], $note);
     return '<div class="pb-offer-strip" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px 16px;border-radius:14px;color:#fff;'
         . 'background:linear-gradient(135deg,' . e($f['theme'][0]) . ',' . e($f['theme'][1]) . ');box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:600">'
-        . '<span style="font-size:24px;line-height:1">🎁</span><span style="flex:1;min-width:200px">' . e($note) . '</span>'
+        . '<span style="font-size:24px;line-height:1">🎁</span><span style="flex:1;min-width:200px">' . e($note) . '<span style="display:block;font-size:13px;opacity:.95">⏳ Hurry, ends in <b data-pb-end="' . (strtotime($f['to'] . ' 23:59:59') * 1000) . '" style="font-variant-numeric:tabular-nums"></b></span></span>'
         . '<span style="background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600">Prices below already include it</span></div>';
 }
 
@@ -351,7 +351,22 @@ function pb_festival_lights_html()
     return '<div class="pb-ladi" id="pbLadi" aria-hidden="true">' . $h . '</div>';
 }
 
-/** The festive greeting card, line, lights, moving picture and falling decorations. $where: 'site' or 'dash'. */
+/** Cap put on the logo for some days ('' = none): a Santa cap at Christmas, a party cap at New Year. */
+function pb_festival_hat_html($slug)
+{
+    if ($slug === 'christmas') {
+        return '<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M8 40C12 20 28 6 48 8c-4 6-6 14-4 24z" style="fill:#dc2626!important"/>'
+            . '<path d="M48 8c4 2 6 6 6 10" style="stroke:#dc2626!important;fill:none!important" stroke-width="7" stroke-linecap="round"/>'
+            . '<rect x="2" y="36" width="46" height="11" rx="5.5" style="fill:#fff!important" stroke="#e5e7eb"/><circle cx="55" cy="22" r="6.5" style="fill:#fff!important" stroke="#e5e7eb"/></svg>';
+    }
+    if ($slug === 'new_year' || $slug === 'childrens') {
+        return '<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 6L35 46H5z" style="fill:#4f46e5!important"/>'
+            . '<path d="M14 22h12l2.5 7h-17zM9.5 34h21l2.5 7h-26z" style="fill:#facc15!important"/><circle cx="20" cy="6" r="5" style="fill:#db2777!important"/></svg>';
+    }
+    return '';
+}
+
+/** The festive greeting card, welcome popup, line, lights, logo cap, moving picture and falling decorations. $where: 'site' or 'dash'. */
 function pb_festival_html($where = 'site')
 {
     $f = pb_festival_current();
@@ -375,16 +390,21 @@ function pb_festival_html($where = 'site')
     $isAdmin = function_exists('is_superadmin') && is_superadmin();
     if ($where === 'dash') {
         $link = $isAdmin ? main_url() . '/dashboard/superadmin/festivals' : main_url() . '/dashboard/billing';
-        $btn = $isAdmin ? 'Settings' : ($offer !== '' ? 'Get offer' : '');
+        $btn = $isAdmin ? 'Settings' : ($offer !== '' ? 'Grab offer' : '');
     } else {
         $link = main_url() . '/pricing';
-        $btn = $offer !== '' ? 'See plans' : '';
+        $btn = $offer !== '' ? 'Grab offer' : '';
     }
     $key = $f['slug'] . '-' . $f['to'] . ($f['preview'] ? '-p' : '');
     $vars = '--f1:' . e($c1) . ';--f2:' . e($c2);
     $pic = pb_festival_picture_url($f['slug']);
     $ride = $pic === '' ? pb_festival_ride($f['slug']) : '';
     $snow = $f['slug'] === 'christmas';
+    $endMs = strtotime($f['to'] . ' 23:59:59') * 1000;
+    $hat = pb_festival_hat_html($f['slug']);
+    $site = (string) setting('site_name');
+    // The welcome popup: once per day for visitors and customers (not for the Super Admin, except in a preview).
+    $pop = $f['preview'] || !($where === 'dash' && $isAdmin);
     $h = '<style>'
         . '.pb-fest-line{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;pointer-events:none;background:linear-gradient(90deg,var(--f1),var(--f2),#facc15,var(--f1));background-size:200% 100%;animation:pbFestSlide 6s linear infinite}'
         . '.pb-ladi{position:absolute;left:0;right:0;top:0;height:18px;display:flex;overflow:hidden;pointer-events:none;z-index:4}'
@@ -408,15 +428,54 @@ function pb_festival_html($where = 'site')
         . '@media(max-width:991.98px){.pb-fest{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom));gap:8px;padding:8px 10px}.pb-fest:not(.pb-fest-dash){right:84px}.pb-fl{display:none!important}.pb-fs{display:inline!important}'
         . '.pb-fest-e{font-size:24px}.pb-fest-t b{font-size:14px}.pb-fest-t span{font-size:12px}.pb-fest-b{padding:5px 10px;font-size:12px}.pb-ladi span{width:24px}}'
         . '@media(prefers-reduced-motion:reduce){.pb-fest-fall{display:none}.pb-fest,.pb-fest-e,.pb-fest-line,.pb-ladi span:after,.pb-santa,.pb-santa-m,.pb-santa-f,.pb-santa-b{animation:none!important}}'
-        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-ladi,.pb-santa{display:none}}'
+        . '.pb-hat-host{position:relative!important}.pb-hat{position:absolute;z-index:6;pointer-events:none;transform:rotate(-16deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}.pb-hat svg{display:block;width:100%;height:auto}'
+        . '.pb-fest-cd{display:block;font-weight:700;margin-top:2px}.pb-fest-cd b{font-variant-numeric:tabular-nums}'
+        . '.pb-pulse{animation:pbPulseBtn 1.6s ease-in-out infinite}@keyframes pbPulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}'
+        . '.pb-fpop{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);animation:pbFadeIn .3s ease-out}'
+        . '.pb-fpop[hidden]{display:none}.pb-fpop-c{position:relative;width:100%;max-width:440px;background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pbPopIn .45s cubic-bezier(.2,1.4,.4,1);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937}'
+        . '.pb-fpop-top{background:linear-gradient(135deg,var(--f1),var(--f2));color:#fff;padding:22px 20px 18px;position:relative}.pb-fpop-top img{height:120px;width:auto;max-width:100%;display:block;margin:-6px auto 6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:pbSantaBob 1.2s ease-in-out infinite alternate}'
+        . '.pb-fpop-e{font-size:58px;line-height:1;margin-bottom:6px;animation:pbFestPulse 1.8s ease-in-out infinite}.pb-fpop h3{margin:0;font-size:27px;font-weight:800;color:#fff;letter-spacing:-.3px}.pb-fpop-top p{margin:6px 0 0;opacity:.95;font-size:14.5px}'
+        . '.pb-fpop-body{padding:18px 22px 22px}.pb-fpop-big{font-size:46px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--f1),var(--f2));-webkit-background-clip:text;background-clip:text;color:transparent}'
+        . '.pb-fpop-sub{font-weight:600;color:#374151;margin:4px 0 12px}.pb-cd-chips{display:flex;justify-content:center;gap:8px;margin:0 0 16px}.pb-cd-chips span{min-width:56px;padding:7px 4px;border-radius:12px;background:#f3f4f6;font-size:11px;color:#6b7280;text-transform:uppercase}'
+        . '.pb-cd-chips b{display:block;font-size:21px;color:#111827;font-variant-numeric:tabular-nums}.pb-fpop-b{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:30px;padding:13px 26px;font-weight:800;font-size:16px;color:#fff!important;text-decoration:none!important;'
+        . 'background:linear-gradient(135deg,var(--f1),var(--f2));box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;animation:pbPulseCta 1.6s ease-in-out infinite}.pb-fpop-l{display:block;margin:10px auto 0;background:none;border:0;color:#6b7280;font-size:13px;cursor:pointer}'
+        . '.pb-fpop-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:20px;line-height:32px;padding:0;cursor:pointer;z-index:2}'
+        . '.pb-fpop-conf{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}.pb-fpop-conf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:pbConf 2.6s ease-in forwards}'
+        . '@keyframes pbConf{to{transform:translateY(560px) rotate(540deg);opacity:.2}}@keyframes pbPulseCta{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes pbFadeIn{from{opacity:0}}@keyframes pbPopIn{from{transform:scale(.7);opacity:0}}'
+        . '@media(prefers-reduced-motion:reduce){.pb-fpop,.pb-fpop-c,.pb-fpop-b,.pb-fpop-e,.pb-fpop-top img,.pb-pulse{animation:none!important}.pb-fpop-conf{display:none}}'
+        . '@media print{.pb-fest,.pb-fest-line,.pb-fest-fall,.pb-ladi,.pb-santa,.pb-fpop,.pb-hat{display:none}}'
         . '</style>';
     $h .= '<div class="pb-fest-line" style="' . $vars . '"></div>';
     $h .= '<template id="pbLadiT">' . pb_festival_lights_html() . '</template>';
+    if ($hat !== '') {
+        $h .= '<template id="pbHatT"><span class="pb-hat" aria-hidden="true">' . $hat . '</span></template>';
+    }
+    if ($pop) {
+        $ctaLink = $where === 'dash' ? main_url() . '/dashboard/billing' : main_url() . '/pricing';
+        $h .= '<div class="pb-fpop" id="pbFPop" hidden role="dialog" aria-modal="true" aria-labelledby="pbFPopT" style="' . $vars . '"><div class="pb-fpop-c">'
+            . '<button type="button" class="pb-fpop-x" aria-label="Close">&times;</button><div class="pb-fpop-conf"></div>'
+            . '<div class="pb-fpop-top">' . ($pic !== '' ? '<img src="' . e($pic) . '" alt="">' : '<div class="pb-fpop-e">' . $emoji . '</div>')
+            . '<h3 id="pbFPopT">' . e($f['greeting']) . '!' . ($f['preview'] ? ' <small style="font-size:12px;opacity:.8">(preview)</small>' : '') . '</h3>'
+            . '<p>Thank you for being part of the ' . e($site) . ' family. We are so happy to celebrate with you!</p></div>'
+            . '<div class="pb-fpop-body">';
+        if ($offer !== '') {
+            $h .= '<div class="pb-fpop-big">' . (int) $f['pct'] . '% OFF</div>'
+                . '<div class="pb-fpop-sub">' . ($f['txt'] !== '' ? e($offer) : 'on every plan · only till ' . e(date('j M', strtotime($f['to'])))) . '</div>'
+                . '<div style="font-size:13px;color:#b91c1c;font-weight:700;margin-bottom:8px">⏳ Hurry, the offer ends in</div>'
+                . '<div class="pb-cd-chips" data-pb-chips="' . $endMs . '"></div>'
+                . '<a class="pb-fpop-b" href="' . e($ctaLink) . '" data-no-pjax>🎁 Grab the offer now</a>'
+                . '<button type="button" class="pb-fpop-l">Maybe later</button>';
+        } else {
+            $h .= '<div class="pb-fpop-sub" style="margin-top:4px">Wishing you and your team joy, success and many good projects.</div>'
+                . '<button type="button" class="pb-fpop-b pb-fpop-ok">Thank you! 🙏</button>';
+        }
+        $h .= '</div></div></div>';
+    }
     $h .= '<div class="pb-fest' . ($where === 'dash' ? ' pb-fest-dash' : '') . '" id="pbFest" role="note" hidden style="' . $vars . '">'
         . '<span class="pb-fest-e" aria-hidden="true">' . $emoji . '</span>'
         . '<div class="pb-fest-t"><b>' . e($f['greeting']) . ($f['preview'] ? ' (preview)' : '') . '</b>'
-        . ($offer !== '' ? '<span class="pb-fl">' . e($offer) . '</span><span class="pb-fs">' . e($f['pct'] . '% off all plans till ' . date('j M', strtotime($f['to']))) . '</span>' : '<span>Warm wishes from ' . e((string) setting('site_name')) . '</span>') . '</div>'
-        . ($btn !== '' ? '<a class="pb-fest-b" href="' . e($link) . '" data-no-pjax>' . e($btn) . '</a>' : '')
+        . ($offer !== '' ? '<span class="pb-fl">' . e($offer) . '</span><span class="pb-fs">' . e($f['pct'] . '% off all plans till ' . date('j M', strtotime($f['to']))) . '</span><span class="pb-fest-cd">⏳ Ends in <b data-pb-end="' . $endMs . '"></b></span>' : '<span>Warm wishes from ' . e((string) setting('site_name')) . '</span>') . '</div>'
+        . ($btn !== '' ? '<a class="pb-fest-b' . ($offer !== '' && !($where === 'dash' && $isAdmin) ? ' pb-pulse' : '') . '" href="' . e($link) . '" data-no-pjax>' . e($btn) . '</a>' : '')
         . '<button type="button" class="pb-fest-x" aria-label="Close">&times;</button></div>';
     // Lights hang along the top bar; the picture (or the day's emoji) moves to and fro in the widest empty
     // part of the top bar, never over its text; it is left out when there is no room (phones).
@@ -438,6 +497,17 @@ function pb_festival_html($where = 'site')
         . 'var rt=null;function later(){clearTimeout(rt);rt=setTimeout(place,250);}setTimeout(place,300);window.addEventListener("load",later);window.addEventListener("resize",later);'
         . 'var st;try{st=window.localStorage;}catch(e){}'
         . 'if(!st||!st.getItem(k)){el.hidden=false;}'
+        . 'var ht=document.getElementById("pbHatT");if(ht){document.querySelectorAll(dash?".navbar-brand-box .logo-lg,.navbar-brand-box .logo-sm,.pb-m-logo":"#header .logo a").forEach(function(h){if(h.querySelector(".pb-hat")){return;}'
+        . 'var im=h.querySelector("img");if(!im){return;}h.classList.add("pb-hat-host");if(getComputedStyle(h).display==="inline"){h.style.display="inline-block";}var c=ht.content.firstElementChild.cloneNode(true);h.appendChild(c);'
+        . 'var fit=function(){var ih=im.offsetHeight;if(!ih){return;}var w=Math.max(22,Math.min(40,ih*0.72));c.style.width=w+"px";c.style.left=(im.offsetLeft-w*0.28)+"px";var room=im.getBoundingClientRect().top-8;c.style.top=(im.offsetTop-Math.min(w*0.58,Math.max(0,room)))+"px";};fit();im.addEventListener("load",fit);window.addEventListener("load",fit);window.addEventListener("resize",fit);});}'
+        . 'function two(n){return (n<10?"0":"")+n;}function cd(){var now=Date.now();'
+        . 'document.querySelectorAll("[data-pb-end]").forEach(function(b){var l=Math.max(0,+b.getAttribute("data-pb-end")-now),d=Math.floor(l/864e5),hh=Math.floor(l/36e5)%24,mm=Math.floor(l/6e4)%60,ss=Math.floor(l/1e3)%60;b.textContent=l<=0?"today":(d?d+"d ":"")+two(hh)+"h "+two(mm)+"m "+two(ss)+"s";});'
+        . 'document.querySelectorAll("[data-pb-chips]").forEach(function(b){var l=Math.max(0,+b.getAttribute("data-pb-chips")-now),v=[Math.floor(l/864e5),Math.floor(l/36e5)%24,Math.floor(l/6e4)%60,Math.floor(l/1e3)%60],n=["days","hours","mins","secs"],o="";v.forEach(function(x,i){o+="<span><b>"+two(x)+"</b>"+n[i]+"</span>";});b.innerHTML=o;});}'
+        . 'cd();setInterval(cd,1000);'
+        . 'var pp=document.getElementById("pbFPop"),pk="pbFPop:"+k;if(pp&&(' . ($f['preview'] ? 'true' : 'false') . '||!st||!st.getItem(pk))){setTimeout(function(){pp.hidden=false;try{st.setItem(pk,"1");}catch(e){}'
+        . 'if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var cf=pp.querySelector(".pb-fpop-conf"),cc=["#facc15","#ef4444","#22c55e","#3b82f6","#ec4899",' . json_encode($c1) . ',' . json_encode($c2) . '];for(var i=0;i<36;i++){var q=document.createElement("i");q.style.left=(Math.random()*100)+"%";q.style.background=cc[i%cc.length];q.style.animationDelay=(Math.random()*.9)+"s";cf.appendChild(q);}}'
+        . 'var b=pp.querySelector(".pb-fpop-b");if(b){b.focus();}},' . ($f['preview'] ? 600 : 1800) . ');'
+        . 'var shut=function(){pp.hidden=true;};pp.querySelectorAll(".pb-fpop-x,.pb-fpop-l,.pb-fpop-ok").forEach(function(x){x.addEventListener("click",shut);});pp.addEventListener("click",function(e){if(e.target===pp){shut();}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){shut();}});}'
         . 'var box=null;el.querySelector(".pb-fest-x").addEventListener("click",function(){el.remove();if(box){box.remove();}try{st.setItem(k,"1");}catch(e){}});'
         . 'if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){return;}'
         . 'var keep=' . ($snow ? 'true' : 'false') . '||!dash,s;try{s=window.sessionStorage;}catch(e){}'
