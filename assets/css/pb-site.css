@@ -107,7 +107,7 @@ html{scroll-behavior:smooth}
 .pb-price-card li i{color:#10b981;margin-right:6px}.pb-price-card li.off{color:#98a2b3}.pb-price-card li.off i{color:#98a2b3}
 .pb-compare th,.pb-compare td{padding:14px;vertical-align:middle}.pb-compare thead th{background:var(--pb-soft)}
 
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.pb-reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){body:not(.pb-fest-on) *{animation:none!important;transition:none!important}.pb-reveal{opacity:1;transform:none}}
 @media (max-width: 991px){.pb-hero-site{padding:130px 0 60px}.pb-float-card{display:none}.pb-section{padding:60px 0}}
 
 /* Sticky header: always visible, turns frosted white after scrolling. */
