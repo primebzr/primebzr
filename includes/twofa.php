@@ -21,10 +21,10 @@
  * partners and customers), and the profile hides the setup card.
  * Saved authenticator keys and backup codes are kept, so switching back to
  * true restores two-step login exactly as it was.
- * TODO: set back to true once the superadmin is set up on the server.
+ * Switched on 23 Dec 2026 (owner asked for it).
  */
 if (!defined('PB_TWOFA_ON')) {
-    define('PB_TWOFA_ON', false);
+    define('PB_TWOFA_ON', true);
 }
 
 /* ------------------------------- TOTP ------------------------------ */
