@@ -510,6 +510,23 @@ function pb_migrate(mysqli $db, $out)
         KEY `idx_inv_license` (`license_id`),
         KEY `idx_inv_number` (`number`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    // Invoices for any sale (Super Admin > Invoices): who it is for, several lines, date, paid or not.
+    foreach ([
+        'user_id' => 'int(11) NOT NULL DEFAULT 0',
+        'bill_name' => "varchar(150) NOT NULL DEFAULT ''",
+        'bill_email' => "varchar(190) NOT NULL DEFAULT ''",
+        'bill_phone' => "varchar(40) NOT NULL DEFAULT ''",
+        'bill_address' => "varchar(400) NOT NULL DEFAULT ''",
+        'bill_gstin' => "varchar(20) NOT NULL DEFAULT ''",
+        'items_json' => 'text NULL',
+        'invoice_date' => 'int(11) NOT NULL DEFAULT 0',
+        'status' => "varchar(10) NOT NULL DEFAULT 'paid'",
+    ] as $col => $def) {
+        if (!column_exists($db, 'store_invoices', $col)) {
+            $db->query("ALTER TABLE `store_invoices` ADD `$col` $def");
+            $out("Added store_invoices.$col.");
+        }
+    }
     // E-mails typed on the sign-up form, so a half-finished sign-up can get one reminder.
     $db->query('CREATE TABLE IF NOT EXISTS `signup_leads` (
         `id` int(11) NOT NULL AUTO_INCREMENT,

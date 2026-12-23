@@ -1138,7 +1138,7 @@ require_once __DIR__ . '/plugins.php';
 /* applies database migrations and imports the built-in guides once.  */
 /* No SSH needed on shared hosting. Bump PB_SCHEMA_VERSION on change. */
 /* ------------------------------------------------------------------ */
-define('PB_SCHEMA_VERSION', '2026.12.23h');
+define('PB_SCHEMA_VERSION', '2026.12.23i');
 if (isset($conn) && $conn instanceof mysqli && setting('schema_version', '') !== PB_SCHEMA_VERSION) {
     try {
         $pbLock = (int) $conn->query("SELECT GET_LOCK('primebzr_migrate', 20)")->fetch_row()[0];

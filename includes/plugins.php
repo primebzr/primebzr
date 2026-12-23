@@ -700,16 +700,62 @@ function pb_sample_plugin_zip()
 
 /* ===================== PrimeBzr: invoices, reviews, buyer mails ===================== */
 
-/** Makes an invoice for a store sale. Returns the invoice row. */
-function pb_store_invoice_create($licenseId, $item, $amount, $via, $ref = '', $orderId = 0, $note = '')
+/**
+ * Makes an invoice for any sale. $d: license_id, user_id, order_id, bill_name, bill_email, bill_phone,
+ * bill_address, bill_gstin, items [[description, qty, rate], ...], paid_via, ref, note, date (timestamp),
+ * status (paid / unpaid). Returns the invoice row.
+ */
+function pb_invoice_create(array $d)
 {
+    $items = [];
+    $total = 0.0;
+    foreach ((array) ($d['items'] ?? []) as $it) {
+        $desc = mb_substr(trim((string) ($it[0] ?? '')), 0, 200);
+        $qty = max(0, round((float) ($it[1] ?? 1), 2));
+        $rate = max(0, round((float) ($it[2] ?? 0), 2));
+        if ($desc === '' || $qty <= 0) {
+            continue;
+        }
+        $items[] = [$desc, $qty, $rate];
+        $total += $qty * $rate;
+    }
     $token = bin2hex(random_bytes(16));
-    db_exec('INSERT INTO store_invoices (license_id, plugin_order_id, item, amount, paid_via, ref, note, token, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', 'iisissssii',
-        [(int) $licenseId, (int) $orderId, mb_substr((string) $item, 0, 200), (int) $amount, mb_substr((string) $via, 0, 40), mb_substr((string) $ref, 0, 80), mb_substr((string) $note, 0, 300), $token, time(), (int) current_user_id()]);
+    $s = function ($k, $len) use ($d) {
+        return mb_substr(trim((string) ($d[$k] ?? '')), 0, $len);
+    };
+    db_exec('INSERT INTO store_invoices (license_id, user_id, plugin_order_id, item, amount, paid_via, ref, note, token, created_at, created_by, bill_name, bill_email, bill_phone, bill_address, bill_gstin, items_json, invoice_date, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', 'iiisissssiissssssis', [
+        (int) ($d['license_id'] ?? 0), (int) ($d['user_id'] ?? 0), (int) ($d['order_id'] ?? 0),
+        $items ? mb_substr($items[0][0] . (count($items) > 1 ? ' + ' . (count($items) - 1) . ' more' : ''), 0, 200) : '',
+        (int) round($total), $s('paid_via', 40), $s('ref', 80), $s('note', 300), $token, time(), (int) current_user_id(),
+        $s('bill_name', 150), $s('bill_email', 190), $s('bill_phone', 40), $s('bill_address', 400), strtoupper($s('bill_gstin', 20)),
+        json_encode($items, JSON_UNESCAPED_UNICODE), (int) ($d['date'] ?? 0) ?: time(), ($d['status'] ?? 'paid') === 'unpaid' ? 'unpaid' : 'paid',
+    ]);
     global $conn;
     $id = (int) $conn->insert_id;
     db_exec('UPDATE store_invoices SET number = ? WHERE id = ?', 'si', [(string) (setting('invoice_prefix') ?: 'INV') . '-' . date('Y') . '-' . sprintf('%04d', $id), $id]);
     return db_rows('SELECT * FROM store_invoices WHERE id = ?', 'i', [$id])[0];
+}
+
+/** Invoice for a sold copy (dashboard or plugin): the buyer of the license is the customer. */
+function pb_store_invoice_create($licenseId, $item, $amount, $via, $ref = '', $orderId = 0, $note = '')
+{
+    $l = db_rows('SELECT * FROM licenses WHERE id = ?', 'i', [(int) $licenseId]);
+    $l = $l ? $l[0] : [];
+    return pb_invoice_create(['license_id' => $licenseId, 'order_id' => $orderId, 'items' => [[$item, 1, $amount]], 'paid_via' => $via, 'ref' => $ref, 'note' => $note,
+        'bill_name' => $l['buyer_name'] ?? '', 'bill_email' => $l['buyer_email'] ?? '', 'bill_phone' => $l['buyer_phone'] ?? '']);
+}
+
+/** Mails an invoice link to its customer. */
+function pb_invoice_mail(array $inv)
+{
+    if (!filter_var($inv['bill_email'], FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+    $paid = $inv['status'] !== 'unpaid';
+    return pb_send_mail($inv['bill_email'], 'Invoice ' . $inv['number'] . ' from ' . (setting('invoice_name') ?: setting('site_name')),
+        '<p>Hi ' . e(strtok((string) $inv['bill_name'], ' ') ?: 'there') . ',</p><p>' . ($paid ? 'Thank you for your payment of' : 'Here is your invoice for') . ' <b>₹' . number_format((int) $inv['amount']) . '</b>.</p>'
+        . '<p><a href="' . e(pb_store_invoice_url($inv)) . '">View / print invoice ' . e($inv['number']) . '</a></p>');
 }
 
 function pb_store_invoice_url(array $inv)

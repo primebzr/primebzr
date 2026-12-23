@@ -66,20 +66,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         db_exec('UPDATE licenses SET buyer_name = ?, buyer_email = ?, buyer_phone = ?, partner = ?, notes = ? WHERE id = ?', 'sssisi',
             [trim(input($_POST, 'buyer_name', 150)) ?: $lic['buyer_name'], trim(input($_POST, 'buyer_email', 190)), trim(input($_POST, 'buyer_phone', 40)), !empty($_POST['partner']) ? 1 : 0, trim(input($_POST, 'notes', 2000)), $id]);
         flash('success', 'Saved.');
-    } elseif ($act === 'invoice') {
-        $amount = max(0, (int) ($_POST['amount'] ?? 0));
-        $item = trim(input($_POST, 'item', 200));
-        if ($amount <= 0 || $item === '') {
-            flash('error', 'Please enter what was sold and the amount.');
-            safe_redirect($self . '?open=' . $id);
-        }
-        $inv = pb_store_invoice_create($id, $item, $amount, trim(input($_POST, 'paid_via', 40)), trim(input($_POST, 'ref', 80)), 0, trim(input($_POST, 'note', 300)));
-        log_activity('invoice_made', $inv['number'] . ' ' . $lic['lic_key']);
-        if (!empty($_POST['mail']) && filter_var($lic['buyer_email'], FILTER_VALIDATE_EMAIL)) {
-            pb_send_mail($lic['buyer_email'], 'Invoice ' . $inv['number'], '<p>Hi ' . e(strtok((string) $lic['buyer_name'], ' ')) . ',</p><p>Thank you for your payment of ₹' . number_format($amount) . ' for ' . e($item) . '.</p><p>Invoice ' . e($inv['number']) . ': <a href="' . e(pb_store_invoice_url($inv)) . '">view / print</a></p>');
-        }
-        flash('success', 'Invoice ' . $inv['number'] . ' made. The buyer also sees it in their Plugin store.');
-        safe_redirect($self . '?open=' . $id);
     } elseif ($act === 'grant') {
         $pid = (int) ($_POST['plugin_id'] ?? 0);
         $len = in_array($_POST['len'] ?? '', ['once', 'month', 'year'], true) ? $_POST['len'] : 'once';
@@ -185,19 +171,10 @@ include __DIR__ . '/../header.php';
                                     <?php if ($r['status'] === 'active'): ?><button class="btn btn-sm btn-soft-danger" name="action" value="block" onclick="return confirm('Switch this license off? That dashboard pauses (survey links keep working).');"><i class="ri-forbid-line"></i> Switch off</button>
                                     <?php else: ?><button class="btn btn-sm btn-soft-success" name="action" value="unblock"><i class="ri-check-line"></i> Switch on</button><?php endif; ?>
                                 </form>
-                                <button class="btn btn-sm btn-soft-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#lic-edit-<?= (int) $r['id'] ?>"><i class="ri-edit-line"></i> Edit / invoice</button>
+                                <button class="btn btn-sm btn-soft-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#lic-edit-<?= (int) $r['id'] ?>"><i class="ri-edit-line"></i> Edit</button>
+                                <a class="btn btn-sm btn-soft-primary" href="<?= e(main_url()) ?>/dashboard/superadmin/invoices?l=<?= (int) $r['id'] ?>"><i class="ri-bill-line"></i> Make invoice</a>
                             </div>
                             <div class="collapse mt-2" id="lic-edit-<?= (int) $r['id'] ?>">
-                                <form method="post" class="row g-2 mb-2 pb-2 border-bottom">
-                                    <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                                    <div class="col-12 small fw-semibold">Make an invoice</div>
-                                    <div class="col-md-5"><input type="text" name="item" class="form-control form-control-sm" maxlength="200" value="Dashboard license (white-label)<?= (int) $r['partner'] ? ' with partner panel' : '' ?>" placeholder="What was sold"></div>
-                                    <div class="col-md-2 col-6"><input type="number" name="amount" min="1" class="form-control form-control-sm" placeholder="₹ amount"></div>
-                                    <div class="col-md-2 col-6"><select name="paid_via" class="form-select form-select-sm"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Razorpay</option><option>Cheque</option></select></div>
-                                    <div class="col-md-3"><input type="text" name="ref" class="form-control form-control-sm" maxlength="80" placeholder="Payment ref (optional)"></div>
-                                    <div class="col-md-9"><input type="text" name="note" class="form-control form-control-sm" maxlength="300" placeholder="Note on the invoice (optional)"></div>
-                                    <div class="col-md-3 d-flex gap-2 align-items-center"><label class="small text-nowrap"><input type="checkbox" name="mail" value="1" checked> Mail it</label><button class="btn btn-sm btn-primary" name="action" value="invoice">Make invoice</button></div>
-                                </form>
                                 <form method="post" class="row g-2">
                                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                                     <div class="col-md-4"><input type="text" name="buyer_name" class="form-control form-control-sm" value="<?= e($r['buyer_name']) ?>" placeholder="Buyer name"></div>
