@@ -27,6 +27,7 @@ $groups = [
         ['Which currencies can I pay in?', 'Indian Rupees (INR), US Dollars (USD), British Pounds (GBP) and Euros (EUR).'],
         ['Do you run offers or discounts?', 'Yes. On some festivals and special days (for example Christmas, New Year and Diwali) Basic and Pro prices drop for a few days. The pricing page then shows the offer, the old price struck through and when it ends.'],
         ['Can I get an invoice for my payment?', 'Yes. Every confirmed plan payment has an invoice. Ask from Help & Support in your dashboard and we email it to you.'],
+        setting('referral_enabled') === '1' ? ['Do you have a refer and earn programme?', 'Yes. Copy your link from Refer & earn in your dashboard. When someone joins with it and buys a plan, you get ' . max(1, min(365, (int) setting('referral_days'))) . ' free days added to your plan.'] : null,
         ['Is my plan renewed automatically?', 'No. Paid plans are not auto-renewed. When a plan ends, the account moves to Free and nothing is deleted.'],
         ['Will my surveys stop if I reach a limit?', 'No. Live surveys keep running. Limits only stop you from adding new projects, vendors or partners until you upgrade.'],
     ],
@@ -52,6 +53,9 @@ $groups = [
         ['Can I delete my account?', 'Yes. Contact us from the dashboard and we delete the account and its data.'],
     ],
 ];
+foreach ($groups as $gk => $g) {
+    $groups[$gk] = array_values(array_filter($g));
+}
 $all = [];
 foreach ($groups as $g) {
     $all = array_merge($all, $g);

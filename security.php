@@ -18,8 +18,10 @@ $items = [
     ['la-user-secret', 'Private vendor IDs', 'Your client\'s survey receives a ' . $site . ' respondent ID, never the vendor\'s own ID.'],
     ['la-fingerprint', 'Repeat-entry check', 'Repeat entries from the same IP on a project are stopped before they reach the client survey.'],
     ['la-history', 'Activity records', 'Logins and important changes are recorded with time, IP and device, so problems can be traced.'],
+    PB_TWOFA_ON ? ['la-mobile-alt', 'Two-step login', 'Turn on two-step login in your profile and sign in with a 6-digit code from an authenticator app. Team and vendor logins use it too.'] : null,
     ['la-lock', 'Encrypted connection', 'The website and dashboard are served over HTTPS, so data between your browser and us is encrypted.'],
 ];
+$items = array_values(array_filter($items));
 include __DIR__ . '/header.php';
 ?>
 <main id="main" class="site-main">
