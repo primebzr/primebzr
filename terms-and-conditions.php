@@ -7,14 +7,15 @@ $trial = (int) setting('trial_days');
 $legalSlug = 'terms-and-conditions';
 $legalTitle = 'Terms & Conditions';
 $legalLead = 'The rules for using ' . setting('site_name') . ': your account, plans and payments, fair use and what each side is responsible for.';
-$legalUpdated = '2026-12-22';
+$legalUpdated = '2026-12-23';
 $legalSections = [
     ['agree', 'Agreeing to these terms', "<p>By creating an account or using {$site}, you agree to these terms and to our <a href=\"" . e(main_url()) . "/privacy-policy\">Privacy Policy</a>. If you use {$site} for a company, you confirm that you may accept these terms for it.</p>"],
     ['service', 'The service', "<p>{$site} is an online dashboard for survey project and vendor management: projects and survey links, vendor entry and redirect links, live result counts, reports, CSV export and partner logins. We may improve, change or add features over time.</p>"],
     ['account', 'Your account', '<ul><li>Give correct details and keep your password private. You are responsible for what happens under your login and under the partner logins you create.</li><li>Tell us straight away at <a href="mailto:' . $mail . '">' . $mail . '</a> if you think someone else used your account.</li><li>One person or company per account. Do not share one login among many people; use partner logins instead.</li></ul>'],
     ['plans', 'Plans, trial and payments', '<ul><li>' . ($trial > 0 ? 'New accounts get a free Pro trial of ' . $trial . ' days. When it ends, the account moves to the Free plan automatically; nothing is charged.' : 'New accounts start on the Free plan.') . '</li>'
         . '<li>Paid plans are paid in advance for the period shown on the <a href="' . e(main_url()) . '/pricing">pricing page</a> (Basic per month, Pro per year). Prices may change for future periods, never for a period you already paid.</li>'
-        . '<li>You pay by UPI, bank transfer or the payment link shown in the dashboard and submit the transaction ID. The plan starts once we confirm the payment.</li>'
+        . '<li>You pay by UPI, bank transfer, PayPal / card or the payment link shown in the dashboard and submit the transaction ID. The plan starts once we confirm the payment.</li>'
+        . '<li>Seasonal offers: on some festivals and special days plan prices are lower for a few days. The lower price is shown on the pricing and billing pages and applies to payments made while the offer runs; it is not given back for earlier or later payments.</li>'
         . '<li>Plans do not renew automatically. When a plan ends, the account moves to the Free plan and your data stays; renew any time to get the paid limits back.</li>'
         . '<li>Plan limits (projects, vendors, partner logins, export) are shown in the dashboard. Live survey links keep working even above a limit.</li></ul>'
         . '<p>Refunds follow our <a href="' . e(main_url()) . '/return-policy">Refund Policy</a>.</p>'],

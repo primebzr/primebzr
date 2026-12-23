@@ -25,6 +25,8 @@ $groups = [
         ['Is the Free plan really free?', 'Yes, free forever with no card. It includes ' . (int) $free['projects'] . ' projects, ' . (int) $free['vendors'] . ' vendors and ' . (int) $free['partners'] . ' partner login.' . ($trial > 0 ? ' New accounts also get ' . $trial . ' days of Pro to try everything.' : '')],
         ['How do I pay?', $cur === 'INR' ? 'Pay by UPI or bank transfer, then submit the transaction ID on the pricing page or the Billing page in your dashboard. The plan is switched on after the payment is confirmed.' : 'Pay with PayPal, card or an international bank transfer, then submit the transaction ID on the pricing page or the Billing page. The plan is switched on after the payment is confirmed.'],
         ['Which currencies can I pay in?', 'Indian Rupees (INR), US Dollars (USD), British Pounds (GBP) and Euros (EUR).'],
+        ['Do you run offers or discounts?', 'Yes. On some festivals and special days (for example Christmas, New Year and Diwali) Basic and Pro prices drop for a few days. The pricing page then shows the offer, the old price struck through and when it ends.'],
+        ['Can I get an invoice for my payment?', 'Yes. Every confirmed plan payment has an invoice. Ask from Help & Support in your dashboard and we email it to you.'],
         ['Is my plan renewed automatically?', 'No. Paid plans are not auto-renewed. When a plan ends, the account moves to Free and nothing is deleted.'],
         ['Will my surveys stop if I reach a limit?', 'No. Live surveys keep running. Limits only stop you from adding new projects, vendors or partners until you upgrade.'],
     ],

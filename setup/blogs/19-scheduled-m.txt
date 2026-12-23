@@ -1,0 +1,691 @@
+=== GDPR for EU Respondents When You Already Follow UK GDPR
+cat: Data Quality & Fraud
+kw: EU GDPR UK GDPR difference, EU respondents surveys, European survey data protection, GDPR fieldwork
+desc: UK GDPR and EU GDPR are very similar, but they are separate rules. What fieldwork teams should keep in mind when projects cover both. Not legal advice.
+date: 2027-06-23
+---
+Many UK projects also include respondents in Europe. Since the UK left the EU, it has its own version of the GDPR. The two are very close, but they are separate, and some details can differ.
+
+## What stays the same
+- Collect only what you need.
+- Tell people clearly how their data is used.
+- Keep data safe and delete it when it is no longer needed.
+- Respect requests to see or delete data.
+
+## What to check
+- Where the data is stored and who can access it.
+- Whether data moves between the UK, the EU and other countries.
+- Which company is responsible for the data in each country.
+
+## Simple steps
+1. Write down where respondent data travels on each project.
+2. Agree responsibilities with clients in writing.
+3. Ask a qualified adviser when a project covers new countries.
+
+This is a general overview, not legal advice.
+
+## FAQ
+Q: Is following UK GDPR enough for EU respondents?
+A: The habits are almost the same, but check the details with an adviser for your case.
+Q: Does data transfer outside Europe need extra steps?
+A: Often yes. Ask your adviser which steps apply.
+
+=== Data Retention for Survey Projects: How Long Should You Keep Data?
+cat: Data Quality & Fraud
+kw: survey data retention, how long keep survey data, delete respondent data, data retention policy research
+desc: Keeping survey data forever adds risk. How to set a simple retention policy for respondent data and project files.
+date: 2027-06-24
+---
+Old project files are easy to forget, but they still hold personal data. Under UK GDPR and many US state laws, keeping data longer than needed is a risk.
+
+## Decide what to keep
+- Project records needed for invoices and accounts.
+- Respondent IDs and outcomes needed for reconciliation.
+- Raw data only as long as the client needs it.
+
+## Set clear periods
+- Agree a retention period with each client.
+- Delete or anonymise data when the period ends.
+- Keep a short note of what was deleted and when.
+
+## Make it a habit
+Review old projects every quarter. Deleting data on a schedule is easier than a big clean-up once a year.
+
+## FAQ
+Q: Can I keep anonymised data?
+A: Truly anonymised data has fewer limits, but make sure it cannot be linked back to people.
+Q: What about backups?
+A: Include backups in your policy, as they also hold data.
+
+=== Data Security Basics for Small Fieldwork Companies
+cat: Data Quality & Fraud
+kw: data security fieldwork company, protect survey data, small research company security, password security team
+desc: Clients in the UK and US ask suppliers about data security. Simple, practical steps small fieldwork companies can take today.
+date: 2027-06-25
+---
+You do not need a large IT team to protect project data. A few basic habits remove most everyday risks and make client security questionnaires easier to answer.
+
+## Simple steps
+- Use strong, unique passwords and a password manager.
+- Turn on two-step login wherever your tools offer it.
+- Give each team member their own account, never a shared login.
+- Remove access as soon as someone leaves.
+- Keep laptops updated and locked when not in use.
+
+## Handling files
+- Share data files through secure links, not open attachments.
+- Remove personal details before sharing where possible.
+- Delete old copies from downloads folders.
+
+## Be ready to explain
+Write a one-page summary of your security steps. Clients appreciate clear, honest answers.
+
+## FAQ
+Q: Do small companies get asked about security?
+A: Yes. Many UK and US clients check every supplier, whatever their size.
+Q: Is a shared team login acceptable?
+A: It is risky. Separate logins show who did what.
+
+=== Answering Client Security Questionnaires Without Stress
+cat: Growth & Business
+kw: supplier security questionnaire, vendor due diligence research, client onboarding questionnaire, security review supplier
+desc: UK and US agencies often send long questionnaires before adding a supplier. How to answer them clearly, honestly and quickly.
+date: 2027-06-26
+---
+Supplier questionnaires ask about data security, privacy, quality and company details. They can feel long, but most questions repeat from client to client.
+
+## Prepare once
+- Keep a master document with standard answers.
+- Update it when your processes change.
+- Store supporting documents, such as policies, in one place.
+
+## Answering well
+- Be honest. "Not yet, planned for next quarter" is better than a false yes.
+- Keep answers short and specific.
+- Ask the client when a question is unclear.
+
+## After submitting
+Note what each client asked, so you can improve your master document.
+
+## FAQ
+Q: What if I do not have a written policy?
+A: Write a simple one that matches what you really do.
+Q: How long do clients take to approve suppliers?
+A: It varies from days to weeks. Answer quickly to avoid delays.
+
+=== Team Access and Roles: Who Should See What in Fieldwork
+cat: PrimeBzr Guides
+kw: team access fieldwork, user roles research software, partner permissions, team logins survey
+desc: Not everyone in the team needs access to everything. How to set roles and permissions so work flows and data stays safe.
+date: 2027-06-27
+---
+As a fieldwork company grows, more people need access to projects. Giving everyone full access is easy, but it adds risk and makes mistakes more likely.
+
+## Simple role ideas
+- **Owner:** full access, billing and settings.
+- **Project managers:** projects, vendors and reports.
+- **Junior staff or partners:** only the projects they work on.
+
+## Good habits
+- Give each person their own login.
+- Review access every few months.
+- Remove access when someone leaves.
+
+## In PrimeBzr
+You can add team members and partners with their own logins and set what each partner is allowed to do. See [features](/features) for team access.
+
+## FAQ
+Q: Should partners see client prices?
+A: Usually not. Limit them to what they need.
+Q: How often should access be reviewed?
+A: At least every quarter, and whenever someone changes role.
+
+=== Exporting Fieldwork Reports for UK and US Clients
+cat: PrimeBzr Guides
+kw: export fieldwork report, survey project export, client report export, vendor report download
+desc: Clients and vendors often ask for reports during and after field. What to include and how to keep exports clean.
+date: 2027-06-28
+---
+A clean report saves many emails. Clients want progress and outcomes; vendors want their own results for reconciliation.
+
+## What a good report shows
+- Project name and ID.
+- Clicks, completes, terminations and overquotas.
+- Results per vendor.
+- Dates and time zone used.
+
+## Keep it clean
+- Remove columns the reader does not need.
+- Use clear file names with the project ID and date.
+- Share only the vendor's own data with each vendor.
+
+## In PrimeBzr
+Project and vendor reports can be exported from the dashboard, so you do not have to rebuild them in spreadsheets.
+
+## FAQ
+Q: How often should I send reports during field?
+A: Daily for most projects, more often for urgent ones.
+Q: Which format do clients prefer?
+A: Spreadsheet files are the most common. Ask each client.
+
+=== Understanding Conversion Rate in Survey Fieldwork
+cat: Survey Operations
+kw: survey conversion rate, clicks to completes, fieldwork conversion, vendor conversion
+desc: Conversion rate shows how many clicks become completes. What affects it and how to use it to manage vendors and timelines.
+date: 2027-06-29
+---
+Conversion rate is the share of clicks that end as completes. It is one of the first numbers a project manager checks after launch.
+
+## What affects conversion
+- Incidence: how many people qualify.
+- Survey length and difficulty.
+- Quotas closing during field.
+- Technical issues such as broken links.
+
+## How to use it
+- Compare conversion between vendors on the same project.
+- Watch for sudden drops that may signal a problem.
+- Use it to predict how much traffic you still need.
+
+## FAQ
+Q: Is low conversion always bad?
+A: Not always. Low incidence studies naturally convert less.
+Q: Can conversion be too high?
+A: Very high conversion on a hard audience can mean the screener is too easy to pass.
+
+=== Overquotas: Why They Happen and How to Reduce Them
+cat: Survey Operations
+kw: overquota survey, reduce overquotas, quota full respondents, fieldwork quotas
+desc: Overquotas waste respondents' time and vendors' traffic. Why they happen and simple steps to reduce them.
+date: 2027-06-30
+---
+An overquota happens when a respondent qualifies but their quota is already full. They are sent away without completing, which frustrates them and costs vendors traffic.
+
+## Why they happen
+- Quotas fill at different speeds.
+- Vendors keep sending traffic to closed groups.
+- Quotas are checked late in the survey.
+
+## How to reduce them
+- Ask quota questions early.
+- Tell vendors which groups are closed.
+- Close full quotas quickly and target remaining groups.
+
+## FAQ
+Q: Are overquotas paid?
+A: Usually not, though some agreements pay a small amount. Agree it before field.
+Q: Can overquotas hurt my reputation with vendors?
+A: Yes. High overquota rates make vendors less keen to work with you.
+
+=== Termination Rates: Reading What Screen-Outs Tell You
+cat: Survey Operations
+kw: survey termination rate, screen out rate, terminate analysis, fieldwork screen outs
+desc: High termination rates cost time and money. How to read screen-out data and fix the causes during fieldwork.
+date: 2027-07-01
+---
+A termination, or screen-out, happens when a respondent does not qualify. Every study has some, but unusual patterns point to problems.
+
+## Things to check
+- Which question causes most terminations.
+- Whether termination is higher for one vendor.
+- Whether the real incidence matches the quote.
+
+## Common fixes
+- Ask vendors to target the audience more closely.
+- Review screener wording with the client.
+- Update the client if incidence is lower than expected.
+
+## FAQ
+Q: Are terminations paid?
+A: Usually not. Some agreements pay a small fee for long screeners.
+Q: How quickly should I react to high terminations?
+A: Right after the soft launch, before full traffic arrives.
+
+=== Live Fieldwork Dashboards: What to Watch Every Hour
+cat: PrimeBzr Guides
+kw: live fieldwork dashboard, real time survey tracking, project monitoring, live reports survey
+desc: A live dashboard shows how fieldwork is moving. The numbers worth checking every hour and what they tell you.
+date: 2027-07-02
+---
+During busy field, waiting for end-of-day reports is too slow. A live view lets you react while there is still time.
+
+## Numbers to watch
+- Completes against target.
+- Completes per vendor.
+- Terminations and overquotas.
+- Sudden jumps or drops in traffic.
+
+## When to act
+- A vendor sends far more traffic than expected.
+- Completes stop for an hour during busy time.
+- Overquotas rise sharply.
+
+## In PrimeBzr
+The dashboard shows live results per project and per vendor, on desktop and on the phone app.
+
+## FAQ
+Q: Do I need to watch the dashboard all day?
+A: No. Regular checks at set times are enough for most projects.
+Q: What if traffic suddenly stops?
+A: Test the links, then contact vendors.
+
+=== Pausing a Vendor Mid-Project Without Losing the Relationship
+cat: Vendor Management
+kw: pause vendor survey, stop vendor traffic, vendor quality issue, vendor communication
+desc: Sometimes a vendor must be paused during field. How to do it quickly while keeping the relationship professional.
+date: 2027-07-03
+---
+Pausing a vendor protects the project when quality drops or quotas close. Done well, it does not damage the relationship.
+
+## When to pause
+- Quality checks show many bad completes.
+- Their quota or cap is full.
+- The client asks to stop a source.
+
+## How to do it
+1. Pause the vendor's link.
+2. Send a short, polite message with the reason.
+3. Share evidence if it is a quality issue.
+4. Agree next steps.
+
+## Restarting
+Restart only when the cause is fixed. Watch their traffic closely after restart.
+
+## FAQ
+Q: Should I warn the vendor before pausing?
+A: For quality problems, pause first and explain immediately after.
+Q: Will vendors be upset?
+A: Most understand when you are clear and fair.
+
+=== Paying Vendors on Time: Why It Matters for Your Supply
+cat: Vendor Management
+kw: pay sample vendors on time, vendor payments, supplier trust research, vendor payment terms
+desc: Vendors give priority to clients who pay on time. How good payment habits improve your access to quality sample.
+date: 2027-07-04
+---
+Vendors have limited traffic. When several buyers ask for the same audience, they often favour buyers who pay reliably.
+
+## Good habits
+- Agree payment terms before the project.
+- Reconcile quickly after field.
+- Pay on the agreed date.
+
+## When there is a delay
+Tell the vendor early and give a new date. Silence damages trust more than the delay itself.
+
+## Keep records
+Track which projects are paid and which are pending, so nothing is missed.
+
+## FAQ
+Q: Should I pay before the client pays me?
+A: Agree terms that work for both. Many companies pay vendors on fixed terms whatever the client does.
+Q: Do vendors offer better rates for faster payment?
+A: Sometimes. It is worth asking.
+
+=== Onboarding a New Vendor: A Simple Checklist
+cat: Vendor Management
+kw: onboard sample vendor, new supplier checklist, vendor setup survey, vendor onboarding
+desc: A clear onboarding process helps new vendors start well. A checklist covering details, links, quality rules and payments.
+date: 2027-07-05
+---
+The first project with a new vendor sets the tone. A simple checklist avoids misunderstandings.
+
+## Checklist
+1. Collect company details and contacts.
+2. Agree payment terms and currency.
+3. Share your quality rules and how rejections work.
+4. Set up their tracked link and test the redirects.
+5. Start with a small project.
+6. Review results and give feedback.
+
+## Communicate clearly
+Tell the vendor who to contact during field and how fast you expect replies.
+
+## FAQ
+Q: Should I sign an agreement?
+A: A simple written agreement helps, especially for payment and data rules.
+Q: How long should a trial last?
+A: One or two projects are usually enough to judge.
+
+=== Selling Fieldwork Services to UK Brands Directly
+cat: Growth & Business
+kw: sell research services UK brands, direct clients market research, UK brand research, fieldwork sales UK
+desc: Some fieldwork companies work directly with UK brands, not only agencies. What brands expect and how to approach them.
+date: 2027-07-06
+---
+Most fieldwork companies sell to agencies, but some UK brands run their own research and buy fieldwork directly. They expect clear advice as well as delivery.
+
+## What brands expect
+- Help to define the audience and sample size.
+- Simple reports that support decisions.
+- Strong data protection.
+
+## How to approach them
+- Focus on one sector you know well.
+- Share useful insights, not only service lists.
+- Offer a small first project.
+
+## Be careful
+Do not overpromise analysis you cannot deliver. Partner with researchers if needed.
+
+## FAQ
+Q: Will agencies mind if I sell to brands?
+A: Some might. Be transparent and avoid competing for their own clients.
+Q: Do brands pay more?
+A: They may pay for added advice, but they also expect more support.
+
+=== Selling Fieldwork Services to US Startups and Tech Companies
+cat: Growth & Business
+kw: research services US startups, tech company surveys, startup market research USA, fieldwork for startups
+desc: US startups often need fast, affordable research. How fieldwork companies can serve them well.
+date: 2027-07-07
+---
+US startups test ideas, pricing and messaging quickly. Many do not have research teams, so they look for partners who can move fast.
+
+## What startups need
+- Fast turnaround.
+- Clear, simple pricing.
+- Advice on who to survey and how many.
+
+## How to serve them
+- Offer simple packages with clear prices.
+- Explain results in plain language.
+- Respond quickly during US working hours.
+
+## Watch for
+Small budgets and changing plans. Agree scope clearly.
+
+## FAQ
+Q: Are startups good long-term clients?
+A: Some grow into large clients. Treat them well from the start.
+Q: Should I offer discounts?
+A: Simple packages are often better than discounts.
+
+=== Content Marketing for Fieldwork Companies Targeting the UK and US
+cat: Growth & Business
+kw: content marketing research company, fieldwork company blog, SEO research services, marketing sample supplier
+desc: Helpful articles and guides attract buyers searching for fieldwork help. A simple content plan for UK and US audiences.
+date: 2027-07-08
+---
+Research buyers search online for answers before they choose suppliers. Useful content helps them find and trust you.
+
+## What to write about
+- Common fieldwork problems and how to solve them.
+- Guides on audiences you serve well.
+- Simple explanations of quality checks.
+
+## Writing for UK and US readers
+- Use clear English and local terms.
+- Mention local rules and norms where relevant.
+- Avoid claims you cannot prove.
+
+## Keep going
+Publish regularly. A steady flow of helpful posts builds trust over time.
+
+## FAQ
+Q: How often should I publish?
+A: Regularly, even once a week, is better than many posts at once and then nothing.
+Q: Should every post sell my service?
+A: No. Helpful posts build trust; mention your service only when relevant.
+
+=== Case Studies That Win UK and US Research Clients
+cat: Growth & Business
+kw: research case study, fieldwork case study, win research clients, supplier proof
+desc: A good case study shows how you solved a real problem. How to write case studies buyers trust, while protecting client confidentiality.
+date: 2027-07-09
+---
+Case studies show proof that you can deliver. UK and US buyers find them more convincing than general claims.
+
+## Structure
+1. The challenge: audience, timeline, difficulty.
+2. What you did.
+3. The result: delivered on time, quality kept, problems solved.
+
+## Confidentiality
+Remove client names and sensitive details unless you have permission.
+
+## Keep it honest
+Use real numbers only if you can support them.
+
+## FAQ
+Q: How long should a case study be?
+A: One page is often enough.
+Q: Can I use a case study without client approval?
+A: Make it anonymous, or ask for approval first.
+
+=== Rate Cards for International Fieldwork: Keep Them Simple
+cat: Growth & Business
+kw: fieldwork rate card, CPI rate card, survey pricing sheet, research supplier pricing
+desc: A clear rate card helps clients budget and speeds up quoting. How to build one for UK and US clients.
+date: 2027-07-10
+---
+A rate card lists your standard prices. It helps clients estimate costs and helps your team quote consistently.
+
+## What to include
+- CPI ranges by incidence and length.
+- Prices for common extras, such as programming or translations.
+- Currency and validity period.
+
+## Keep it simple
+- Use clear tables.
+- Explain what changes the price.
+- Update it at least once a year.
+
+## FAQ
+Q: Should rate cards be public?
+A: Many companies share them only with clients.
+Q: Can custom quotes differ?
+A: Yes. The rate card is a guide.
+
+=== Handling Urgent Projects From UK and US Clients
+cat: Survey Operations
+kw: urgent survey project, rush fieldwork, fast turnaround research, tight deadline fieldwork
+desc: Rush projects are common in research. How to say yes safely and deliver fast without losing quality.
+date: 2027-07-11
+---
+Clients sometimes need results in a day or two. Urgent projects can build strong relationships if handled well.
+
+## Before you say yes
+- Check feasibility with vendors.
+- Confirm the questionnaire is final.
+- Agree what is possible and what is not.
+
+## During field
+- Launch quickly after testing.
+- Check quality more often.
+- Share progress frequently.
+
+## After
+Thank the team and note what worked for next time.
+
+## FAQ
+Q: Should rush projects cost more?
+A: Often yes, because they take more effort.
+Q: Can I skip quality checks to save time?
+A: No. Quality problems hurt more than delays.
+
+=== Weekend Fieldwork: Planning Cover and Escalation
+cat: Survey Operations
+kw: weekend fieldwork, survey project weekend cover, fieldwork escalation, weekend surveys
+desc: Some projects run through the weekend. How to plan team cover and escalation so problems are handled quickly.
+date: 2027-07-12
+---
+Consumer studies often keep running on weekends. Without a plan, a small issue on Saturday can become a big one by Monday.
+
+## Plan ahead
+- Name who is on call.
+- Share contact details with vendors and clients.
+- Agree what counts as urgent.
+
+## Checks
+- Check progress at fixed times.
+- Watch quotas closely.
+
+## After the weekend
+Send a Monday summary to the client.
+
+## FAQ
+Q: Should I run B2B projects on weekends?
+A: Business respondents are less active, so progress may be slow.
+Q: Do vendors work weekends?
+A: Many have limited weekend support. Ask in advance.
+
+=== Translating Surveys for US Spanish Speakers
+cat: Survey Design
+kw: Spanish survey translation US, Hispanic survey language, translate questionnaire Spanish, bilingual survey
+desc: Offering a Spanish version can improve reach in the US. How to translate surveys well for US Spanish speakers.
+date: 2027-07-13
+---
+Many Hispanic respondents in the US prefer Spanish for some or all tasks. A good translation helps them answer accurately.
+
+## Translation tips
+- Use translators familiar with US Spanish.
+- Keep brand names and key terms consistent.
+- Check that answer lists fit US options.
+
+## Testing
+- Review the translated survey on mobile.
+- Ask a native speaker to take it.
+
+## Reporting
+Report results by language if the client needs it.
+
+## FAQ
+Q: Should respondents choose the language?
+A: Yes, a choice at the start works well.
+Q: Is machine translation enough?
+A: It can help with drafts, but a human review is important.
+
+=== Respondent Experience: Small Changes That Reduce Drop-Off
+cat: Survey Design
+kw: respondent experience survey, reduce survey drop off, survey UX, improve survey completion
+desc: A better respondent experience means more completes and better data. Small changes that make a big difference.
+date: 2027-07-14
+---
+Respondents leave surveys that are confusing, slow or boring. Small improvements can lift completion rates noticeably.
+
+## Easy wins
+- Show a progress bar.
+- Use simple, friendly language.
+- Avoid repeating similar questions.
+- Make error messages clear.
+
+## Respect time
+State the true length and keep to it.
+
+## Say thank you
+A clear thank-you page with reward details leaves a good impression.
+
+## FAQ
+Q: Do progress bars always help?
+A: Usually, unless the survey is very long.
+Q: Should I use images?
+A: Small images can help, but large ones slow mobile loading.
+
+=== Children and Teen Surveys: Extra Care in the UK and US
+cat: Market Research Basics
+kw: children surveys consent, teen market research, parental consent survey, youth research UK US
+desc: Research with children and teenagers needs extra care and consent. Basic principles for UK and US projects. Not legal advice.
+date: 2027-07-15
+---
+Children and teenagers are a sensitive audience. Clients and professional bodies expect extra care, and rules about consent apply.
+
+## Basic principles
+- Get parental consent where required.
+- Use simple, age-appropriate language.
+- Avoid sensitive topics unless approved.
+- Protect personal data carefully.
+
+## Fieldwork tips
+- Recruit through parents where needed.
+- Keep surveys short.
+- Offer rewards suitable for the age group.
+
+This is a general overview, not legal advice. Check the current rules and your client's requirements.
+
+## FAQ
+Q: At what age is parental consent needed?
+A: It depends on the country and the research. Check with an adviser and your client.
+Q: Can teens join panels directly?
+A: Some panels allow it with consent. Follow their rules.
+
+=== Sensitive Topics in Surveys: Health, Money and Personal Life
+cat: Survey Design
+kw: sensitive survey questions, health questions survey, finance survey questions, ethical survey design
+desc: Sensitive questions need care. How to ask about health, money and personal topics respectfully and get honest answers.
+date: 2027-07-16
+---
+People may feel uncomfortable answering questions about health, debt or relationships. Careful design helps them answer honestly and keeps trust.
+
+## Good practice
+- Explain why the question is asked.
+- Offer a "Prefer not to say" option.
+- Place sensitive questions later in the survey.
+- Keep data secure and limit access.
+
+## Wording
+Use neutral, non-judgemental language.
+
+## Data protection
+Health and similar data may count as special category data under UK GDPR. Handle it with extra care.
+
+## FAQ
+Q: Should sensitive questions be optional?
+A: Often yes, unless they are needed for screening.
+Q: Do sensitive questions lower response rates?
+A: They can. Clear explanations help.
+
+=== Year-End Review for Fieldwork Companies: Numbers to Check
+cat: Growth & Business
+kw: fieldwork company annual review, research business metrics, year end review agency, business growth research
+desc: A short year-end review shows what worked and what to change. Key numbers fieldwork companies should check.
+date: 2027-07-17
+---
+Once a year, step back from daily projects and look at the bigger picture. A simple review guides better decisions for the next year.
+
+## Numbers to check
+- Revenue and profit by client.
+- Profit by market, such as UK, US and India.
+- Vendor performance and costs.
+- Average project margin.
+
+## Questions to ask
+- Which clients grew? Which shrank?
+- Which audiences were most profitable?
+- Where did quality problems come from?
+
+## Plan ahead
+Set a few clear goals for the next year and review them every quarter.
+
+## FAQ
+Q: How long should a review take?
+A: A few focused hours are often enough.
+Q: Should the whole team join?
+A: Sharing key results helps everyone understand priorities.
+
+=== Planning Your Fieldwork Calendar for the Second Half of the Year
+cat: Survey Operations
+kw: fieldwork calendar planning, research busy season, survey planning UK US, fieldwork capacity planning
+desc: Research work often peaks before year-end budgets close. How to plan team capacity and vendor supply for the second half of the year.
+date: 2027-07-18
+---
+Many UK and US clients spend remaining research budgets in the last months of the year. Planning early helps you say yes to more projects without stretching your team too thin.
+
+## Look back first
+- Which months were busiest last year?
+- Which audiences were hardest to deliver?
+- Where did delays happen?
+
+## Plan capacity
+- Arrange extra team cover for busy months.
+- Agree holiday plans early.
+- Line up backup vendors for key audiences.
+
+## Talk to clients
+Ask regular clients about planned projects. Early notice makes feasibility and pricing easier.
+
+## FAQ
+Q: When does the busy season start?
+A: It differs by client, but many teams see more work from autumn to December.
+Q: Should I hire temporary staff?
+A: If volume is predictable, short-term help can be useful. Train them before the rush.

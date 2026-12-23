@@ -1,0 +1,652 @@
+=== Project Management for International Fieldwork: A Simple Daily Routine
+cat: Survey Operations
+kw: fieldwork project management, daily routine survey project, international fieldwork, project manager research
+desc: A simple daily routine helps project managers run UK and US fieldwork without missing problems. Steps from morning checks to evening updates.
+date: 2027-05-30
+---
+International fieldwork has many moving parts: vendors, quotas, client changes and time zones. A steady daily routine keeps small issues from becoming big ones.
+
+## Morning
+- Check overnight completes, terminations and overquotas.
+- Look for quality flags from the last few hours.
+- Reply to client and vendor emails.
+
+## Midday
+- Compare progress with the target for each quota.
+- Adjust vendor caps or send more traffic where needed.
+
+## Evening
+- Send a short update to each client.
+- Note open issues for the next shift.
+
+## Weekly
+- Review vendor scores.
+- Close finished projects and start reconciliation.
+
+## FAQ
+Q: How detailed should daily updates be?
+A: Short: completes, quotas at risk and any issues. Clients can ask for more.
+Q: What is the most common mistake?
+A: Checking quotas only at the end of field.
+
+=== Soft Launch Checklist for UK and US Surveys
+cat: Survey Operations
+kw: soft launch survey, survey soft launch checklist, pilot fieldwork, test survey launch
+desc: A soft launch catches problems before full traffic arrives. A checklist for running and reviewing soft launches on UK and US projects.
+date: 2027-05-31
+---
+A soft launch sends a small share of traffic, often around 10% of the target, before the full launch. It is the cheapest moment to find mistakes.
+
+## Before soft launch
+- Test every link and redirect.
+- Check quotas, terminations and overquota pages.
+- Confirm the client approved the final survey.
+
+## What to review
+1. Completion time: is it close to the stated length?
+2. Incidence: is it close to what you quoted?
+3. Drop-off: is there one question where many people leave?
+4. Data: are answers recorded correctly?
+5. Open ends: do they look genuine?
+
+## After review
+Share a short soft launch report with the client. Fix issues, then launch fully.
+
+## FAQ
+Q: How big should the soft launch be?
+A: Often around 10% of the target, but agree it with the client.
+Q: Can I skip the soft launch on urgent projects?
+A: It is risky. Even a very small soft launch helps.
+
+=== Incidence Rate and Feasibility: Quoting UK and US Projects Accurately
+cat: Survey Operations
+kw: incidence rate survey, feasibility quote survey, IR LOI pricing, survey feasibility UK US
+desc: Incidence and length drive the price and timeline of a survey. How to estimate feasibility for UK and US projects and avoid surprises.
+date: 2027-06-01
+---
+Incidence rate (IR) is the share of people who qualify for the survey. Together with length of interview (LOI), it decides how hard and how expensive a project will be.
+
+## Estimating incidence
+- Use past projects with similar audiences.
+- Ask vendors for their own estimates.
+- Be careful with very specific audiences.
+
+## Quoting
+- Price based on IR, LOI and audience difficulty.
+- State your assumptions in the quote.
+- Agree what happens if the real IR is much lower.
+
+## During field
+Check the real IR after the soft launch. If it is much lower, tell the client early and discuss options.
+
+## FAQ
+Q: What is a low incidence?
+A: Generally under 10%, but each audience is different.
+Q: Can I change the price if IR drops?
+A: Only if your quote said so. That is why assumptions matter.
+
+=== Redirect Links Explained: Complete, Terminate and Overquota
+cat: PrimeBzr Guides
+kw: survey redirect links, complete terminate overquota, survey end links, redirect setup PrimeBzr
+desc: Redirect links tell your system how each respondent finished. A clear explanation of complete, terminate and overquota redirects.
+date: 2027-06-02
+---
+When a respondent finishes a survey, the survey sends them to an end link. That link tells the panel or project system what happened.
+
+## The main outcomes
+- **Complete:** the respondent qualified and finished.
+- **Terminate:** the respondent did not qualify.
+- **Overquota:** the quota they belong to was already full.
+- **Security or quality terminate:** the respondent was removed for quality or security reasons.
+
+## Why it matters
+These outcomes decide payments, vendor performance and reconciliation. A wrong redirect can pay for completes that did not happen.
+
+## Setting them up in PrimeBzr
+Each project gives you redirect links to place in the survey platform. Respondents pass through PrimeBzr, so every outcome is recorded per vendor. See [features](/features) for details.
+
+## FAQ
+Q: What happens if a redirect is missing?
+A: The respondent's status is not recorded, which causes reconciliation problems.
+Q: Can respondents fake a complete?
+A: Some try by opening the complete link directly. Compare your counts with the survey platform's data and use signed end links where your platform offers them.
+
+=== Secure Redirects: Stopping Fake Completes
+cat: Data Quality & Fraud
+kw: secure redirect survey, fake completes, survey link security, hash redirect
+desc: Fake completes cost money and damage trust. How secure redirects stop people from marking themselves complete without finishing.
+date: 2027-06-03
+---
+A basic redirect is just a web address. If someone learns it, they can visit it without taking the survey. Secure redirects add a check so only real survey endings count.
+
+## How it works in simple terms
+The survey and the project system share a secret. When the survey sends the respondent back, it adds a code made with that secret. The system checks the code before recording the outcome.
+
+## Benefits
+- Visiting the complete link directly does not create a complete.
+- Vendors and clients trust the counts more.
+- Reconciliation has fewer disputes.
+
+## Good habits
+- Keep the secret private.
+- Test the secure redirect before launch.
+- Monitor for failed checks during field.
+
+## FAQ
+Q: Do all survey platforms support secure redirects?
+A: Many do. Check the platform's settings or ask its support team.
+Q: Will secure redirects slow respondents down?
+A: No. The check happens in a moment.
+
+=== Using One Tracked Link Per Vendor in PrimeBzr
+cat: PrimeBzr Guides
+kw: vendor tracked link, PrimeBzr vendor link, survey link per vendor, track vendor traffic
+desc: Giving each vendor its own tracked link keeps traffic, outcomes and costs clear. How it works in PrimeBzr.
+date: 2027-06-04
+---
+When several vendors share one survey link, it is hard to know who sent which respondent. A separate tracked link for each vendor solves this.
+
+## What you can see per vendor
+- Clicks, completes, terminations and overquotas.
+- Conversion and drop-off.
+- Cost per complete and total spend.
+
+## Benefits
+- Pause one vendor without affecting others.
+- Set separate caps and prices.
+- Reconcile each vendor quickly at the end.
+
+## Getting started
+Create the project, add vendors and share each vendor's link. PrimeBzr records every click from that point. See [pricing](/pricing) to start.
+
+## FAQ
+Q: Can I change a vendor's CPI during field?
+A: You can update it, but agree changes with the vendor first.
+Q: Can vendors see each other's data?
+A: No. Each vendor is given only their own link.
+
+=== Profit Per Project: Tracking Client and Vendor CPIs Side by Side
+cat: Growth & Business
+kw: project profit survey, client CPI vendor CPI, survey margin tracking, fieldwork profitability
+desc: The gap between client CPI and vendor CPI is your margin. How to track profit per project and spot loss-making work early.
+date: 2027-06-05
+---
+Many fieldwork companies only discover their profit after the invoices are sent. Tracking client and vendor CPIs during field shows the margin while you can still act.
+
+## The basic calculation
+Profit = (client CPI × accepted completes) − (vendor CPIs × paid completes) − other costs.
+
+## Where margin is lost
+- Low incidence pushing vendor prices up.
+- Too many rejected completes.
+- Overquotas paid by mistake.
+- Currency changes on long projects.
+
+## Habits that help
+- Check margin daily on large projects.
+- Shift traffic to vendors that give good quality at fair prices.
+- Review finished projects to price better next time.
+
+## FAQ
+Q: What margin is normal?
+A: It varies a lot by market and service. Track your own numbers over time.
+Q: Should I accept a project with a low margin?
+A: Sometimes, for a new client relationship. Do it on purpose, not by accident.
+
+=== Market Research Careers in the UK: Roles and Skills
+cat: Careers & Skills
+kw: market research careers UK, research jobs UK, fieldwork roles, research skills
+desc: An overview of common market research roles in the UK and the skills that help people grow in them.
+date: 2027-06-06
+---
+The UK has a mature research industry with roles across agencies, clients and suppliers. Many people start in operations or fieldwork and move into research or management.
+
+## Common roles
+- Research executive and research manager.
+- Project manager and fieldwork manager.
+- Data analyst and data processing specialist.
+- Panel and community manager.
+
+## Skills that matter
+- Clear written English.
+- Attention to detail with numbers.
+- Good time management.
+- Basic knowledge of data protection.
+
+## Growing your career
+Learn how projects work from start to finish. Ask to see how quotes, fieldwork and reports connect.
+
+## FAQ
+Q: Do I need a research degree?
+A: Not always. Many people come from different backgrounds.
+Q: Are remote roles common?
+A: Many roles offer hybrid or remote options.
+
+=== Market Research Careers in the US: Where to Start
+cat: Careers & Skills
+kw: market research careers US, research jobs USA, insights careers, fieldwork jobs US
+desc: The US research and insights industry offers many paths. Common starting roles and skills that help people move forward.
+date: 2027-06-07
+---
+The US insights industry includes full-service agencies, data collection companies, technology firms and in-house research teams at large brands.
+
+## Starting roles
+- Project coordinator or project manager.
+- Sample or panel manager.
+- Survey programmer.
+- Research analyst.
+
+## Useful skills
+- Comfort with spreadsheets and data tools.
+- Clear communication with clients.
+- Understanding of sampling and quotas.
+- Problem solving under deadlines.
+
+## Moving up
+Specialise in an area such as healthcare, B2B or analytics, and build a record of reliable delivery.
+
+## FAQ
+Q: Is programming knowledge needed?
+A: For survey programming, yes. For many other roles, basic data skills are enough.
+Q: Which sectors hire research staff?
+A: Agencies, technology companies, consumer brands, healthcare and many others.
+
+=== Working Remotely for UK and US Research Companies From India
+cat: Careers & Skills
+kw: remote research jobs India, work for UK company from India, offshore research roles, remote fieldwork job
+desc: Many Indian professionals work remotely for UK and US research companies. Skills, habits and expectations that help them succeed.
+date: 2027-06-08
+---
+Remote work has opened international research careers to people in India. Companies value people who are reliable, communicate clearly and understand their markets.
+
+## Skills to build
+- Professional written English.
+- Knowledge of UK and US quotas and terms.
+- Familiarity with common survey and data tools.
+- Basic understanding of GDPR and privacy.
+
+## Habits that build trust
+- Overlap with the team's working hours.
+- Reply quickly and update tasks clearly.
+- Raise problems early.
+
+## Practical tips
+Keep a clean work setup with stable internet and a backup. Use shared calendars with time zones.
+
+## FAQ
+Q: Do I need to learn UK and US holidays?
+A: Yes, it helps with planning and communication.
+Q: Is overtime expected?
+A: It depends on the company. Agree working hours clearly.
+
+=== Survey Programming Basics for New Project Managers
+cat: Careers & Skills
+kw: survey programming basics, questionnaire scripting, project manager survey tools, survey logic
+desc: Project managers do not need to be programmers, but knowing the basics of survey programming helps them catch mistakes early.
+date: 2027-06-09
+---
+Survey programming turns a questionnaire document into a live online survey. Project managers who understand the basics can review surveys faster and spot errors before respondents do.
+
+## Key ideas
+- **Routing:** showing questions only to people who should see them.
+- **Piping:** reusing an earlier answer in a later question.
+- **Randomisation:** changing the order of answers or questions to reduce bias.
+- **Quotas:** limits programmed into the survey.
+
+## What to test
+- Every path through the survey.
+- Terminate and overquota points.
+- Redirects at the end of each path.
+
+## Working with programmers
+Write clear notes in the questionnaire. Mark routing instructions in a consistent way.
+
+## FAQ
+Q: Should PMs learn a programming language?
+A: Not necessary. Understanding logic and testing carefully is more important.
+Q: How long should testing take?
+A: Long enough to try every main path, including terminate paths.
+
+=== Data Processing and Tables for UK and US Clients
+cat: Survey Operations
+kw: survey data processing, tabulation research, cross tabs survey, data tables clients
+desc: After fieldwork, clients often want clean data and tables. Basics of preparing data files and cross-tabs for UK and US projects.
+date: 2027-06-10
+---
+Once fieldwork is complete, raw data must be cleaned and organised. Many clients ask for data files and cross-tabulations (tables) that show results by group.
+
+## Cleaning steps
+- Remove respondents rejected for quality.
+- Check that routing and quotas match the data.
+- Label variables clearly.
+
+## Tables
+- Banner: the groups across the top, such as age and region.
+- Stubs: the questions down the side.
+- Include base sizes so readers know how many people answered.
+
+## Delivery
+Use the formats the client asks for, and name files clearly with the project ID.
+
+## FAQ
+Q: Should data be weighted?
+A: Only if the client requests it, using their targets.
+Q: What is a base size?
+A: The number of respondents who answered a question.
+
+=== Weighting Survey Data: A Simple Introduction
+cat: Market Research Basics
+kw: survey weighting, weighted data, rim weighting basics, balance sample survey
+desc: Weighting adjusts survey results so the sample matches the population more closely. A simple introduction with common cautions.
+date: 2027-06-11
+---
+Even with quotas, a sample may not match the population exactly. Weighting gives some respondents more influence and others less so the final results match known targets.
+
+## When weighting is used
+- Nationally representative studies.
+- When some groups are slightly under or over target.
+- When combining samples from several sources.
+
+## Common methods
+- Cell weighting by groups such as age and gender.
+- Rim weighting, which balances several variables together.
+
+## Cautions
+- Heavy weights make results less stable.
+- Weighting cannot fix a very poor sample.
+- Always report unweighted base sizes too.
+
+## FAQ
+Q: Does weighting replace quotas?
+A: No. Good quotas reduce the need for heavy weighting.
+Q: Who decides the weighting targets?
+A: Usually the client or researcher, based on official figures.
+
+=== Sample Size Basics: How Many Completes Do You Need?
+cat: Market Research Basics
+kw: survey sample size, how many respondents, margin of error basics, completes needed
+desc: How many respondents is enough? Simple ideas behind sample size and why subgroup analysis needs more completes.
+date: 2027-06-12
+---
+Sample size affects how confident a client can be in the results. Bigger samples give more stable results, but they also cost more.
+
+## Key ideas
+- Larger samples reduce the margin of error.
+- Doubling the sample does not halve the margin of error.
+- Subgroups need enough completes on their own to analyse.
+
+## Planning
+- Ask which groups the client wants to compare.
+- Make sure each key group has a useful number of completes.
+- Balance cost with the decisions the research will support.
+
+## FAQ
+Q: Is a sample of 1,000 always enough?
+A: It is common for national studies, but subgroups may still be small.
+Q: Does sample size fix a biased sample?
+A: No. A large biased sample is still biased.
+
+=== Qualitative Research Recruitment in the UK and US
+cat: Market Research Basics
+kw: qualitative recruitment, focus group recruitment UK US, in depth interview recruiting, qual respondents
+desc: Recruiting for interviews and focus groups needs careful screening. How to find the right people for qualitative research in the UK and US.
+date: 2027-06-13
+---
+Qualitative research uses interviews, focus groups and online communities. Each respondent matters more than in a survey, so recruitment must be careful.
+
+## Screening
+- Use a detailed screener with open questions.
+- Confirm details by phone or video where possible.
+- Check that respondents have not joined similar groups recently.
+
+## Logistics
+- Schedule in the respondent's time zone.
+- Confirm sessions by email and reminder.
+- Have backups for no-shows.
+
+## Incentives
+Qual sessions usually pay more than surveys because they take more time and effort.
+
+## FAQ
+Q: How many backups should I recruit?
+A: Often one or two per group, depending on show rates.
+Q: Can online panels be used for qual?
+A: Yes, with extra screening and confirmation.
+
+=== Online Communities for Research: What Fieldwork Teams Should Know
+cat: Market Research Basics
+kw: online research community, insight community, market research community panel, community engagement
+desc: Online communities keep a group of people engaged over weeks or months. What fieldwork teams need to know about running them.
+date: 2027-06-14
+---
+An online research community is a private group of respondents who take part in activities over time, such as discussions, polls and diaries.
+
+## Why clients use them
+- Deeper understanding over time.
+- Quick feedback on new ideas.
+- A mix of qualitative and quantitative tasks.
+
+## Running a community
+- Recruit carefully for the right profile.
+- Plan regular activities so members stay engaged.
+- Moderate discussions politely and fairly.
+
+## Challenges
+- Keeping members active.
+- Protecting privacy when people share personal stories.
+
+## FAQ
+Q: How long do communities run?
+A: From a few weeks to many months.
+Q: Are rewards different from surveys?
+A: Often members get regular rewards for staying active.
+
+=== Customer Satisfaction Surveys for UK and US Businesses
+cat: Market Research Basics
+kw: customer satisfaction survey, CSAT UK US, NPS survey business, customer feedback research
+desc: Customer satisfaction research helps businesses improve. Basics of CSAT and NPS-style surveys for UK and US companies.
+date: 2027-06-15
+---
+Customer satisfaction surveys ask existing customers how they feel about a product or service. Many UK and US businesses run them regularly.
+
+## Common measures
+- **Satisfaction scores:** how satisfied customers are overall.
+- **Recommendation questions:** how likely customers are to recommend the business.
+- **Open feedback:** what to improve.
+
+## Good practice
+- Keep the survey short.
+- Send it soon after the experience.
+- Act on the feedback and tell customers what changed.
+
+## Data protection
+Customer lists contain personal data. Follow UK GDPR or relevant US rules and the client's instructions.
+
+## FAQ
+Q: How often should customers be surveyed?
+A: Not too often. Survey fatigue lowers response rates.
+Q: Should negative feedback be followed up?
+A: Often yes, with the customer's permission.
+
+=== Brand Tracking Studies: Running Fieldwork Wave After Wave
+cat: Survey Operations
+kw: brand tracking survey, tracker fieldwork, wave study, consistent sample tracking
+desc: Brand trackers repeat the same survey over time. How fieldwork teams keep each wave consistent so changes in results are real.
+date: 2027-06-16
+---
+A brand tracker measures awareness, consideration and image over months or years. Clients compare waves, so consistency is essential.
+
+## Keep it consistent
+- Use the same questionnaire wording.
+- Keep the same quotas and vendor mix where possible.
+- Field at similar times in each period.
+
+## Changes to manage
+- If a vendor changes, test the new mix carefully.
+- Document every change and tell the client.
+
+## Quality
+Apply the same quality rules every wave.
+
+## FAQ
+Q: Can I change vendors in a tracker?
+A: Yes, but it can shift results. Phase changes in slowly and tell the client.
+Q: How often do trackers run?
+A: Monthly, quarterly or continuously, depending on the client.
+
+=== Ad Testing and Concept Testing: Fieldwork Essentials
+cat: Survey Operations
+kw: ad testing survey, concept testing fieldwork, creative testing research, monadic test
+desc: Ad and concept tests show people new ideas and measure reactions. Fieldwork essentials for running them smoothly.
+date: 2027-06-17
+---
+Clients test advertising and product ideas before launching them. Fieldwork teams must show the material correctly and balance who sees what.
+
+## Common designs
+- **Monadic:** each respondent sees one idea.
+- **Sequential monadic:** each respondent sees several ideas in random order.
+
+## Fieldwork essentials
+- Check that images and videos load on all devices.
+- Balance quotas across each test cell.
+- Protect confidential material.
+
+## Quality checks
+- Confirm respondents actually viewed the material.
+- Watch for very fast completes.
+
+## FAQ
+Q: How are cells balanced?
+A: Respondents are randomly assigned, with quotas to keep groups similar.
+Q: Can respondents download test material?
+A: Use settings to discourage it and remind them of confidentiality.
+
+=== Pricing Research Basics for Fieldwork Teams
+cat: Market Research Basics
+kw: pricing research, price sensitivity survey, willingness to pay research, pricing study fieldwork
+desc: Pricing studies ask how much people would pay. Basic methods and what fieldwork teams should check when running them.
+date: 2027-06-18
+---
+Businesses want to know what price customers will accept. Pricing research uses survey methods to estimate this.
+
+## Common approaches
+- Direct questions about acceptable price ranges.
+- Choice tasks where respondents pick between options with different prices.
+
+## Fieldwork tips
+- Show prices in the local currency (£ or $).
+- Use realistic price levels for the market.
+- Check that choice tasks display properly on mobile.
+
+## Quality
+Pricing tasks can be tiring. Watch for straight-lining and speeding.
+
+## FAQ
+Q: Can I reuse a UK pricing survey in the US?
+A: Adapt currency, price levels and product terms first.
+Q: Are pricing results exact?
+A: They are estimates that guide decisions.
+
+=== Usage and Attitude Studies: Planning Large Fieldwork
+cat: Survey Operations
+kw: usage and attitude study, U&A research, large survey fieldwork, category research
+desc: Usage and attitude studies explore how people use and feel about a category. How to plan the fieldwork for these large studies.
+date: 2027-06-19
+---
+Usage and attitude (U&A) studies help clients understand a whole category. They are often long and need large samples.
+
+## Planning
+- Agree the target audience and quotas.
+- Estimate incidence for category users.
+- Plan enough time for field.
+
+## During field
+- Monitor drop-off, as these surveys are long.
+- Track quotas for users and non-users.
+
+## After field
+Deliver clean data and tables quickly.
+
+## FAQ
+Q: Why are U&A surveys long?
+A: They cover many topics in one study.
+Q: Can they be split?
+A: Sometimes into modules, with the client's approval.
+
+=== Segmentation Studies and Why Quality Matters More
+cat: Market Research Basics
+kw: segmentation study, market segmentation survey, segmentation data quality, cluster analysis survey
+desc: Segmentation studies group people by needs or attitudes. Poor-quality respondents can distort the segments, so fieldwork must be tight.
+date: 2027-06-20
+---
+Segmentation divides a market into groups with similar needs or attitudes. Clients use the segments for years, so the data behind them must be solid.
+
+## Why quality matters
+Careless respondents create fake patterns. A small group of bad responses can form a false segment.
+
+## Fieldwork tips
+- Use strict quality checks.
+- Keep attitude batteries clear and not too long.
+- Collect enough completes for stable segments.
+
+## After field
+Share quality removals with the client so they trust the results.
+
+## FAQ
+Q: How many completes do segmentations need?
+A: Usually more than a standard survey. Agree it with the analyst.
+Q: Can segments be refreshed later?
+A: Yes, with new fieldwork using the same key questions.
+
+=== Tracking Fieldwork Costs in GBP and USD Without Spreadsheet Chaos
+cat: PrimeBzr Guides
+kw: fieldwork cost tracking, GBP USD project costs, survey spend tracking, PrimeBzr reports
+desc: Spreadsheets make multi-currency tracking messy. How to keep client revenue and vendor costs clear for UK and US projects.
+date: 2027-06-21
+---
+When projects use different currencies, spreadsheets quickly become confusing. A single system with clear project records saves time and mistakes.
+
+## What to record
+- Client CPI and currency.
+- Vendor CPIs.
+- Accepted and paid completes.
+
+## Simple rules
+- Keep one currency per project.
+- Record exchange rates used for reporting.
+- Review margin at project close.
+
+## In PrimeBzr
+Each project keeps client and vendor CPIs together with tracked completes, so revenue and cost reports are ready when field ends. Start on the [pricing](/pricing) page.
+
+## FAQ
+Q: Can I report all projects in one currency?
+A: Yes, by converting with the rates you record.
+Q: Do vendors need to see client prices?
+A: No. Vendors only see their own CPI.
+
+=== Avoiding Scope Creep on Fieldwork Projects
+cat: Vendor Management
+kw: scope creep fieldwork, survey project changes, change requests research, protect margin projects
+desc: Small client changes can add up to big extra work. How to manage changes during fieldwork without hurting relationships.
+date: 2027-06-22
+---
+Scope creep happens when a project slowly grows beyond what was agreed: extra quotas, longer surveys, more completes. Each change seems small, but together they eat margin and time.
+
+## Prevent it
+- Write a clear scope in the quote.
+- List assumptions: IR, LOI, quotas, timing.
+
+## Handle changes
+- Confirm each change in writing.
+- Explain the impact on time and cost.
+- Agree before you act.
+
+## Stay friendly
+Most clients accept fair changes in price when they are explained clearly and early.
+
+## FAQ
+Q: Should I refuse changes?
+A: Not usually. Agree the impact first.
+Q: What if a change lowers incidence?
+A: Discuss revised pricing or timing before continuing.

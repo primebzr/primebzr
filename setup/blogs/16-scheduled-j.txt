@@ -1,0 +1,761 @@
+=== Running Survey Fieldwork in the UK: A Practical Guide for Sample Suppliers
+cat: Survey Operations
+kw: survey fieldwork UK, UK sample supplier, UK online survey, UK market research fieldwork
+desc: What sample suppliers need to know before running online survey fieldwork in the UK: quotas, timing, quality and client expectations.
+date: 2027-04-10
+---
+The UK is one of the busiest markets for online research. Clients are experienced, quality rules are clear and deadlines are tight. If you supply sample or manage fieldwork for UK projects, a few habits make the work much smoother.
+
+## What UK clients usually ask for
+- Quotas on age, gender and region, often with social grade on top.
+- Clear reporting on completes per day and per source.
+- Respondents who really live in the UK, checked by postcode or location questions.
+- A short, honest feasibility answer before the project starts.
+
+## Timing matters
+UK fieldwork runs best on weekday evenings and weekends, when people are at home. If your team works from another time zone, plan launches so that someone is online when UK respondents start answering. Bank holidays slow some groups down and speed others up, so check the calendar before you promise a date.
+
+## Quality is checked closely
+UK agencies remove speeders, straight-liners and duplicate respondents before they accept data. Expect a list of rejected IDs at the end of the project and plan for replacements in your quote.
+
+## Practical habits
+1. Confirm the quota sheet in writing before launch.
+2. Run a soft launch and check the first 10% of completes.
+3. Share a daily update, even when everything is on track.
+4. Keep every respondent ID with its source, so disputes are easy to settle.
+
+## FAQ
+Q: Do UK clients need nationally representative samples every time?
+A: No. Many projects target a specific group. Always ask which quotas are hard and which are only a guide.
+Q: Which currency should I quote in?
+A: Usually GBP. Agree the currency before you send the first bid.
+
+=== Running Survey Fieldwork in the USA: What Changes From Other Markets
+cat: Survey Operations
+kw: survey fieldwork USA, US online sample, US market research supplier, US survey quotas
+desc: The US is the largest market for online sample. What changes for fieldwork teams: scale, time zones, quotas and quality checks.
+date: 2027-04-11
+---
+The United States buys more online sample than any other country. Projects are often large, timelines are short and clients compare suppliers closely. Fieldwork teams that do well in the US plan for scale from the first day.
+
+## What is different
+- **Size:** studies of several thousand completes are common.
+- **Time zones:** the mainland alone spans four main zones, from Eastern to Pacific.
+- **Quotas:** age, gender, region, income, ethnicity and Hispanic origin are frequent.
+- **Speed:** clients often expect the first completes within hours of launch.
+
+## Planning the field
+Split large targets across several trusted vendors instead of pushing one source too hard. Watch each source's conversion and quality separately, so one weak vendor does not hide inside the total.
+
+## Quality expectations
+US clients use strong fraud checks: duplicate devices, speeders, bots and location mismatches. Remove bad traffic early instead of waiting for the client's report at the end.
+
+## Practical habits
+1. Launch when the East Coast morning starts, then review again when the West Coast wakes up.
+2. Set daily caps per vendor so one source cannot fill the whole project.
+3. Keep quotas visible to the whole team during field.
+4. Send a short status update at the end of every US business day.
+
+## FAQ
+Q: Is US sample always more expensive?
+A: Not always. Price depends on incidence, length and audience, not only on the country.
+Q: How many vendors should a large US study use?
+A: Enough that no single source carries most of the project, often three to five.
+
+=== UK GDPR and Survey Respondents: Plain-English Basics for Fieldwork Teams
+cat: Data Quality & Fraud
+kw: UK GDPR surveys, survey data protection UK, respondent personal data, ICO market research
+desc: A plain-English look at what UK GDPR means for teams that handle survey respondents and their data. Not legal advice, just the basics.
+date: 2027-04-12
+---
+If your fieldwork touches people in the UK, UK GDPR applies to their personal data. You do not need to be a lawyer to follow the basics, but you do need clear habits. This guide is a starting point, not legal advice.
+
+## What counts as personal data
+- Names, emails and phone numbers.
+- IP addresses and device IDs.
+- Respondent IDs that can be linked back to a person.
+- Answers that reveal health, religion or other sensitive details.
+
+## Simple principles to follow
+- **Collect only what you need** for the project.
+- **Tell people** what you collect and why, in plain words.
+- **Keep it safe:** limit who can see it and use strong passwords.
+- **Do not keep it forever:** agree how long data is kept and delete it after.
+
+## Working with clients
+Agree who is responsible for what before the project starts. Often the client decides why data is collected and you process it for them. Put this in writing.
+
+## Practical habits
+1. Pass respondent IDs, not names, between partners.
+2. Remove personal details from files you share by email.
+3. Keep a short record of where respondent data is stored.
+4. Answer data requests from respondents quickly and politely.
+
+## FAQ
+Q: Does UK GDPR apply if my company is outside the UK?
+A: It can, when you handle data about people in the UK. Ask a qualified adviser for your exact case.
+Q: Is an IP address personal data?
+A: It can be, so treat it with the same care as other personal details.
+
+=== The MRS Code of Conduct: What UK Fieldwork Suppliers Should Know
+cat: Market Research Basics
+kw: MRS code of conduct, Market Research Society UK, UK research ethics, fieldwork supplier standards
+desc: The Market Research Society Code of Conduct sets the rules many UK agencies follow. What it means for the suppliers who work with them.
+date: 2027-04-13
+---
+The Market Research Society (MRS) is the main professional body for research in the UK. Its Code of Conduct describes how research should be carried out. Many UK agencies expect their suppliers to work in the same spirit, even if the supplier is based abroad.
+
+## The main ideas
+- **Honesty:** research must be presented as research, not as selling.
+- **Voluntary participation:** people can say no or stop at any time.
+- **Transparency:** respondents should know who is collecting data and why.
+- **Care with data:** personal details are protected and used only for the stated purpose.
+- **Fair treatment of respondents:** no misleading promises about time or rewards.
+
+## Why it matters to suppliers
+UK agencies are responsible for their whole supply chain. If a supplier breaks these principles, the agency can face complaints. That is why they ask for policies, documents and quality evidence before working with you.
+
+## What you can do
+1. Keep a written quality and privacy policy.
+2. Make sure survey invitations state the real length and reward.
+3. Never sell products during a survey.
+4. Keep records that show where each respondent came from.
+
+## FAQ
+Q: Do I need to be an MRS member to supply UK agencies?
+A: Not always, but following the same principles makes you easier to approve.
+Q: Where can I read the full code?
+A: On the MRS website. Read the current version, as it is updated from time to time.
+
+=== US State Privacy Laws and Online Surveys: A Simple Overview
+cat: Data Quality & Fraud
+kw: US privacy laws surveys, CCPA survey data, state privacy law market research, US respondent privacy
+desc: Several US states now have their own privacy laws. A simple overview of what they mean for online survey fieldwork. Not legal advice.
+date: 2027-04-14
+---
+The US has no single national privacy law like the GDPR. Instead, a growing number of states have passed their own, starting with California. For fieldwork teams this means more care with respondent data, especially when projects cover the whole country.
+
+## What these laws have in common
+- People can ask what personal data a company holds about them.
+- People can ask for their data to be deleted or corrected.
+- Companies must explain how data is used and shared.
+- Selling personal data comes with extra rules.
+
+## What it means for fieldwork
+- Keep respondent data to the minimum needed.
+- Know which partners receive which data.
+- Be ready to answer a deletion request quickly.
+- Pass IDs rather than names or emails between vendors and clients.
+
+## A simple setup
+1. Write down what data each project collects.
+2. Record who can see it inside your team.
+3. Agree retention periods with your clients.
+4. Keep a contact address for privacy questions and check it often.
+
+This is a general overview, not legal advice. Rules differ by state and change over time, so check with a qualified adviser for your situation.
+
+## FAQ
+Q: Do these laws apply to small suppliers?
+A: Some only apply above certain size limits, but following the same good habits is wise for everyone.
+Q: Is a survey answer personal data?
+A: It can be, when it is linked to a person or an ID that leads back to them.
+
+=== Insights Association Standards: A Quick Guide for US Research Suppliers
+cat: Market Research Basics
+kw: Insights Association code, US market research standards, research supplier ethics USA, US sample quality
+desc: The Insights Association is a leading US body for research and analytics. What its standards mean for fieldwork suppliers in practice.
+date: 2027-04-15
+---
+In the US, the Insights Association brings together research agencies, suppliers and buyers. Its code and standards shape what US clients expect from the companies they work with. Suppliers who understand these expectations pass due diligence more easily.
+
+## Common expectations
+- Research is kept separate from sales and marketing.
+- Respondents take part freely and know how their data is used.
+- Personal data is protected and only shared when allowed.
+- Quality checks are in place and can be explained.
+- Children and other vulnerable groups get extra protection.
+
+## How clients check suppliers
+US buyers often send a supplier questionnaire before the first project. It asks about recruitment sources, fraud checks, data security and privacy. Clear, honest answers matter more than long ones.
+
+## Getting ready
+1. Describe where your respondents come from, in one page.
+2. List the quality checks you run at entry and after completion.
+3. Explain how you store and delete data.
+4. Name one person who answers quality and privacy questions.
+
+## FAQ
+Q: Is membership required to work with US agencies?
+A: Usually not, but working to similar standards builds trust.
+Q: Do the standards cover B2B research too?
+A: Yes. The same principles apply to business and consumer studies.
+
+=== US Census Regions and Divisions: Setting Up Regional Quotas
+cat: Panel & Sampling
+kw: US census regions quotas, Northeast Midwest South West, US regional sample, census divisions survey
+desc: Many US studies set quotas by Census region. How the four regions and nine divisions work and how to set quotas that fill.
+date: 2027-04-16
+---
+When a US client asks for a "regional quota", they usually mean the four regions used by the US Census Bureau. Knowing these regions helps you quote, launch and balance a project without confusion.
+
+## The four regions
+- **Northeast:** states such as New York, Pennsylvania and Massachusetts.
+- **Midwest:** states such as Illinois, Ohio and Michigan.
+- **South:** the largest region, including Texas, Florida and Georgia.
+- **West:** states such as California, Washington and Arizona.
+
+Each region is split into smaller divisions, nine in total. Some studies use divisions when the client needs more detail.
+
+## Setting quotas that fill
+- Use the client's targets, usually based on population shares.
+- Ask respondents for their state or ZIP code and map it to a region, instead of asking them to choose a region.
+- Watch the smaller regions closely; they can fill slowly near the end.
+
+## Practical habits
+1. Keep a state-to-region list in your project template.
+2. Check the regional mix after the soft launch.
+3. Tell vendors early if one region is running behind.
+
+## FAQ
+Q: Why not ask respondents which region they live in?
+A: Many people do not know the official region names. A state or ZIP question is more accurate.
+Q: Which region usually fills last?
+A: It depends on the audience, but smaller regions often need extra attention near the end.
+
+=== UK Regions and Nations in Survey Quotas: England, Scotland, Wales and Northern Ireland
+cat: Panel & Sampling
+kw: UK region quotas survey, UK nations sample, England Scotland Wales Northern Ireland survey, UK regional sample
+desc: UK studies often set quotas by nation and region. How the UK is usually split for surveys and how to keep regional quotas on track.
+date: 2027-04-17
+---
+The UK is made up of four nations: England, Scotland, Wales and Northern Ireland. For research, England is usually split into regions as well. Getting this split right is a basic part of most UK quota plans.
+
+## A common split
+- England's regions, such as London, the South East, the North West and others.
+- Scotland, Wales and Northern Ireland, each as its own group.
+
+Clients normally base their targets on population shares. London and the South East are large; Northern Ireland is small and can be slow to fill.
+
+## Asking the right question
+Ask for the first part of the postcode or the town, then map it to a region. People are more accurate with their postcode than with official region names.
+
+## Keeping quotas on track
+- Check regional numbers after the soft launch.
+- Tell vendors early which regions need more traffic.
+- Plan extra time if Northern Ireland or Wales has a hard quota.
+
+## FAQ
+Q: Should Northern Ireland be included in a "Great Britain" sample?
+A: No. Great Britain covers England, Scotland and Wales. "UK" includes Northern Ireland. Confirm with the client which one they mean.
+Q: Is London its own region?
+A: Yes, it is usually treated as a separate region in UK quotas.
+
+=== Nationally Representative Samples in the US: What Clients Mean
+cat: Panel & Sampling
+kw: nationally representative sample US, US nat rep survey, census balanced sample, US quota sampling
+desc: "Nat rep" is one of the most common requests in US research. What it usually means, which quotas are involved and how to deliver it.
+date: 2027-04-18
+---
+A US client asking for a "nationally representative" or "nat rep" sample wants the completed sample to look like the adult population. In online research this is normally done with quotas based on census figures.
+
+## Typical quotas
+- Age and gender, often crossed together.
+- Region (Northeast, Midwest, South, West).
+- Household income bands.
+- Race and Hispanic origin.
+- Sometimes education.
+
+## How to deliver it
+- Ask the client for exact targets and which quotas are hard.
+- Spread traffic across several sources, so no single panel shapes the result.
+- Watch the harder groups, such as younger men or older Hispanic adults, from the start.
+
+## Where it goes wrong
+- Quotas are checked only at the end, when the hard groups are short.
+- One vendor sends most of the traffic, bringing its own bias.
+- Respondents who do not match their quota are not screened out properly.
+
+## FAQ
+Q: Is quota sampling the same as a probability sample?
+A: No. Online nat rep samples are usually quota-based. Clients often also weight the data afterwards.
+Q: Can I relax a quota if it will not fill?
+A: Only with the client's written agreement.
+
+=== Nationally Representative Samples in the UK: Age, Gender, Region and Social Grade
+cat: Panel & Sampling
+kw: nationally representative sample UK, UK nat rep quotas, social grade quotas, UK census sample
+desc: How UK nationally representative online samples are usually built, from age and gender to region and social grade.
+date: 2027-04-19
+---
+UK clients often ask for a sample that matches the adult population. The quotas are similar to those in other countries, with one well-known addition: social grade.
+
+## Common quotas
+- Age and gender, often crossed.
+- Region or nation.
+- Social grade (AB, C1, C2, DE).
+- Sometimes working status or education.
+
+## Getting the mix right
+- Agree the exact targets and the source of the figures.
+- Ask the questions needed to place each respondent in a quota group, in a clear order.
+- Track every quota daily, not only the total.
+
+## Points to watch
+- Younger men and some regions can be slower to fill.
+- Social grade questions must be asked the same way every time.
+- Mixing too many quotas can make the last few completes very expensive.
+
+## FAQ
+Q: Is social grade always required?
+A: No, but it is common in UK consumer studies. Ask the client.
+Q: Should quotas be interlocked?
+A: Only when the client needs it. Interlocked quotas are harder and slower to fill, so price them accordingly.
+
+=== UK Social Grade (ABC1C2DE) Explained for Survey Quotas
+cat: Market Research Basics
+kw: social grade ABC1C2DE, UK social grade survey, social grade quotas, NRS social grade
+desc: Social grade is a classic UK way of grouping people by occupation. What the letters mean and how fieldwork teams use it in quotas.
+date: 2027-04-20
+---
+Social grade groups people by the occupation of the main earner in the household. It has been used in UK research for decades, and many clients still set quotas on it.
+
+## The groups in short
+- **A:** higher managerial and professional roles.
+- **B:** intermediate managerial and professional roles.
+- **C1:** supervisory, clerical and junior managerial roles.
+- **C2:** skilled manual workers.
+- **D:** semi-skilled and unskilled manual workers.
+- **E:** people on state benefits or with no regular income.
+
+Clients often combine them as AB, C1, C2 and DE, or simply ABC1 and C2DE.
+
+## Asking the question
+Respondents are asked about the main earner's job, sometimes with follow-up questions. The answers are then coded into a grade. Use the client's exact question wording so the results match their other studies.
+
+## Fieldwork tips
+- Check the grade mix early; DE groups can be slower online.
+- Do not guess the grade from income alone.
+- Keep the coding rules in the project notes.
+
+## FAQ
+Q: Is social grade the same as income?
+A: No. It is based on occupation, not on how much someone earns.
+Q: Do US clients use social grade?
+A: Rarely. US studies usually use household income and education instead.
+
+=== US Hispanic and Multicultural Samples: Getting Quotas Right
+cat: Panel & Sampling
+kw: US Hispanic sample, multicultural survey sample, Hispanic origin quota, Spanish language survey US
+desc: Many US studies need Hispanic and multicultural respondents. How to plan quotas, language versions and feasibility for these groups.
+date: 2027-04-21
+---
+Hispanic and multicultural audiences are a large and growing part of the US population. Many clients now ask for quotas on race and Hispanic origin, or run studies only among these groups.
+
+## Planning the study
+- Ask whether the client needs a Spanish-language version.
+- Agree how race and Hispanic origin are asked; they are usually separate questions.
+- Check feasibility for smaller groups before you accept a tight deadline.
+
+## Language matters
+Some Hispanic respondents prefer Spanish, others English. Offering both often improves reach and data quality. If you only field in English, tell the client, as it changes who can take part.
+
+## Fieldwork tips
+1. Use vendors with real strength in these audiences.
+2. Watch the age mix; younger respondents may fill faster than older ones.
+3. Check open ends in both languages for quality.
+
+## FAQ
+Q: Is Hispanic a race?
+A: In US surveys it is usually asked as a separate question about origin, alongside a race question.
+Q: Do I need a separate quota for Spanish speakers?
+A: Only if the client asks. Otherwise track it so you can report it.
+
+=== Time Zones in US Fieldwork: Launching Across Four Main Zones
+cat: Survey Operations
+kw: US time zones fieldwork, survey launch timing US, Eastern Pacific survey, US field schedule
+desc: The mainland US spans four main time zones. How to time launches, reminders and checks so every region gets fair coverage.
+date: 2027-04-22
+---
+When it is 9 am in New York, it is still 6 am in California. If you launch a US project without thinking about time zones, the East Coast can fill your quotas before the West Coast has even woken up.
+
+## The main zones
+- Eastern, Central, Mountain and Pacific on the mainland.
+- Alaska and Hawaii add more hours.
+
+## Planning the launch
+- Launch in the US morning, not in your own morning.
+- Use daily caps or quotas so early regions do not take all the completes.
+- Review regional numbers again in the afternoon US Eastern time.
+
+## Working from abroad
+Teams in India or Europe can cover the US day with a short evening shift and a morning check. Write a simple handover note between shifts so nothing is missed.
+
+## Practical habits
+1. Keep a clock for US Eastern and Pacific on your screen.
+2. Schedule client updates for the start of their business day.
+3. Avoid launching late on Friday US time unless the client wants weekend field.
+
+## FAQ
+Q: Which time zone should I use in reports?
+A: The client's time zone, or say clearly which one you used.
+Q: Do time zones affect quality?
+A: Indirectly. Very late-night traffic can contain more low-quality responses, so watch it.
+
+=== Pricing Surveys in GBP and USD: Quoting International Clients
+cat: Growth & Business
+kw: survey pricing GBP USD, quoting international research clients, CPI currency, survey bid currency
+desc: How fieldwork companies can quote UK and US clients in their own currencies, protect their margin and avoid currency surprises.
+date: 2027-04-23
+---
+UK clients usually expect prices in pounds and US clients in dollars. Quoting in the client's currency makes you easier to buy from, but it also means you carry some currency risk. A few simple rules keep this under control.
+
+## Agree the basics in writing
+- The currency of the quote and the invoice.
+- What is included in the CPI and what costs extra.
+- The payment terms, for example 30 or 60 days.
+
+## Protecting your margin
+- Keep your costs and your vendor CPIs in one view, in the same currency, so you can see profit per project.
+- Add a small buffer when terms are long.
+- Review your rate card when exchange rates move a lot.
+
+## Keeping it simple
+1. Use one currency per project from quote to invoice.
+2. Record the exchange rate you used when you quoted.
+3. Invoice promptly at the end of the project.
+
+In [PrimeBzr](/pricing), each project link has its own CPI, so client and vendor prices stay side by side and profit is easy to check.
+
+## FAQ
+Q: Should I quote in my home currency instead?
+A: You can, but many clients prefer their own. It is part of being easy to work with.
+Q: How often should I update my rates?
+A: At least once a year, or sooner if costs or exchange rates change sharply.
+
+=== Working With UK Research Agencies as an Offshore Fieldwork Partner
+cat: Growth & Business
+kw: offshore fieldwork partner UK, UK research agency supplier, outsourcing survey fieldwork, UK agency partner
+desc: Many UK agencies use offshore partners for fieldwork and project management. What they look for and how to become a trusted partner.
+date: 2027-04-24
+---
+UK research agencies often work with partners abroad for sample, survey programming or fieldwork management. The partners who keep this work for years are not always the cheapest. They are the ones who are reliable, clear and easy to reach.
+
+## What agencies look for
+- Fast, honest feasibility answers.
+- Clear daily updates during field.
+- Good English writing and simple, polite emails.
+- Evidence of quality checks and data security.
+- Someone available during UK working hours.
+
+## Building trust
+Start with smaller projects and deliver them perfectly. Share problems early instead of hiding them. Agencies remember the supplier who warned them about a slow quota on day two, not on the last day.
+
+## Practical habits
+1. Overlap at least a few hours with the UK working day.
+2. Use the agency's project names and IDs in every message.
+3. Send a short end-of-project summary with numbers and lessons.
+4. Keep your rates and terms simple to understand.
+
+## FAQ
+Q: Do UK agencies ask for references?
+A: Often, yes. Ask happy clients early if you can use them as references.
+Q: How do I handle UK bank holidays?
+A: Keep a UK holiday calendar and plan around it with the client.
+
+=== Winning US Research Agency Clients: What They Expect From Suppliers
+cat: Growth & Business
+kw: US research agency clients, sample supplier USA, win US market research clients, US fieldwork partner
+desc: US research agencies buy a lot of sample and fieldwork support. What they expect from suppliers and how to stand out.
+date: 2027-04-25
+---
+US agencies work at high volume and high speed. They often manage many suppliers at once, so they value partners who make their day easier. Standing out is less about big promises and more about steady delivery.
+
+## What US agencies expect
+- Quick replies to bid requests, ideally the same day.
+- Accurate feasibility, even when the answer is "we cannot do all of it".
+- Transparent pricing with no surprise extras.
+- Strong fraud and duplicate checks.
+- Clean reconciliation at the end of the project.
+
+## How to stand out
+- Specialise in audiences you can really deliver.
+- Share live progress so the client never has to chase you.
+- Keep a clear record of every respondent and their result.
+
+## First steps
+1. Prepare a one-page profile of your audiences and quality checks.
+2. Answer supplier questionnaires carefully and honestly.
+3. Ask for a small test project to prove yourself.
+4. Follow up after each project with a short summary.
+
+## FAQ
+Q: Are US agencies only interested in price?
+A: Price matters, but reliability and quality decide who gets repeat work.
+Q: How quickly should I answer a bid?
+A: As fast as you can do it accurately. Same-day replies are a strong advantage.
+
+=== Holiday Calendars for UK and US Fieldwork: Bank Holidays, Thanksgiving and More
+cat: Survey Operations
+kw: UK bank holidays fieldwork, Thanksgiving survey timing, US holidays market research, holiday fieldwork planning
+desc: Public holidays change how fast surveys fill and when clients reply. A simple way to plan UK and US fieldwork around them.
+date: 2027-04-26
+---
+Holidays affect fieldwork in two ways. Respondents may have more or less time, and clients may be away when you need an answer. Planning around the main UK and US holidays avoids many last-minute problems.
+
+## Key UK dates
+- Bank holidays in spring, May and August.
+- Christmas, Boxing Day and New Year.
+- School holidays, which change family routines.
+
+## Key US dates
+- Memorial Day, Independence Day and Labor Day.
+- Thanksgiving, often with a long weekend.
+- Christmas and New Year.
+
+## What changes
+- Business respondents are harder to reach.
+- Some consumer groups have more free time.
+- Clients may not approve changes quickly, so agree rules before the break.
+
+## Practical habits
+1. Keep a shared calendar with UK, US and your own holidays.
+2. Avoid launching big projects the day before a long weekend.
+3. Agree who to contact if something breaks during the holiday.
+4. Pause projects that need client approval if no one is available.
+
+## FAQ
+Q: Do holidays always slow fieldwork?
+A: Not always. Some consumer studies fill faster. B2B studies usually slow down.
+Q: Should I raise prices for holiday fieldwork?
+A: Only if it really costs more, and agree it before you start.
+
+=== Healthcare Surveys in the US: HIPAA Basics for Fieldwork Teams
+cat: Data Quality & Fraud
+kw: HIPAA surveys, US healthcare market research, physician survey US, patient survey privacy
+desc: Healthcare research in the US has strict privacy expectations. The basics fieldwork teams should know about HIPAA and health data. Not legal advice.
+date: 2027-04-27
+---
+Healthcare studies are among the most valuable projects in the US, and among the most sensitive. Doctors, nurses and patients all need extra care. HIPAA is the US law most people think of when health data is mentioned.
+
+## What HIPAA covers
+HIPAA mainly applies to health plans, healthcare providers and their business partners when they handle protected health information. Many market research projects fall outside it, but clients often follow similar rules anyway. Always ask the client what applies to their study.
+
+## Good practice for every health study
+- Collect only the health details the study needs.
+- Never ask for patient names or medical record numbers.
+- Limit who in your team can see the data.
+- Report adverse events if the client's rules ask you to.
+
+## Recruiting healthcare professionals
+- Verify that respondents really are doctors or nurses.
+- Offer fair incentives that respect their time.
+- Respect any limits on payments to healthcare professionals.
+
+## FAQ
+Q: Does every healthcare survey fall under HIPAA?
+A: No. It depends on who collects the data and how. Ask the client or a qualified adviser.
+Q: What is an adverse event?
+A: A reported side effect of a medicine or product. Some pharma clients require these to be passed on quickly.
+
+=== B2B Surveys in the UK and US: Job Titles, Company Size and Verification
+cat: Panel & Sampling
+kw: B2B survey UK US, business decision maker sample, job title verification survey, B2B sample quality
+desc: Business surveys in the UK and US depend on reaching the right people. How to screen by job title and company size and check that respondents are real.
+date: 2027-04-28
+---
+B2B studies pay well because the right respondents are hard to find. IT decision makers, finance leaders and small business owners are in high demand. The challenge is making sure the person answering really holds the role they claim.
+
+## Screening well
+- Ask about job title, responsibility and company size separately.
+- Ask about involvement in decisions, not only the title.
+- Add a knowledge question that only real professionals can answer easily.
+
+## Company size
+UK and US clients often use employee bands such as 1–9, 10–49, 50–249 and 250 or more. Use the client's bands exactly, so your data fits their reports.
+
+## Checking quality
+- Remove respondents who give conflicting answers about their role.
+- Check open-ended answers for real, specific detail.
+- Watch for the same person trying several roles to qualify.
+
+## FAQ
+Q: Can I use LinkedIn to verify respondents?
+A: Some suppliers do, with consent. Follow privacy rules and your client's instructions.
+Q: Why is B2B sample so expensive?
+A: Low incidence and busy respondents. A fair price reflects the real effort to reach them.
+
+=== Postcode and ZIP Code Questions: Checking Location in Surveys
+cat: Data Quality & Fraud
+kw: postcode survey question, ZIP code validation survey, location check survey, respondent location quality
+desc: Postcode and ZIP code questions help confirm where respondents live. How to ask them and use them for quotas and quality checks.
+date: 2027-04-29
+---
+A UK postcode or US ZIP code tells you a lot about where someone lives. Used well, it helps you fill regional quotas and catch respondents who are not where they claim to be.
+
+## How to ask
+- **UK:** ask for the first part of the postcode (for example "SW1A"), which is less personal than the full code.
+- **US:** ask for the five-digit ZIP code.
+- Explain why you ask: to make sure the survey reaches the right areas.
+
+## Using the answer
+- Map the code to a region or state for quotas.
+- Compare it with other answers, such as the state or city.
+- Flag answers that do not match a real format.
+
+## Quality checks
+Location answers can be compared with the country the traffic comes from. A large mismatch can point to VPN use or a fake profile. Treat it as a signal to review, not automatic proof of fraud.
+
+## FAQ
+Q: Is a postcode personal data?
+A: A full postcode can help identify a person, so collect only what you need and keep it safe.
+Q: Should I remove everyone whose IP country does not match?
+A: Review them with other checks first. Travellers and some mobile networks can cause honest mismatches.
+
+=== TCPA and Phone Recruitment in the US: What to Avoid
+cat: Data Quality & Fraud
+kw: TCPA market research, US phone recruitment rules, text message survey US, robocall rules surveys
+desc: Recruiting respondents by phone or text in the US comes with strict rules. A short overview of the TCPA and safe habits. Not legal advice.
+date: 2027-04-30
+---
+Some US studies recruit respondents by phone or text message, for example for interviews or hard-to-reach groups. The Telephone Consumer Protection Act (TCPA) sets strict rules for automated calls and texts, and mistakes can be expensive.
+
+## Main risks
+- Automated calls or texts to mobile phones without the right consent.
+- Ignoring requests to stop.
+- Calling at unreasonable hours.
+
+## Safer habits
+- Use lists where people have clearly agreed to be contacted.
+- Make it easy to opt out, and respect opt-outs at once.
+- Keep records of consent.
+- Call only at reasonable local times.
+
+## For most online fieldwork
+Most online projects recruit through panels that already have member consent. Problems usually appear when teams buy phone lists or send bulk texts. If a project needs phone recruitment, involve someone who knows the current rules.
+
+This is a general overview, not legal advice.
+
+## FAQ
+Q: Does the TCPA apply to research calls?
+A: Some rules apply to research too, especially for automated calls and texts to mobiles. Check with an adviser.
+Q: Is email recruitment covered by the TCPA?
+A: No, email has its own rules. Still, use consented lists only.
+
+=== Cookie Consent and Survey Panels in the UK
+cat: Panel & Sampling
+kw: cookie consent UK panel, PECR cookies surveys, panel website cookies, UK cookie banner research
+desc: UK rules on cookies apply to panel websites and survey pages too. What panel owners should know about consent and simple good practice.
+date: 2027-05-01
+---
+If you run a panel website or survey pages visited by people in the UK, cookie rules apply to you. In short, non-essential cookies need consent, and people should be able to say no easily.
+
+## Essential vs non-essential
+- **Essential:** cookies needed for login, security or to keep a survey session working.
+- **Non-essential:** analytics, advertising and most tracking cookies.
+
+Essential cookies generally do not need consent. Non-essential ones usually do.
+
+## Good practice
+- Show a clear choice before setting non-essential cookies.
+- Make "reject" as easy as "accept".
+- List the cookies you use in your privacy or cookie policy.
+- Do not hide tracking inside survey pages.
+
+## Panels and surveys
+Panel members trust you with their time and data. A clean, honest cookie approach supports that trust and makes client due diligence easier.
+
+## FAQ
+Q: Do I need a cookie banner if I only use login cookies?
+A: Usually not for strictly necessary cookies, but explain them in your policy. Check current guidance for your case.
+Q: Are analytics cookies essential?
+A: Generally no. Treat them as needing consent.
+
+=== Paying Respondent Incentives in the UK and US: Gift Cards, Points and PayPal
+cat: Panel & Sampling
+kw: survey incentives UK US, respondent gift cards, panel points rewards, PayPal survey payments
+desc: How panels reward respondents in the UK and US, the pros and cons of each method and how to keep incentives fair and safe.
+date: 2027-05-02
+---
+Incentives are part of the promise you make to respondents. In the UK and US, the most common methods are points, gift cards and digital payments. Choosing the right mix affects response rates, costs and fraud risk.
+
+## Common methods
+- **Points:** members collect points and cash them in. Cheap to run, but slow rewards can frustrate people.
+- **Gift cards:** popular and easy to understand. Choose brands people really use.
+- **Digital payments:** fast and flexible, but attractive to fraudsters, so checks matter.
+- **Charity donations:** a nice option for members who do not want rewards.
+
+## Keeping it fair
+- State the reward and the survey length honestly.
+- Pay quickly after a complete is approved.
+- Explain clearly when a response can be rejected.
+
+## Fighting incentive fraud
+1. Set a minimum before members can cash out.
+2. Check new accounts before their first payout.
+3. Watch for many accounts paying out to the same place.
+
+## FAQ
+Q: Are cash rewards better than points?
+A: They motivate more, but also attract more fraud. Many panels mix both.
+Q: Should B2B respondents get higher rewards?
+A: Usually yes, as their time is harder to get.
+
+=== Invoicing UK and US Clients: Currency, VAT and Payment Terms Basics
+cat: Growth & Business
+kw: invoice UK clients, invoice US clients research, VAT research services, payment terms international
+desc: A simple guide to invoicing research clients in the UK and US: currency, tax questions and terms that help you get paid on time. Not tax advice.
+date: 2027-05-03
+---
+Getting paid on time is as important as delivering good data. International clients have their own processes, and small details on an invoice can delay payment by weeks.
+
+## What a good invoice shows
+- Your company name, address and tax details.
+- The client's legal name and their purchase order number, if they use one.
+- Project name and ID, number of completes and CPI.
+- Currency, total amount and due date.
+- Bank or payment details, clearly written.
+
+## Tax questions
+UK clients may ask about VAT; US clients may ask for tax forms. Rules depend on where your business is and what you supply. Ask an accountant once and write down the answer for future invoices. This guide is not tax advice.
+
+## Payment terms
+- Agree terms before the project starts.
+- Send the invoice as soon as the final count is agreed.
+- Follow up politely a few days before the due date.
+
+## FAQ
+Q: Should I invoice per project or per month?
+A: Per project is clearer for most clients. Some large clients prefer one monthly invoice.
+Q: What if the client changes the final count?
+A: Agree the final count first, then invoice. It avoids credit notes later.
+
+=== Communicating With Clients Across Time Zones: India, UK and US
+cat: Careers & Skills
+kw: time zone communication clients, India UK US working hours, remote client communication, offshore project updates
+desc: Teams in India often serve clients in London and New York. Simple ways to communicate well across three very different working days.
+date: 2027-05-04
+---
+When it is afternoon in India, London is just starting work and New York is asleep. Serving clients in all three places is normal for many fieldwork teams, and good habits make it feel easy for the client.
+
+## Know the overlaps
+- India and the UK share a good part of the working day.
+- India and the US East Coast overlap only early in the Indian morning or late in the evening.
+- The UK and the US overlap in the UK afternoon.
+
+## Habits that work
+- Send updates so they arrive at the start of the client's day.
+- Write emails that can be understood without a call.
+- Say clearly which time zone you mean in every deadline.
+- Answer urgent issues within a set time, even outside your own hours.
+
+## A simple daily rhythm
+1. Morning (India): check overnight US results and send a summary.
+2. Afternoon: work with UK clients in real time.
+3. Evening: launch and check US projects, then hand over notes.
+
+## FAQ
+Q: Should my team work night shifts for US clients?
+A: A short evening shift often covers most needs. Full night shifts are rarely necessary.
+Q: How fast should I reply to an international client?
+A: Within their working day, and faster for problems that affect live fieldwork.

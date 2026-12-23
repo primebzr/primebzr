@@ -67,6 +67,8 @@ $pbLd = [[
     '@context' => 'https://schema.org', '@type' => 'Organization', 'name' => $pbSite, 'url' => main_url(),
     'logo' => storage_url($contact['headerlogo']), 'email' => setting('support_email'), 'telephone' => setting('support_phone'),
     'sameAs' => $pbSocial,
+    // Main markets: the UK and the USA first, then India.
+    'areaServed' => [['@type' => 'Country', 'name' => 'United Kingdom'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'India']],
 ], [
     '@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $pbSite, 'url' => main_url(),
 ]];
@@ -122,7 +124,9 @@ foreach (site_solutions() as $pbSlug => $pbS) {
     <meta property="og:image:alt" content="<?= e($pbTitle) ?>">
     <meta property="og:url" content="<?= e($pbCanonical) ?>">
     <meta property="og:type" content="<?= e($pbOgType) ?>">
-    <meta property="og:locale" content="en_IN">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="en_IN">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= e($pbTitle) ?>">

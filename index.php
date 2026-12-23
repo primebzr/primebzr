@@ -39,6 +39,7 @@ $page_description = 'Manage survey projects, vendors, redirects and live reports
 $page_jsonld = [[
     '@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication',
     'operatingSystem' => 'Web', 'url' => main_url(), 'description' => $page_description,
+    'areaServed' => [['@type' => 'Country', 'name' => 'United Kingdom'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'India']],
     'offers' => [
         ['@type' => 'Offer', 'name' => 'Free', 'price' => '0', 'priceCurrency' => $cur],
         ['@type' => 'Offer', 'name' => 'Basic (monthly)', 'price' => (string) $prices['basic'], 'priceCurrency' => $cur],

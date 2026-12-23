@@ -1,0 +1,710 @@
+=== Writing Survey Questions for UK Respondents: Spelling, Terms and Tone
+cat: Survey Design
+kw: UK survey wording, British English survey, questionnaire localisation UK, UK respondent terms
+desc: Small wording choices change how UK respondents read a survey. Spelling, everyday terms and tone that make UK questionnaires feel natural.
+date: 2027-05-05
+---
+A questionnaire written for the US can feel slightly odd to a UK respondent. Most people still finish it, but small mismatches lower trust and can confuse answers. A quick localisation pass fixes most of this.
+
+## Spelling and words
+- Use British spelling: colour, organise, centre.
+- Use local terms: "mobile phone", "postcode", "petrol", "high street", "holiday".
+- Show money in pounds (£) and use local price levels in examples.
+
+## Lists that need local options
+- Education levels: GCSEs, A levels, degree, postgraduate.
+- Regions and nations, not states.
+- Local shops, banks and brands when the client allows.
+
+## Tone
+UK respondents usually prefer a calm, plain tone. Avoid heavy sales language or too many exclamation marks.
+
+## Quick checklist
+1. Read the survey aloud as a UK respondent would.
+2. Check every answer list for local options.
+3. Test dates in day/month/year format.
+4. Ask a UK colleague or client to review the screener.
+
+## FAQ
+Q: Can one English version serve both the UK and the US?
+A: Sometimes, but key lists such as education, regions and currency should be localised.
+Q: Does spelling really affect data?
+A: Rarely on its own, but it signals care and keeps respondents engaged.
+
+=== Writing Survey Questions for US Respondents: Terms That Avoid Confusion
+cat: Survey Design
+kw: US survey wording, American English questionnaire, US respondent terms, localising surveys USA
+desc: US respondents expect American terms, formats and answer lists. How to adapt a questionnaire so it reads naturally in the US.
+date: 2027-05-06
+---
+If your questionnaire was written in the UK or India, a few changes help it feel natural to US respondents. Clear local terms also reduce mistakes in answers.
+
+## Words and formats
+- American spelling: color, organize, center.
+- Local terms: "cell phone", "ZIP code", "gas", "vacation", "apartment".
+- Dates in month/day/year format, or use a date picker.
+- Money in US dollars ($).
+
+## Answer lists to localise
+- Education: high school, some college, associate degree, bachelor's degree, graduate degree.
+- States, not counties or regions, for location.
+- Household income bands in dollars.
+
+## Sensitive questions
+Race and Hispanic origin are commonly asked in US surveys, usually as two separate questions. Use the client's standard wording.
+
+## Quick checklist
+1. Replace every non-US term in the screener first.
+2. Check date and number formats.
+3. Make sure answer lists cover US options.
+4. Soft launch and read the open ends.
+
+## FAQ
+Q: Should I ask for a full address?
+A: Rarely. A state or ZIP code is enough for most quotas.
+Q: Is month/day/year always required?
+A: If you show dates as text, yes. A date picker avoids confusion.
+
+=== Mobile-First Surveys for UK and US Audiences
+cat: Survey Design
+kw: mobile first survey, smartphone survey design, mobile respondents UK US, mobile questionnaire
+desc: Many UK and US respondents answer on their phones. How to design surveys that work well on small screens and keep drop-off low.
+date: 2027-05-07
+---
+A large share of online survey traffic in the UK and US now comes from smartphones. A survey that looks fine on a laptop can be painful on a phone, and painful surveys lose respondents.
+
+## Design rules
+- Keep questions short and one idea per screen.
+- Avoid large grids; split them into single questions.
+- Use big, easy-to-tap buttons.
+- Keep images light so pages load fast on mobile data.
+
+## Length
+Respect the time you promised. Mobile respondents are more likely to stop when a survey runs longer than stated.
+
+## Testing
+1. Take the full survey on a real phone before launch.
+2. Check that open-ended boxes are easy to type in.
+3. Look at drop-off by question after the soft launch.
+
+## FAQ
+Q: Should I block mobile respondents?
+A: Only if the study truly needs a large screen. Blocking mobile cuts reach and can bias the sample.
+Q: Are grids always bad on mobile?
+A: Small grids can work, but long grids cause straight-lining and drop-off.
+
+=== Survey Accessibility in the UK and US: Designing for Everyone
+cat: Survey Design
+kw: accessible surveys, survey accessibility WCAG, inclusive questionnaire design, screen reader survey
+desc: Accessible surveys reach more people and give fairer data. Simple steps to make questionnaires work for respondents with different needs.
+date: 2027-05-08
+---
+Some respondents use screen readers, zoom in on text or find complex layouts hard to follow. Designing surveys with accessibility in mind widens your reach and gives a fairer picture of the population.
+
+## Simple steps
+- Use clear labels for every question and answer.
+- Keep strong contrast between text and background.
+- Do not rely on colour alone to show meaning.
+- Make sure the survey works with a keyboard only.
+- Add text descriptions for important images.
+
+## Plain language
+Short sentences and common words help everyone, not only people with specific needs.
+
+## Testing
+1. Try the survey with your browser zoomed to 200%.
+2. Navigate it using only the Tab and Enter keys.
+3. Ask someone who uses a screen reader for feedback if you can.
+
+## FAQ
+Q: Is accessibility a legal requirement?
+A: Rules vary by country and sector. Many UK and US clients expect accessible design anyway.
+Q: Does accessible design change my data?
+A: It can improve it, because more people can answer properly.
+
+=== Writing Screeners That Catch Professional Respondents
+cat: Survey Design
+kw: survey screener design, professional respondents, screener questions fraud, qualify respondents survey
+desc: Some respondents learn how to qualify for every survey. How to write screeners that find real target respondents and filter out pretenders.
+date: 2027-05-09
+---
+Professional respondents try to qualify for as many paid surveys as possible. They learn which answers get them in. A good screener makes the right answers hard to guess.
+
+## Techniques that help
+- Hide the target: list several options so the qualifying one is not obvious.
+- Ask about behaviour, not only identity ("Which of these did you buy in the last month?").
+- Add an unlikely option that real people rarely pick.
+- Ask a follow-up that only genuine targets can answer well.
+
+## Things to avoid
+- Titles like "Survey for dog owners" before the screener.
+- Yes/no questions that make the target obvious.
+- Long screeners that frustrate genuine respondents.
+
+## After launch
+Review who qualifies. If the incidence is far above what you expected, your screener may be too easy to guess.
+
+## FAQ
+Q: How many trap options should I use?
+A: One or two is usually enough. Too many can confuse honest respondents.
+Q: Should I terminate people who pick a trap option?
+A: Often yes, or flag them for review, depending on the client's rules.
+
+=== Survey Length and Drop-Off: What UK and US Respondents Will Accept
+cat: Survey Design
+kw: survey length drop off, LOI survey, how long should a survey be, survey abandonment
+desc: Long surveys lose respondents and quality. How to plan survey length, state it honestly and keep drop-off under control.
+date: 2027-05-10
+---
+Length of interview (LOI) affects cost, quality and drop-off. Respondents who are tired give rushed answers, and many simply leave. Clients in the UK and US pay close attention to this.
+
+## Plan the length
+- Time the survey yourself and with a few testers.
+- State the real length in the invitation.
+- Remove questions that do not serve the research goal.
+
+## Signs the survey is too long
+- Drop-off rises sharply at the same point.
+- Open ends become short and generic in the second half.
+- Straight-lining increases in later grids.
+
+## What to do
+1. Move key questions earlier.
+2. Split very long studies into two parts.
+3. Use routing so people only see relevant questions.
+
+## FAQ
+Q: What is a good survey length?
+A: Shorter is better. Many studies aim for 10 to 20 minutes, but it depends on the audience and topic.
+Q: Does a higher incentive fix a long survey?
+A: It helps completion, but not always attention. Shorter is still better.
+
+=== Open-Ended Questions: Getting Useful Answers From UK and US Respondents
+cat: Survey Design
+kw: open ended survey questions, open end quality, verbatim responses, open ended fraud check
+desc: Open-ended answers bring real voices into research and help spot fraud. How to write and check open ends that give useful detail.
+date: 2027-05-11
+---
+Open-ended questions let respondents explain in their own words. They are also one of the best quality checks you have, because bots and careless respondents often give answers that do not fit.
+
+## Writing good open ends
+- Ask one clear thing: "What did you like most about the product?"
+- Keep the number of open ends low.
+- Place them where respondents still have energy.
+
+## Checking quality
+- Remove gibberish and copied text.
+- Watch for the same answer repeated across many respondents.
+- Check if the answer actually matches the question.
+
+## Using the answers
+Group answers into themes and share a few real quotes with the client. Real words often make a report more convincing than charts.
+
+## FAQ
+Q: Should every survey have an open end?
+A: At least one is helpful for quality checks, even in short surveys.
+Q: Can I reject a respondent only for a weak open end?
+A: Often clients combine it with other checks. Follow the agreed quality rules.
+
+=== Spotting AI-Written Open-Ended Answers in Surveys
+cat: Data Quality & Fraud
+kw: AI written survey answers, chatbot survey fraud, detect AI open ends, survey fraud AI tools
+desc: Some fraudsters now use AI tools to write open-ended answers. Practical signs to look for and checks that help keep data genuine.
+date: 2027-05-12
+---
+AI writing tools make it easy to produce fluent text. Some fraudsters use them to answer open-ended questions so their responses look real. No single check catches everything, but several signs together are useful.
+
+## Signs to look for
+- Very polished, formal answers to casual questions.
+- Answers that are long but say nothing specific.
+- Similar structure and phrasing across many respondents.
+- Text that ignores details asked in the question.
+
+## Checks that help
+- Ask about personal experience, with a specific detail ("Which store, and what did you buy?").
+- Compare open ends with other answers in the same survey.
+- Track paste events and typing speed if your tools allow it.
+- Combine with device, speed and duplicate checks.
+
+## Stay fair
+Some honest respondents write well. Use these signs to flag responses for review, not as proof on their own.
+
+## FAQ
+Q: Can tools reliably detect AI text?
+A: Not perfectly. Use them as one signal among many.
+Q: Should I remove open ends to avoid the problem?
+A: No. Open ends remain one of the best quality checks.
+
+=== Bot Traffic in Online Surveys: Signs and Simple Defences
+cat: Data Quality & Fraud
+kw: survey bots, bot traffic survey, automated survey fraud, protect survey links bots
+desc: Bots can fill survey quotas with fake completes. Common signs of bot traffic and simple defences fieldwork teams can use.
+date: 2027-05-13
+---
+Bots are automated programs that can open survey links and submit answers. When incentives are paid per complete, bots are an attractive tool for fraud. Catching them early protects both data and budget.
+
+## Signs of bot traffic
+- Many completes in a short burst at odd hours.
+- Very fast completion times.
+- Identical answer patterns across respondents.
+- Open ends that are random or copied.
+
+## Simple defences
+- Unique, single-use links for each respondent.
+- Duplicate checks on IDs and devices.
+- Attention questions placed in different spots.
+- Speed limits and checks on completion time.
+
+## Watch your redirects
+Bots sometimes call completion pages directly. Ask your survey platform about signed or secure end links, and compare your complete counts with the survey platform's own data before you approve payments.
+
+## FAQ
+Q: Does a CAPTCHA stop all bots?
+A: It stops many, not all. Combine it with other checks.
+Q: Should I block traffic from data centres?
+A: Many teams do, as real respondents rarely use them.
+
+=== VPN and Proxy Traffic in UK and US Surveys
+cat: Data Quality & Fraud
+kw: VPN survey fraud, proxy traffic surveys, geo fraud survey, country mismatch respondents
+desc: Fraudsters use VPNs to pretend to be in high-paying countries like the UK and US. How to spot VPN traffic and handle it fairly.
+date: 2027-05-14
+---
+UK and US surveys often pay more than surveys in other countries. That makes them a target for people who use VPNs or proxies to appear as if they are in London or New York.
+
+## Signs to look for
+- IP location that does not match stated postcode or state.
+- Time zone on the device that does not match the country.
+- Language settings that do not fit the market.
+- Many respondents from the same network range.
+
+## How to respond
+- Flag mismatches for review instead of blocking everyone automatically.
+- Combine location checks with speed, duplicate and open-end checks.
+- Share patterns with your vendors so they fix the source.
+
+## Remember the honest cases
+Some real respondents use VPNs for work or privacy. Travellers and mobile networks can also cause mismatches. Use a mix of signals before removing a response.
+
+## FAQ
+Q: Should I block all VPN users?
+A: Some clients require it. Others prefer review. Follow the project rules.
+Q: Can location checks be faked?
+A: Some can, which is why several checks together work better.
+
+=== Duplicate Respondents Across Vendors: How to Stop the Same Person Twice
+cat: Data Quality & Fraud
+kw: duplicate respondents vendors, survey deduplication, same respondent multiple panels, dedupe survey traffic
+desc: The same person can belong to several panels and enter one survey twice. How to catch duplicates across vendors before they reach your data.
+date: 2027-05-15
+---
+Many respondents belong to more than one panel. When you use several vendors on one project, the same person can enter twice through different links. Clients count this as a quality problem, even when it is not deliberate.
+
+## Where duplicates come from
+- People in several panels.
+- The same vendor sending a person twice.
+- Fraudsters creating many accounts.
+
+## How to stop them
+- Check device and browser signals across all sources.
+- Block repeat entries on the same project.
+- Use one central redirect point for every vendor.
+
+## Reporting
+Show duplicate counts per vendor at the end of the project. It helps you choose better sources next time and supports fair reconciliation. In [PrimeBzr](/features) every respondent passes through a tracked vendor link, and repeat entries from the same IP on a project are stopped before they reach the client survey.
+
+## FAQ
+Q: Is a duplicate always fraud?
+A: No. Often it is an honest panel member who got two invitations.
+Q: Who pays for duplicate completes?
+A: Usually they are rejected and not paid. Agree this with vendors in advance.
+
+=== Attention Checks That Work Without Annoying Respondents
+cat: Survey Design
+kw: attention check questions, survey attention trap, red herring question, survey data quality checks
+desc: Attention checks help remove careless respondents, but bad ones annoy everyone. How to write fair checks that improve data quality.
+date: 2027-05-16
+---
+Attention checks find respondents who are not reading. When they are written badly, they also catch honest people and make the survey feel like a test. The goal is fairness as well as quality.
+
+## Good attention checks
+- A simple instruction inside a normal question ("Please select 'Somewhat agree' for this row").
+- A consistency question that repeats an earlier fact in different words.
+- A factual question with one obvious answer.
+
+## Bad attention checks
+- Trick questions that confuse honest readers.
+- Too many checks in a short survey.
+- Checks with unclear wording.
+
+## Using the results
+Do not remove respondents for one small slip unless the client requires it. Combine failed checks with speed, straight-lining and open-end quality.
+
+## FAQ
+Q: How many attention checks should I use?
+A: One or two in most surveys. Long surveys can use a few more.
+Q: Where should I place them?
+A: In the middle and later parts, where attention usually drops.
+
+=== Speeders and Straight-Liners: Setting Fair Quality Rules
+cat: Data Quality & Fraud
+kw: speeders survey, straight lining survey, survey quality rules, remove low quality respondents
+desc: Speeders and straight-liners lower data quality. How to define fair rules for removing them and agree them with clients before field.
+date: 2027-05-17
+---
+Speeders finish too quickly to have read the questions. Straight-liners give the same answer to every row of a grid. Both are common reasons for rejecting completes in UK and US projects.
+
+## Defining speeders
+- Calculate the median completion time after the soft launch.
+- Flag people who finish in a fraction of that time, such as under a third.
+- Agree the exact rule with the client before field.
+
+## Defining straight-liners
+- Look for identical answers across long grids.
+- Be careful with short grids, where the same answer can be honest.
+
+## Fair use
+Combine these checks with others. One flag on its own may not be enough to remove someone.
+
+## Reporting
+Share a list of removed IDs with reasons. Clear reasons make reconciliation with vendors faster and fairer.
+
+## FAQ
+Q: Should speed rules change for mobile respondents?
+A: Usually not much, but review the data to be sure.
+Q: Can a respondent be fast and honest?
+A: Yes, which is why speed is combined with other checks.
+
+=== Reconciliation With UK and US Clients: Closing Projects Cleanly
+cat: Vendor Management
+kw: survey reconciliation, final counts survey project, client reconciliation research, rejected IDs
+desc: Reconciliation agrees the final number of valid completes. How to close UK and US projects cleanly so invoices are paid without disputes.
+date: 2027-05-18
+---
+At the end of a project, the client checks the data and tells you which completes they accept. This reconciliation decides what you invoice and what you pay your vendors. Clean records make it quick.
+
+## Before field
+- Agree quality rules and how rejections work.
+- Agree how long the client has to send the final list.
+
+## At the end
+- Receive the list of accepted and rejected IDs.
+- Match them against your own records by respondent ID and source.
+- Share the vendor-level results with each vendor.
+
+## Common problems
+- IDs that do not match between systems.
+- Rejections without reasons.
+- Late reconciliation lists that delay invoices.
+
+## Making it easier
+Keep every respondent's ID, source and status in one place. PrimeBzr records each click and outcome per vendor, so [reconciliation](/features) becomes a simple comparison.
+
+## FAQ
+Q: What if a client rejects too many completes?
+A: Ask for reasons and evidence. Agree a fair outcome based on the rules set before field.
+Q: When should I invoice?
+A: After the final count is agreed with the client.
+
+=== Choosing Sample Vendors for UK Projects
+cat: Vendor Management
+kw: UK sample vendors, choose panel provider UK, UK sample supplier selection, vendor quality UK
+desc: Not every vendor is strong in the UK. How to pick sample partners for UK projects based on reach, quality and reliability.
+date: 2027-05-19
+---
+Many vendors claim UK reach, but the real depth of their panels varies. Picking the right partners for UK work saves time and protects your reputation.
+
+## What to check
+- Real feasibility for your audience, not only total panel size.
+- Quality checks at registration and during surveys.
+- Speed of reply during UK working hours.
+- Experience with UK quotas such as region and social grade.
+
+## Test before you trust
+Start with a small project. Track conversion, drop-off, quality removals and reconciliation results.
+
+## Build a balanced roster
+Use a few strong vendors rather than many weak ones. Keep a backup vendor for urgent projects.
+
+## FAQ
+Q: Is a bigger panel always better?
+A: No. A smaller panel with engaged members can deliver better quality.
+Q: How often should I review vendors?
+A: After every few projects, using real numbers.
+
+=== Choosing Sample Vendors for US Projects
+cat: Vendor Management
+kw: US sample vendors, panel provider USA, choose sample supplier US, vendor quality US surveys
+desc: The US market has many sample vendors. How to choose partners that deliver real respondents at scale and stay reliable.
+date: 2027-05-20
+---
+The US has the largest choice of sample vendors in the world. That choice is useful, but it also means quality varies a lot. A clear way to compare vendors keeps your projects safe.
+
+## What to compare
+- Reach in your key audiences, including B2B and multicultural groups.
+- Fraud checks and how they report them.
+- Conversion and drop-off on real projects.
+- Reconciliation speed and fairness.
+
+## Spread the risk
+On larger US projects, use several vendors with daily caps. If one source shows quality issues, you can pause it without stopping the project.
+
+## Keep records
+Track each vendor's results per project in one place. Over time you will see who to trust with which audiences.
+
+## FAQ
+Q: Should I always use the cheapest vendor?
+A: Price matters, but rejections and delays can make cheap sample expensive.
+Q: How many US vendors should I work with?
+A: Enough to cover your main audiences with backups, often a handful.
+
+=== Vendor Scorecards: Measuring Supplier Quality Over Time
+cat: Vendor Management
+kw: vendor scorecard, sample supplier performance, vendor KPIs survey, measure panel quality
+desc: A simple vendor scorecard turns project data into clear decisions. Which numbers to track and how to use them.
+date: 2027-05-21
+---
+Opinions about vendors are easy to form and hard to prove. A scorecard uses real project numbers so you can decide fairly who gets more work.
+
+## Numbers to track
+- **Conversion:** completes compared with clicks.
+- **Quality removals:** completes rejected for quality.
+- **Overquota and termination rates.**
+- **Speed:** how fast they deliver after launch.
+- **Reconciliation:** accepted completes compared with reported completes.
+
+## How to use it
+- Review scores every month or quarter.
+- Share results with vendors and ask for improvements.
+- Give more work to consistent performers.
+
+## Keep it simple
+A short scorecard used every month is better than a complex one no one updates.
+
+## FAQ
+Q: Should I share the scorecard with vendors?
+A: Sharing their own results helps them improve and builds trust.
+Q: What if a vendor is great on price but weak on quality?
+A: Use them carefully on less sensitive projects, or ask them to fix quality first.
+
+=== Daily Caps and Quota Controls for Multi-Vendor Projects
+cat: Vendor Management
+kw: daily caps vendors, quota control survey, multi vendor fieldwork, vendor limits project
+desc: When several vendors work on one project, caps and quotas keep the mix balanced. How to set them and adjust during field.
+date: 2027-05-22
+---
+Without limits, the fastest vendor often fills most of a project. That can be risky if their traffic has a bias or a quality issue. Caps and quotas keep control in your hands.
+
+## Types of limits
+- **Total cap:** the maximum completes a vendor can deliver.
+- **Daily cap:** how many they can deliver per day.
+- **Quota caps:** limits for specific groups, such as age or region.
+
+## Setting them
+- Split the target based on each vendor's feasibility.
+- Leave some room to shift completes later.
+- Communicate caps clearly before launch.
+
+## During field
+Review numbers daily. Move completes from slow or weak vendors to strong ones, and tell everyone about the change.
+
+## FAQ
+Q: Do caps slow the project down?
+A: Slightly at times, but they protect quality and balance.
+Q: Can a vendor go over their cap?
+A: Only if you allow it. Overquota completes are usually not paid.
+
+=== Fraud Patterns From Low-Quality Traffic Sources
+cat: Vendor Management
+kw: low quality traffic source, survey fraud patterns, bad sample source, traffic quality vendors
+desc: Some traffic sources bring more fraud than others. Patterns that show a weak source and how to act before it hurts a project.
+date: 2027-05-23
+---
+Not all traffic is equal. Some sources mix real respondents with incentive hunters, bots or recycled accounts. Spotting the patterns early lets you act before the client does.
+
+## Patterns to watch
+- A sudden jump in completes from one source.
+- Higher speeders and duplicates than other vendors.
+- Similar open ends across many respondents.
+- A high share of location mismatches.
+
+## What to do
+1. Pause the source and review recent completes.
+2. Share evidence with the vendor.
+3. Restart only after they explain and fix the cause.
+
+## Prevent it next time
+Test new sources on small projects first, and keep scorecards for every vendor.
+
+## FAQ
+Q: Should I stop working with a vendor after one bad project?
+A: Not always. Look at their response and whether the issue is fixed.
+Q: How do I prove a quality problem?
+A: Share IDs, timestamps and the checks they failed.
+
+=== Survey Panel Growth in the UK: Recruiting Real Members
+cat: Panel & Sampling
+kw: build survey panel UK, recruit panel members UK, UK online panel growth, panel recruitment
+desc: Growing a UK panel takes time and trust. Recruitment channels, welcome steps and habits that keep members active.
+date: 2027-05-24
+---
+A strong UK panel is built on real people who trust you. Fast growth with weak checks usually leads to fraud and poor data later.
+
+## Recruitment channels
+- Partner websites and newsletters with clear consent.
+- Social media with honest messages about rewards.
+- Referral from existing members, with fraud checks.
+
+## A good welcome
+- Confirm the email address.
+- Ask profile questions over time, not all at once.
+- Explain how rewards and surveys work.
+
+## Keep members active
+- Send surveys that fit their profile.
+- Pay rewards quickly.
+- Thank members and share how their opinions help.
+
+## FAQ
+Q: How fast can a new panel grow?
+A: It depends on budget and channels. Steady growth with quality checks is more valuable than quick numbers.
+Q: Do UK members expect cash rewards?
+A: Many prefer points or gift cards they can use easily. Offer clear choices.
+
+=== Survey Panel Growth in the US: Recruitment and Retention Basics
+cat: Panel & Sampling
+kw: build survey panel US, recruit panel members USA, US panel retention, online panel growth US
+desc: The US offers a large audience for panels, along with strong competition. Basics of recruiting and keeping real US panel members.
+date: 2027-05-25
+---
+Many panels compete for US members. To stand out, a panel needs a smooth experience, fair rewards and surveys that respect people's time.
+
+## Recruitment
+- Use channels with clear consent and honest messages.
+- Track the quality of members from each channel.
+- Cut channels that bring many fake or inactive accounts.
+
+## Retention
+- Profile members so they get relevant surveys.
+- Keep terminations low by targeting well.
+- Pay rewards on time and explain any delays.
+
+## Diversity
+Recruit across ages, regions and backgrounds so the panel can serve nationally representative studies.
+
+## FAQ
+Q: Why do members leave panels?
+A: Too many screen-outs, slow rewards and long surveys are common reasons.
+Q: Should I recruit in Spanish too?
+A: If you want strong Hispanic reach, a Spanish option helps.
+
+=== Panel Profiling: Fewer Screen-Outs and Happier Members
+cat: Panel & Sampling
+kw: panel profiling, reduce survey screen outs, member profile data, targeting panel members
+desc: Good profile data sends the right surveys to the right people. How profiling reduces screen-outs and improves panel experience.
+date: 2027-05-26
+---
+Nothing frustrates panel members more than being screened out again and again. Profiling uses what you already know about members to send them surveys they are likely to qualify for.
+
+## What to profile
+- Basic details: age, gender, location.
+- Household: size, children, income band.
+- Work: job role, industry, company size.
+- Interests and ownership: cars, pets, technology.
+
+## Keeping it fresh
+- Ask members to update details every few months.
+- Use short profile surveys with a small reward.
+
+## Respect privacy
+Collect only what is useful and explain how it is used.
+
+## FAQ
+Q: Can profile data replace screeners?
+A: No. Screeners still confirm details at the time of the survey.
+Q: How often should profiles be updated?
+A: A few times a year is common.
+
+=== Building a UK and US Client Pipeline From India
+cat: Growth & Business
+kw: get UK clients from India, US clients fieldwork India, research outsourcing India, client pipeline market research
+desc: Many Indian fieldwork companies serve UK and US clients. A practical way to build a steady pipeline of international work.
+date: 2027-05-27
+---
+India has a strong base of research operations talent. UK and US agencies value partners who combine good prices with reliable delivery and clear communication.
+
+## Steps to build a pipeline
+1. Choose a few services you do very well, such as sample management or project management.
+2. Create a short profile with case studies (without client names unless allowed).
+3. Reach out to agencies with a clear, short message.
+4. Offer a small test project.
+
+## Keep clients
+- Deliver on time, every time.
+- Overlap with their working hours.
+- Be honest about what you cannot deliver.
+
+## Trade events and networks
+Industry events and professional groups help you meet buyers. Follow up with a simple note and useful information.
+
+## FAQ
+Q: Do UK and US clients worry about working with offshore partners?
+A: Some do. Clear processes, data security and good communication address most concerns.
+Q: Should I open an office abroad?
+A: Not at first. Many partners grow their international work remotely.
+
+=== LinkedIn Outreach to UK and US Research Buyers
+cat: Growth & Business
+kw: LinkedIn outreach market research, find research buyers LinkedIn, B2B outreach UK US, sample supplier marketing
+desc: LinkedIn is a common way to reach research buyers in the UK and US. How to write outreach that gets replies without being pushy.
+date: 2027-05-28
+---
+Project managers and procurement teams at UK and US agencies are active on LinkedIn. A thoughtful message can start a relationship; a pushy one is ignored.
+
+## Before you write
+- Complete your company and personal profiles.
+- Share useful posts about fieldwork and quality.
+- Look at the agency's work to understand their needs.
+
+## Writing the message
+- Keep it short: who you are, what you do best, one proof point.
+- Mention their markets, such as UK or US B2B.
+- End with a simple question, not a demand for a call.
+
+## Follow up
+One polite follow-up after a week is enough. Then keep sharing useful content.
+
+## FAQ
+Q: Should I send a price list in the first message?
+A: Usually not. Start a conversation first.
+Q: How many messages per day are fine?
+A: A few well-written ones beat many copied ones.
+
+=== Writing a Capability Statement for UK and US Agencies
+cat: Growth & Business
+kw: capability statement market research, supplier profile document, research company profile, fieldwork capabilities
+desc: A clear capability statement helps agencies decide to try you. What to include and how to keep it short and convincing.
+date: 2027-05-29
+---
+A capability statement is a short document that tells buyers what you do and why they can trust you. UK and US agencies often ask for one before adding a new supplier.
+
+## What to include
+- One paragraph about your company.
+- Your main services and audiences.
+- Quality checks and data security steps.
+- Working hours and time zone coverage.
+- Contact details for one main person.
+
+## What to leave out
+- Long histories and vague claims.
+- Numbers you cannot prove.
+- Client names without permission.
+
+## Format
+One or two pages, clean layout, easy to forward. Keep it updated as your services grow.
+
+## FAQ
+Q: Should I include prices?
+A: Usually in a separate rate card, so you can update it easily.
+Q: Do I need certifications?
+A: They help, but clear processes and good references matter just as much.
