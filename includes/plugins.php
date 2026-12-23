@@ -200,8 +200,26 @@ function pb_store_answer($key, $domain)
     $lic = db_rows('SELECT id, partner FROM licenses WHERE lic_key = ?', 's', [$payload['key']])[0];
     $grants = pb_store_grants((int) $lic['id']);
     $now = time();
+    $stats = [];
+    foreach (db_rows("SELECT plugin_id, AVG(stars) a, COUNT(*) c FROM plugin_reviews WHERE status = 'show' GROUP BY plugin_id") as $x) {
+        $stats[(int) $x['plugin_id']] = [round((float) $x['a'], 1), (int) $x['c']];
+    }
+    $latest = [];
+    foreach (db_rows("SELECT r.plugin_id, r.stars, r.body, r.updated_at, l.buyer_name FROM plugin_reviews r LEFT JOIN licenses l ON l.id = r.license_id WHERE r.status = 'show' ORDER BY r.updated_at DESC LIMIT 300") as $x) {
+        if (count($latest[(int) $x['plugin_id']] ?? []) < 5) {
+            $latest[(int) $x['plugin_id']][] = ['stars' => (int) $x['stars'], 'text' => (string) $x['body'], 'name' => (string) strtok((string) $x['buyer_name'], ' '), 'date' => (int) $x['updated_at']];
+        }
+    }
+    $mineRev = [];
+    foreach (db_rows('SELECT plugin_id, stars, body FROM plugin_reviews WHERE license_id = ?', 'i', [(int) $lic['id']]) as $x) {
+        $mineRev[(int) $x['plugin_id']] = ['stars' => (int) $x['stars'], 'text' => (string) $x['body']];
+    }
     $plugins = [];
     foreach (db_rows("SELECT * FROM plugins WHERE status = 'live' AND file <> '' ORDER BY sort_order, name") as $p) {
+        $shots = [];
+        foreach ((array) json_decode((string) $p['screenshots'], true) as $sf) {
+            $shots[] = main_url() . '/dashboard/storage/' . rawurlencode((string) $sf);
+        }
         $free = $p['price_type'] === 'free' || (int) $p['price'] <= 0;
         $has = array_key_exists((int) $p['id'], $grants);
         $exp = $has ? $grants[(int) $p['id']] : 0;
@@ -211,11 +229,17 @@ function pb_store_answer($key, $domain)
             'price' => (int) $p['price'], 'price_type' => $p['price_type'], 'version' => $p['version'],
             'sha256' => $p['sha256'], 'size' => (int) $p['size'],
             'owned' => $free || ($has && ($exp === 0 || $exp > $now)), 'expires' => $free ? 0 : $exp, 'was_owned' => $has,
+            'screenshots' => $shots, 'rating' => $stats[(int) $p['id']][0] ?? 0, 'reviews_count' => $stats[(int) $p['id']][1] ?? 0,
+            'reviews' => $latest[(int) $p['id']] ?? [], 'my_review' => $mineRev[(int) $p['id']] ?? null, 'can_review' => $free || $has,
         ];
     }
     $p = (int) $lic['partner'] === 1 ? '1' : '0';
     $core = pb_core_release() !== '' ? ['version' => pb_core_release(), 'sha256' => (string) setting('core_sha_p' . $p), 'size' => (int) setting('core_size_p' . $p), 'notes' => (string) setting('core_notes')] : null;
-    return pb_license_sign($payload + ['kind' => 'store', 'core' => $core, 'plugins' => $plugins]);
+    $invoices = [];
+    foreach (db_rows('SELECT * FROM store_invoices WHERE license_id = ? ORDER BY id DESC LIMIT 100', 'i', [(int) $lic['id']]) as $iv) {
+        $invoices[] = ['number' => $iv['number'], 'date' => (int) $iv['created_at'], 'item' => $iv['item'], 'amount' => (int) $iv['amount'], 'url' => pb_store_invoice_url($iv)];
+    }
+    return pb_license_sign($payload + ['kind' => 'store', 'core' => $core, 'plugins' => $plugins, 'invoices' => $invoices]);
 }
 
 /** Streams a plugin or dashboard update file to a copy allowed to have it. Returns an error text otherwise. */
@@ -312,7 +336,14 @@ function plugin_order_activate($orderId, $paymentId)
     if (!$p || !$l) {
         return null;
     }
-    pb_store_grant((int) $o['license_id'], (int) $o['plugin_id'], (string) $o['price_type']);
+    $exp = pb_store_grant((int) $o['license_id'], (int) $o['plugin_id'], (string) $o['price_type']);
+    $span = ['month' => '1 month', 'year' => '1 year'][(string) $o['price_type']] ?? 'one time';
+    $inv = pb_store_invoice_create((int) $o['license_id'], 'Plugin: ' . $p[0]['name'] . ' (' . $span . ')', (int) $o['amount'], 'Razorpay', (string) $paymentId, (int) $o['id']);
+    if (filter_var($l[0]['buyer_email'], FILTER_VALIDATE_EMAIL)) {
+        pb_send_mail($l[0]['buyer_email'], 'Payment received: ' . $p[0]['name'],
+            '<p>Thank you! <b>' . e($p[0]['name']) . '</b> is now yours' . ($exp ? ' until ' . e(fmt_date($exp)) : '') . '. Open your dashboard &gt; Plugin store and click Install.</p>'
+            . '<p>Invoice ' . e($inv['number']) . ': <a href="' . e(pb_store_invoice_url($inv)) . '">view / print</a></p>');
+    }
     log_activity('plugin_sold', $p[0]['name'] . ' · ' . $l[0]['lic_key'] . ' · ₹' . (int) $o['amount'] . ' · ' . $paymentId);
     $admin = (string) (setting('payment_alert_email') ?: setting('login_alert_email'));
     if (filter_var($admin, FILTER_VALIDATE_EMAIL)) {
@@ -665,4 +696,70 @@ function pb_sample_plugin_zip()
     $data = (string) file_get_contents($tmp);
     @unlink($tmp);
     return $data;
+}
+
+/* ===================== PrimeBzr: invoices, reviews, buyer mails ===================== */
+
+/** Makes an invoice for a store sale. Returns the invoice row. */
+function pb_store_invoice_create($licenseId, $item, $amount, $via, $ref = '', $orderId = 0, $note = '')
+{
+    $token = bin2hex(random_bytes(16));
+    db_exec('INSERT INTO store_invoices (license_id, plugin_order_id, item, amount, paid_via, ref, note, token, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', 'iisissssii',
+        [(int) $licenseId, (int) $orderId, mb_substr((string) $item, 0, 200), (int) $amount, mb_substr((string) $via, 0, 40), mb_substr((string) $ref, 0, 80), mb_substr((string) $note, 0, 300), $token, time(), (int) current_user_id()]);
+    global $conn;
+    $id = (int) $conn->insert_id;
+    db_exec('UPDATE store_invoices SET number = ? WHERE id = ?', 'si', [(string) (setting('invoice_prefix') ?: 'INV') . '-' . date('Y') . '-' . sprintf('%04d', $id), $id]);
+    return db_rows('SELECT * FROM store_invoices WHERE id = ?', 'i', [$id])[0];
+}
+
+function pb_store_invoice_url(array $inv)
+{
+    return main_url() . '/store-invoice?n=' . rawurlencode($inv['number']) . '&t=' . $inv['token'];
+}
+
+/** Saves (or changes) a buyer's review of a plugin they own. Returns '' or the error. */
+function pb_store_review($key, $domain, $slug, $stars, $body)
+{
+    $check = pb_license_answer($key, $domain);
+    $payload = json_decode((string) base64_decode($check['data']), true);
+    if (($payload['status'] ?? '') !== 'active') {
+        return 'license not valid';
+    }
+    $lic = db_rows('SELECT id FROM licenses WHERE lic_key = ?', 's', [$payload['key']])[0];
+    $p = pb_slug_ok($slug) ? db_rows("SELECT * FROM plugins WHERE slug = ? AND status = 'live'", 's', [$slug]) : [];
+    if (!$p) {
+        return 'no such plugin';
+    }
+    $p = $p[0];
+    $free = $p['price_type'] === 'free' || (int) $p['price'] <= 0;
+    if (!$free && !array_key_exists((int) $p['id'], pb_store_grants((int) $lic['id']))) {
+        return 'Only buyers of this plugin can review it.';
+    }
+    $stars = max(1, min(5, (int) $stars));
+    $body = mb_substr(trim(strip_tags((string) $body)), 0, 1000);
+    $now = time();
+    $cur = db_value('SELECT id FROM plugin_reviews WHERE license_id = ? AND plugin_id = ?', 'ii', [(int) $lic['id'], (int) $p['id']]);
+    if ($cur) {
+        db_exec('UPDATE plugin_reviews SET stars = ?, body = ?, updated_at = ? WHERE id = ?', 'isii', [$stars, $body, $now, (int) $cur]);
+    } else {
+        db_exec("INSERT INTO plugin_reviews (license_id, plugin_id, stars, body, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'show', ?, ?)", 'iiisii', [(int) $lic['id'], (int) $p['id'], $stars, $body, $now, $now]);
+        log_activity('plugin_review', $p['name'] . ' ' . $stars . '★');
+    }
+    return '';
+}
+
+/** Short mail to every active sold copy with a buyer e-mail. Returns how many were sent. */
+function pb_store_mail_buyers($subject, $html)
+{
+    $n = 0;
+    foreach (db_rows("SELECT buyer_name, buyer_email FROM licenses WHERE status = 'active' AND buyer_email <> '' ORDER BY id LIMIT 500") as $l) {
+        if (!filter_var($l['buyer_email'], FILTER_VALIDATE_EMAIL)) {
+            continue;
+        }
+        $hi = '<p>Hi ' . e(strtok((string) $l['buyer_name'], ' ') ?: 'there') . ',</p>';
+        if (pb_send_mail($l['buyer_email'], $subject, $hi . $html . '<p style="color:#6b7280;font-size:13px">Open your dashboard &gt; Plugin store.</p>')) {
+            $n++;
+        }
+    }
+    return $n;
 }

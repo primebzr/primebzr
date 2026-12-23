@@ -24,7 +24,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         @set_time_limit(600);
         $err = '';
         $ver = pb_store_publish_core((string) ($_POST['notes'] ?? ''), $err);
-        flash($ver !== '' ? 'success' : 'error', $ver !== '' ? 'Update ' . $ver . ' published. Every sold copy now shows “Update available”.' : 'Could not publish: ' . $err);
+        $sent = 0;
+        if ($ver !== '' && !empty($_POST['mail'])) {
+            $notes = trim((string) ($_POST['notes'] ?? ''));
+            $sent = pb_store_mail_buyers('A new version of your dashboard is ready', '<p>Version <b>' . e($ver) . '</b> is ready for your dashboard.' . ($notes !== '' ? ' What is new: ' . e($notes) . '.' : '') . '</p><p>Click <b>Update now</b> on the Plugin store page. Your data, logo and plugins stay.</p>');
+        }
+        flash($ver !== '' ? 'success' : 'error', $ver !== '' ? 'Update ' . $ver . ' published. Every sold copy now shows “Update available”.' . ($sent ? ' Mail sent to ' . $sent . ' buyer' . ($sent === 1 ? '' : 's') . '.' : '') : 'Could not publish: ' . $err);
         safe_redirect($self);
     }
 
@@ -98,6 +103,34 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $fields['icon'] = $icon;
             }
         }
+        // Screenshots: keep the ones not ticked for removal, add new ones (5 at most).
+        $shots = $row ? (array) json_decode((string) $row['screenshots'], true) : [];
+        $remove = array_map('strval', (array) ($_POST['remove_shot'] ?? []));
+        foreach ($shots as $k => $sf) {
+            if (in_array((string) $sf, $remove, true)) {
+                delete_stored_file($storageDir, $sf);
+                unset($shots[$k]);
+            }
+        }
+        $shots = array_values($shots);
+        if (!empty($_FILES['shots']['name']) && is_array($_FILES['shots']['name'])) {
+            foreach ($_FILES['shots']['name'] as $i => $nm) {
+                if ($nm === '' || count($shots) >= 5) {
+                    continue;
+                }
+                $one = ['name' => $nm, 'type' => $_FILES['shots']['type'][$i], 'tmp_name' => $_FILES['shots']['tmp_name'][$i], 'error' => $_FILES['shots']['error'][$i], 'size' => $_FILES['shots']['size'][$i]];
+                $err = '';
+                $sf = store_upload($one, $storageDir, image_mimes(), 3 * 1048576, $err);
+                if ($sf === false) {
+                    flash('error', 'Screenshot ' . $nm . ': ' . $err);
+                    safe_redirect($self . ($id ? '?edit=' . $id : ''));
+                }
+                if ($sf) {
+                    $shots[] = $sf;
+                }
+            }
+        }
+        $fields['screenshots'] = json_encode($shots);
         if ($fields['status'] === 'live' && empty($fields['file']) && (!$row || $row['file'] === '')) {
             $fields['status'] = 'draft';
         }
@@ -120,10 +153,30 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             db_exec("INSERT INTO plugins ($cols) VALUES (" . implode(', ', array_fill(0, count($fields), '?')) . ')', $typesStr, array_values($fields));
             log_activity('plugin_added', $fields['name']);
         }
-        flash('success', 'Plugin saved' . ($fields['status'] === 'live' ? ' and shown to every sold copy.' : ' as a draft (not shown yet).'));
+        $sent = 0;
+        if (!empty($_POST['mail']) && $fields['status'] === 'live' && (!$row || $row['status'] !== 'live' || !empty($fields['version']))) {
+            $isNew = !$row || $row['status'] !== 'live';
+            $sent = pb_store_mail_buyers(($isNew ? 'New plugin: ' : 'Plugin update: ') . $fields['name'],
+                '<p>' . ($isNew ? 'A new plugin is in your Plugin store: ' : 'A new version is ready for ') . '<b>' . e($fields['name']) . '</b>' . ($fields['summary'] !== '' ? ' – ' . e($fields['summary']) : '') . '.</p><p>Price: ' . e(pb_plugin_price_label($fields)) . '.</p>');
+        }
+        flash('success', 'Plugin saved' . ($fields['status'] === 'live' ? ' and shown to every sold copy.' : ' as a draft (not shown yet).') . ($sent ? ' Mail sent to ' . $sent . ' buyer' . ($sent === 1 ? '' : 's') . '.' : ''));
         safe_redirect($self);
     }
 
+    if ($act === 'invoice_details') {
+        setting_save('invoice_name', trim(input($_POST, 'invoice_name', 150)));
+        setting_save('invoice_address', trim(mb_substr((string) ($_POST['invoice_address'] ?? ''), 0, 400)));
+        setting_save('invoice_gstin', strtoupper(trim(input($_POST, 'invoice_gstin', 20))));
+        setting_save('invoice_gst_pct', (string) max(0, min(28, (float) ($_POST['invoice_gst_pct'] ?? 0))));
+        setting_save('invoice_prefix', preg_replace('/[^A-Z0-9]/', '', strtoupper(input($_POST, 'invoice_prefix', 10))) ?: 'INV');
+        flash('success', 'Invoice details saved.');
+        safe_redirect($self);
+    }
+    if (($act === 'review_hide' || $act === 'review_show') && $id > 0) {
+        db_exec('UPDATE plugin_reviews SET status = ? WHERE id = ?', 'si', [$act === 'review_hide' ? 'hidden' : 'show', $id]);
+        flash('success', $act === 'review_hide' ? 'Review hidden from buyers.' : 'Review shown again.');
+        safe_redirect($self);
+    }
     if ($act === 'delete' && $id > 0) {
         $row = db_rows('SELECT * FROM plugins WHERE id = ?', 'i', [$id]);
         if ($row) {
@@ -147,6 +200,7 @@ if (!empty($_GET['edit'])) {
         }
     }
 }
+$reviews = db_rows('SELECT r.*, p.name pname, l.buyer_name, l.lic_key FROM plugin_reviews r LEFT JOIN plugins p ON p.id = r.plugin_id LEFT JOIN licenses l ON l.id = r.license_id ORDER BY r.updated_at DESC LIMIT 30');
 $sales = db_rows("SELECT o.*, p.name pname, l.buyer_name, l.lic_key FROM plugin_orders o LEFT JOIN plugins p ON p.id = o.plugin_id LEFT JOIN licenses l ON l.id = o.license_id WHERE o.status = 'paid' ORDER BY o.paid_at DESC LIMIT 20");
 $release = pb_core_release();
 $versions = [];
@@ -168,6 +222,7 @@ include __DIR__ . '/../header.php';
                     <form method="post" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').innerHTML='Building… (up to a minute)';">
                         <input type="hidden" name="action" value="publish">
                         <textarea name="notes" class="form-control mb-2" rows="2" maxlength="1000" placeholder="What is new (buyers see this), e.g. Faster leads page, new export"></textarea>
+                        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="mail" value="1" id="pub_mail" checked><label class="form-check-label small" for="pub_mail">Send a short mail to every buyer</label></div>
                         <button class="btn btn-primary"><i class="ri-send-plane-line"></i> Publish update</button>
                     </form>
                 </div></div>
@@ -185,11 +240,15 @@ include __DIR__ . '/../header.php';
                             <div class="col-6"><label class="form-label">Price (₹)</label><input type="number" name="price" min="0" class="form-control" value="<?= (int) ($edit['price'] ?? 0) ?>"></div>
                         </div>
                         <div class="mb-2"><label class="form-label">Plugin ZIP <?= $edit ? '<span class="text-muted small">(only for a new version: v' . e($edit['version']) . ' now)</span>' : '' ?></label><input type="file" name="zip" class="form-control" accept=".zip"<?= $edit ? '' : ' required' ?>></div>
+                        <div class="mb-2"><label class="form-label">Screenshots <span class="text-muted small">(up to 5, shown to buyers)</span></label>
+                            <?php $pbShots = $edit ? (array) json_decode((string) $edit['screenshots'], true) : []; if ($pbShots): ?><div class="d-flex flex-wrap gap-2 mb-2"><?php foreach ($pbShots as $sf): ?><label class="border rounded p-1 small text-center" style="width:92px"><img src="<?= e(storage_url($sf)) ?>" alt="" style="width:80px;height:54px;object-fit:cover"><br><input type="checkbox" name="remove_shot[]" value="<?= e($sf) ?>"> remove</label><?php endforeach; ?></div><?php endif; ?>
+                            <input type="file" name="shots[]" class="form-control" accept="image/*" multiple></div>
                         <div class="mb-2"><label class="form-label">Picture <span class="text-muted small">(square, optional)</span></label><input type="file" name="icon" class="form-control" accept="image/*"></div>
                         <div class="row g-2 mb-3">
                             <div class="col-6"><label class="form-label">Shown to buyers</label><select name="status" class="form-select"><option value="live"<?= ($edit['status'] ?? 'live') === 'live' ? ' selected' : '' ?>>Yes (live)</option><option value="draft"<?= ($edit['status'] ?? '') === 'draft' ? ' selected' : '' ?>>No (draft)</option></select></div>
                             <div class="col-6"><label class="form-label">Order</label><input type="number" name="sort_order" class="form-control" value="<?= (int) ($edit['sort_order'] ?? 0) ?>"></div>
                         </div>
+                        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="mail" value="1" id="pl_mail"><label class="form-check-label small" for="pl_mail">Mail every buyer about it (new plugin or new version)</label></div>
                         <button class="btn btn-primary"><i class="ri-save-3-line"></i> Save plugin</button>
                         <?php if ($edit): ?><a href="<?= e($self) ?>" class="btn btn-link">Cancel</a><?php endif; ?>
                     </form>
@@ -217,6 +276,7 @@ include __DIR__ . '/../header.php';
                 </div></div>
                 <div class="card"><div class="card-body">
                     <h5 class="fs-15 mb-3">Recent plugin sales</h5>
+                    <p class="small text-muted">Each paid plugin gets an invoice by itself; the buyer sees it in their Plugin store and gets it by mail.</p>
                     <?php if (!$sales): ?><p class="text-muted small mb-0">No sales yet.<?= razorpay_on() ? '' : ' Razorpay is off (Site Settings > Payment): buyers can only get plugins you give by hand.' ?></p><?php endif; ?>
                     <?php foreach ($sales as $s): ?>
                         <div class="d-flex justify-content-between small border-bottom py-1"><span><b><?= e($s['pname'] ?? '?') ?></b> · <?= e($s['buyer_name'] ?? '?') ?> <code><?= e($s['lic_key'] ?? '') ?></code></span><span>₹<?= number_format((int) $s['amount']) ?> · <?= e(fmt_datetime((int) $s['paid_at'])) ?></span></div>
@@ -224,6 +284,32 @@ include __DIR__ . '/../header.php';
                 </div></div>
             </div>
         </div>
+<div class="row g-3 mb-3 mt-1">
+    <div class="col-xl-5"><div class="card h-100"><div class="card-body">
+        <h5 class="fs-15 mb-1"><i class="ri-bill-line text-primary"></i> Invoice details</h5>
+        <p class="small text-muted">Printed on every invoice of a dashboard or plugin sale. Prices include GST.</p>
+        <form method="post" class="row g-2">
+            <input type="hidden" name="action" value="invoice_details">
+            <div class="col-12"><input type="text" name="invoice_name" class="form-control" maxlength="150" placeholder="Company name" value="<?= e(setting('invoice_name')) ?>"></div>
+            <div class="col-12"><textarea name="invoice_address" class="form-control" rows="2" maxlength="400" placeholder="Address"><?= e(setting('invoice_address')) ?></textarea></div>
+            <div class="col-6"><input type="text" name="invoice_gstin" class="form-control" maxlength="20" placeholder="GSTIN (optional)" value="<?= e(setting('invoice_gstin')) ?>"></div>
+            <div class="col-3"><input type="number" step="0.01" min="0" max="28" name="invoice_gst_pct" class="form-control" placeholder="GST %" value="<?= e(setting('invoice_gst_pct')) ?>" title="GST %"></div>
+            <div class="col-3"><input type="text" name="invoice_prefix" class="form-control" maxlength="10" placeholder="INV" value="<?= e(setting('invoice_prefix')) ?>" title="Invoice number starts with"></div>
+            <div class="col-12"><button class="btn btn-primary btn-sm">Save</button></div>
+        </form>
+    </div></div></div>
+    <div class="col-xl-7"><div class="card h-100"><div class="card-body">
+        <h5 class="fs-15 mb-3"><i class="ri-star-line text-warning"></i> Reviews by buyers</h5>
+        <?php if (!$reviews): ?><p class="small text-muted mb-0">No reviews yet. Buyers can rate a plugin they have, from their Plugin store.</p><?php endif; ?>
+        <?php foreach ($reviews as $rv): ?>
+            <div class="d-flex gap-2 border-bottom py-2 small">
+                <div class="flex-grow-1" style="min-width:0"><span class="text-warning"><?= str_repeat('★', (int) $rv['stars']) ?><span class="text-muted"><?= str_repeat('☆', 5 - (int) $rv['stars']) ?></span></span> <b><?= e($rv['pname'] ?? '?') ?></b> · <?= e($rv['buyer_name'] ?? '?') ?> <span class="text-muted">· <?= e(time_ago((int) $rv['updated_at'])) ?></span>
+                    <?= $rv['status'] !== 'show' ? '<span class="badge bg-light text-muted">Hidden</span>' : '' ?><div class="text-muted"><?= nl2br(e((string) $rv['body'])) ?></div></div>
+                <form method="post"><input type="hidden" name="id" value="<?= (int) $rv['id'] ?>"><button class="btn btn-sm btn-soft-secondary" name="action" value="<?= $rv['status'] === 'show' ? 'review_hide' : 'review_show' ?>"><?= $rv['status'] === 'show' ? 'Hide' : 'Show' ?></button></form>
+            </div>
+        <?php endforeach; ?>
+    </div></div></div>
+</div>
     </div>
 </div>
 <?php include __DIR__ . '/../footer.php'; ?>

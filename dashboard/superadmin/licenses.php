@@ -66,6 +66,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         db_exec('UPDATE licenses SET buyer_name = ?, buyer_email = ?, buyer_phone = ?, partner = ?, notes = ? WHERE id = ?', 'sssisi',
             [trim(input($_POST, 'buyer_name', 150)) ?: $lic['buyer_name'], trim(input($_POST, 'buyer_email', 190)), trim(input($_POST, 'buyer_phone', 40)), !empty($_POST['partner']) ? 1 : 0, trim(input($_POST, 'notes', 2000)), $id]);
         flash('success', 'Saved.');
+    } elseif ($act === 'invoice') {
+        $amount = max(0, (int) ($_POST['amount'] ?? 0));
+        $item = trim(input($_POST, 'item', 200));
+        if ($amount <= 0 || $item === '') {
+            flash('error', 'Please enter what was sold and the amount.');
+            safe_redirect($self . '?open=' . $id);
+        }
+        $inv = pb_store_invoice_create($id, $item, $amount, trim(input($_POST, 'paid_via', 40)), trim(input($_POST, 'ref', 80)), 0, trim(input($_POST, 'note', 300)));
+        log_activity('invoice_made', $inv['number'] . ' ' . $lic['lic_key']);
+        if (!empty($_POST['mail']) && filter_var($lic['buyer_email'], FILTER_VALIDATE_EMAIL)) {
+            pb_send_mail($lic['buyer_email'], 'Invoice ' . $inv['number'], '<p>Hi ' . e(strtok((string) $lic['buyer_name'], ' ')) . ',</p><p>Thank you for your payment of ₹' . number_format($amount) . ' for ' . e($item) . '.</p><p>Invoice ' . e($inv['number']) . ': <a href="' . e(pb_store_invoice_url($inv)) . '">view / print</a></p>');
+        }
+        flash('success', 'Invoice ' . $inv['number'] . ' made. The buyer also sees it in their Plugin store.');
+        safe_redirect($self . '?open=' . $id);
     } elseif ($act === 'grant') {
         $pid = (int) ($_POST['plugin_id'] ?? 0);
         $len = in_array($_POST['len'] ?? '', ['once', 'month', 'year'], true) ? $_POST['len'] : 'once';
@@ -100,6 +114,12 @@ if ($st['q'] !== '') {
 $total = (int) db_value("SELECT COUNT(*) FROM licenses WHERE $where", $types, $params);
 $rows = db_rows("SELECT * FROM licenses WHERE $where ORDER BY id DESC LIMIT ? OFFSET ?", $types . 'ii', array_merge($params, [$st['per'], $st['offset']]));
 $open = (int) ($_GET['open'] ?? 0);
+$invBy = [];
+if ($rows) {
+    foreach (db_rows('SELECT * FROM store_invoices WHERE license_id IN (' . implode(',', array_map(function ($r) { return (int) $r['id']; }, $rows)) . ') ORDER BY id DESC') as $iv) {
+        $invBy[(int) $iv['license_id']][] = $iv;
+    }
+}
 $allPlugins = db_rows('SELECT id, name, price_type FROM plugins ORDER BY name');
 $ownedBy = [];
 if ($rows) {
@@ -155,6 +175,7 @@ include __DIR__ . '/../header.php';
                                     <form method="post" class="d-inline"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="plugin_id" value="<?= (int) $g['plugin_id'] ?>"><span class="badge <?= $gone ? 'bg-danger-subtle text-danger' : 'bg-primary-subtle text-primary' ?>"><?= e($g['name']) ?> · <?= (int) $g['expires_at'] === 0 ? 'for ever' : ($gone ? 'ended ' : 'until ') . e(fmt_date((int) $g['expires_at'])) ?> <button class="btn btn-link p-0 text-reset" name="action" value="revoke" title="Take back" onclick="return confirm('Take this plugin back?');" style="font-size:inherit">×</button></span></form>
                                 <?php endforeach; ?>
                             </div>
+                            <?php if (!empty($invBy[(int) $r['id']])): ?><div class="small mt-1"><i class="ri-bill-line text-muted"></i> <?php foreach ($invBy[(int) $r['id']] as $iv): ?><a class="badge bg-light text-dark text-decoration-none me-1" href="<?= e(pb_store_invoice_url($iv)) ?>" target="_blank" rel="noopener" data-no-pjax><?= e($iv['number']) ?> · ₹<?= number_format((int) $iv['amount']) ?></a><?php endforeach; ?></div><?php endif; ?>
                             <?php if ((string) $r['notes'] !== ''): ?><div class="small mt-1 text-muted"><i class="ri-sticky-note-line"></i> <?= nl2br(e($r['notes'])) ?></div><?php endif; ?>
                             <div class="d-flex flex-wrap gap-2 mt-2">
                                 <form method="post"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><button class="btn btn-sm btn-primary" name="action" value="download"><i class="ri-download-2-line"></i> Download ZIP</button></form>
@@ -164,9 +185,19 @@ include __DIR__ . '/../header.php';
                                     <?php if ($r['status'] === 'active'): ?><button class="btn btn-sm btn-soft-danger" name="action" value="block" onclick="return confirm('Switch this license off? That dashboard pauses (survey links keep working).');"><i class="ri-forbid-line"></i> Switch off</button>
                                     <?php else: ?><button class="btn btn-sm btn-soft-success" name="action" value="unblock"><i class="ri-check-line"></i> Switch on</button><?php endif; ?>
                                 </form>
-                                <button class="btn btn-sm btn-soft-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#lic-edit-<?= (int) $r['id'] ?>"><i class="ri-edit-line"></i> Edit</button>
+                                <button class="btn btn-sm btn-soft-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#lic-edit-<?= (int) $r['id'] ?>"><i class="ri-edit-line"></i> Edit / invoice</button>
                             </div>
                             <div class="collapse mt-2" id="lic-edit-<?= (int) $r['id'] ?>">
+                                <form method="post" class="row g-2 mb-2 pb-2 border-bottom">
+                                    <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                                    <div class="col-12 small fw-semibold">Make an invoice</div>
+                                    <div class="col-md-5"><input type="text" name="item" class="form-control form-control-sm" maxlength="200" value="Dashboard license (white-label)<?= (int) $r['partner'] ? ' with partner panel' : '' ?>" placeholder="What was sold"></div>
+                                    <div class="col-md-2 col-6"><input type="number" name="amount" min="1" class="form-control form-control-sm" placeholder="₹ amount"></div>
+                                    <div class="col-md-2 col-6"><select name="paid_via" class="form-select form-select-sm"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Razorpay</option><option>Cheque</option></select></div>
+                                    <div class="col-md-3"><input type="text" name="ref" class="form-control form-control-sm" maxlength="80" placeholder="Payment ref (optional)"></div>
+                                    <div class="col-md-9"><input type="text" name="note" class="form-control form-control-sm" maxlength="300" placeholder="Note on the invoice (optional)"></div>
+                                    <div class="col-md-3 d-flex gap-2 align-items-center"><label class="small text-nowrap"><input type="checkbox" name="mail" value="1" checked> Mail it</label><button class="btn btn-sm btn-primary" name="action" value="invoice">Make invoice</button></div>
+                                </form>
                                 <form method="post" class="row g-2">
                                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                                     <div class="col-md-4"><input type="text" name="buyer_name" class="form-control form-control-sm" value="<?= e($r['buyer_name']) ?>" placeholder="Buyer name"></div>

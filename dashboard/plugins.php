@@ -25,6 +25,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $list[$slug]['active'] = $act === 'on' ? 1 : 0;
             pb_plugins_save($list);
             flash('success', $act === 'on' ? 'Plugin switched on.' : 'Plugin switched off.');
+        } elseif ($act === 'review') {
+            $body = pb_store_call('review', ['slug' => $slug, 'stars' => max(1, min(5, (int) ($_POST['stars'] ?? 5))), 'text' => mb_substr((string) ($_POST['text'] ?? ''), 0, 1000)]);
+            $j = $body !== false ? json_decode($body, true) : null;
+            if (!empty($j['ok'])) {
+                pb_store_info(true);
+                flash('success', 'Thank you! Your review is saved.');
+            } else {
+                flash('error', 'The review could not be saved' . (!empty($j['error']) ? ': ' . $j['error'] : ' (no answer from the store).'));
+            }
         } elseif ($act === 'remove') {
             pb_plugin_remove($slug);
             flash('success', 'Plugin removed. Its saved values stay, in case you install it again.');
@@ -103,7 +112,24 @@ include __DIR__ . '/header.php';
                         </div>
                     </div>
                     <p class="small text-muted mb-2"><?= e($p['summary']) ?></p>
-                    <?php if ((string) $p['description'] !== ''): ?><details class="small mb-2"><summary class="text-primary">More</summary><div class="text-muted mt-1"><?= nl2br(e($p['description'])) ?></div></details><?php endif; ?>
+                    <?php if ((int) ($p['reviews_count'] ?? 0) > 0): ?><div class="small mb-2"><span class="text-warning"><?= str_repeat('★', (int) round($p['rating'])) ?></span><span class="text-muted"><?= str_repeat('☆', 5 - (int) round($p['rating'])) ?> <?= e($p['rating']) ?> · <?= (int) $p['reviews_count'] ?> review<?= (int) $p['reviews_count'] === 1 ? '' : 's' ?></span></div><?php endif; ?>
+                    <?php $pbShots = (array) ($p['screenshots'] ?? []); $pbRevs = (array) ($p['reviews'] ?? []);
+                    if ((string) $p['description'] !== '' || $pbShots || $pbRevs || !empty($p['can_review'])): ?>
+                    <details class="small mb-2"><summary class="text-primary">Details<?= $pbShots ? ', ' . count($pbShots) . ' screenshot' . (count($pbShots) === 1 ? '' : 's') : '' ?><?= $pbRevs ? ', reviews' : '' ?></summary>
+                        <?php if ((string) $p['description'] !== ''): ?><div class="text-muted mt-1"><?= nl2br(e($p['description'])) ?></div><?php endif; ?>
+                        <?php if ($pbShots): ?><div class="d-flex gap-2 mt-2 pb-1" style="overflow-x:auto"><?php foreach ($pbShots as $sh): ?><a href="<?= e($sh) ?>" target="_blank" rel="noopener" data-no-pjax><img src="<?= e($sh) ?>" alt="Screenshot" loading="lazy" style="height:90px;border-radius:6px;border:1px solid #e5e7eb"></a><?php endforeach; ?></div><?php endif; ?>
+                        <?php foreach ($pbRevs as $rv): ?><div class="border-top mt-2 pt-2"><span class="text-warning"><?= str_repeat('★', (int) $rv['stars']) ?></span> <b><?= e($rv['name'] ?: 'Buyer') ?></b> <span class="text-muted">· <?= e(fmt_date((int) $rv['date'])) ?></span><?= $rv['text'] !== '' ? '<div class="text-muted">' . nl2br(e($rv['text'])) . '</div>' : '' ?></div><?php endforeach; ?>
+                        <?php if (!empty($p['can_review']) && empty($p['gone'])): $my = $p['my_review'] ?? null; ?>
+                        <form method="post" class="border-top mt-2 pt-2">
+                            <input type="hidden" name="action" value="review"><input type="hidden" name="slug" value="<?= e($p['slug']) ?>">
+                            <div class="fw-semibold mb-1"><?= $my ? 'Your review' : 'Rate this plugin' ?></div>
+                            <select name="stars" class="form-select form-select-sm mb-1" style="width:auto"><?php for ($st = 5; $st >= 1; $st--): ?><option value="<?= $st ?>"<?= (int) ($my['stars'] ?? 5) === $st ? ' selected' : '' ?>><?= str_repeat('★', $st) ?></option><?php endfor; ?></select>
+                            <textarea name="text" class="form-control form-control-sm mb-1" rows="2" maxlength="1000" placeholder="What do you like? What is missing?"><?= e((string) ($my['text'] ?? '')) ?></textarea>
+                            <button class="btn btn-sm btn-soft-primary">Save review</button>
+                        </form>
+                        <?php endif; ?>
+                    </details>
+                    <?php endif; ?>
                     <div class="mt-auto d-flex flex-wrap gap-2">
                         <?php if (!$owned && empty($p['gone'])): ?>
                             <a class="btn btn-primary btn-sm" href="<?= e($buyBase . '&slug=' . rawurlencode($p['slug'])) ?>" target="_blank" rel="noopener" data-no-pjax><i class="ri-shopping-cart-2-line"></i> <?= $ended ? 'Renew' : 'Buy' ?></a>
@@ -123,6 +149,16 @@ include __DIR__ . '/header.php';
             </div>
             <?php endforeach; ?>
         </div>
+
+        <?php $pbInv = (array) ($info['invoices'] ?? []); if ($pbInv): ?>
+        <div class="card mt-3"><div class="card-body">
+            <h5 class="fs-15 mb-3"><i class="ri-bill-line text-primary"></i> My invoices</h5>
+            <div class="table-responsive"><table class="table table-sm small mb-0 align-middle">
+                <thead><tr><th>Invoice</th><th class="d-none d-md-table-cell">Date</th><th>For</th><th class="text-end">Amount</th><th></th></tr></thead>
+                <tbody><?php foreach ($pbInv as $iv): ?><tr><td><?= e($iv['number']) ?></td><td class="text-nowrap d-none d-md-table-cell"><?= e(fmt_date((int) $iv['date'])) ?></td><td><?= e($iv['item']) ?></td><td class="text-end text-nowrap">₹<?= number_format((int) $iv['amount']) ?></td><td class="text-end"><a class="btn btn-sm btn-soft-primary" href="<?= e($iv['url']) ?>" target="_blank" rel="noopener" data-no-pjax><i class="ri-printer-line"></i><span class="d-none d-md-inline"> View / print</span></a></td></tr><?php endforeach; ?></tbody>
+            </table></div>
+        </div></div>
+        <?php endif; ?>
     </div>
 </div>
 <?php include __DIR__ . '/footer.php'; ?>

@@ -29,6 +29,13 @@ try {
     if ($action === 'store') {
         // Dashboard update + plugin list with what this license owns (signed).
         echo json_encode(pb_store_answer($key, $domain));
+    } elseif ($action === 'review') {
+        if (rate_limited('store_review', 20, 3600)) {
+            http_response_code(429);
+            exit('{"error":"too many reviews"}');
+        }
+        $err = pb_store_review($key, $domain, (string) ($_POST['slug'] ?? ''), (int) ($_POST['stars'] ?? 5), (string) ($_POST['text'] ?? ''));
+        echo json_encode($err === '' ? ['ok' => true] : ['ok' => false, 'error' => $err]);
     } elseif ($action === 'download') {
         if (rate_limited('store_dl', 60, 3600)) {
             http_response_code(429);

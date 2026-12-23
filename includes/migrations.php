@@ -475,6 +475,41 @@ function pb_migrate(mysqli $db, $out)
         UNIQUE KEY `uq_plugin_order` (`order_id`),
         KEY `idx_po_license` (`license_id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    // Plugin store extras: screenshots, buyer reviews and invoices of store sales.
+    if (!column_exists($db, 'plugins', 'screenshots')) {
+        $db->query('ALTER TABLE `plugins` ADD `screenshots` text NULL');
+        $out('Added plugins.screenshots.');
+    }
+    $db->query('CREATE TABLE IF NOT EXISTS `plugin_reviews` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `license_id` int(11) NOT NULL,
+        `plugin_id` int(11) NOT NULL,
+        `stars` tinyint(1) NOT NULL DEFAULT 5,
+        `body` text NULL,
+        `status` varchar(10) NOT NULL DEFAULT \'show\',
+        `created_at` int(11) NOT NULL,
+        `updated_at` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uq_review` (`license_id`, `plugin_id`),
+        KEY `idx_review_plugin` (`plugin_id`, `status`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    $db->query('CREATE TABLE IF NOT EXISTS `store_invoices` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `number` varchar(30) NOT NULL DEFAULT \'\',
+        `license_id` int(11) NOT NULL,
+        `plugin_order_id` int(11) NOT NULL DEFAULT 0,
+        `item` varchar(200) NOT NULL,
+        `amount` int(11) NOT NULL DEFAULT 0,
+        `paid_via` varchar(40) NOT NULL DEFAULT \'\',
+        `ref` varchar(80) NOT NULL DEFAULT \'\',
+        `note` varchar(300) NOT NULL DEFAULT \'\',
+        `token` char(32) NOT NULL,
+        `created_at` int(11) NOT NULL,
+        `created_by` int(11) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        KEY `idx_inv_license` (`license_id`),
+        KEY `idx_inv_number` (`number`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
     // E-mails typed on the sign-up form, so a half-finished sign-up can get one reminder.
     $db->query('CREATE TABLE IF NOT EXISTS `signup_leads` (
         `id` int(11) NOT NULL AUTO_INCREMENT,
