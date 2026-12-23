@@ -612,7 +612,7 @@ function pb_festival_html($where = 'site')
         $ctaLink = $where === 'dash' ? main_url() . '/dashboard/billing' : main_url() . '/pricing';
         $h .= '<div class="pb-fpop" id="pbFPop" hidden role="dialog" aria-modal="true" aria-labelledby="pbFPopT" style="' . $vars . '"><div class="pb-fpop-c">'
             . '<button type="button" class="pb-fpop-x" aria-label="Close">&times;</button><div class="pb-fpop-conf"></div>'
-            . '<div class="pb-fpop-top">' . ($ban !== '' ? '<img class="pb-fpop-ban" src="' . e($ban) . '" alt="">' : ($pic !== '' ? '<img src="' . e($pic) . '" alt="">' : '<div class="pb-fpop-e">' . $emoji . '</div>'))
+            . '<div class="pb-fpop-top">' . ($ban !== '' ? '<img class="pb-fpop-ban" src="' . e($ban) . '" alt="" loading="lazy" decoding="async">' : ($pic !== '' ? '<img src="' . e($pic) . '" alt="">' : '<div class="pb-fpop-e">' . $emoji . '</div>'))
             . '<h3 id="pbFPopT">' . e($f['greeting']) . '!' . ($f['preview'] ? ' <small style="font-size:12px;opacity:.8">(preview)</small>' : '') . '</h3>'
             . '<p>Thank you for being part of the ' . e($site) . ' family. We are so happy to celebrate with you!</p></div>'
             . '<div class="pb-fpop-body">';
@@ -671,7 +671,7 @@ function pb_festival_html($where = 'site')
         . 'document.querySelectorAll(".pb-eyebrow").forEach(function(e){if(e.querySelector(".pb-eb-e")){return;}var x=document.createElement("span");x.className="pb-eb-e";x.setAttribute("aria-hidden","true");x.textContent=em;e.insertBefore(x,e.firstChild);});'
         . 'var cl=document.getElementById("pbCelebT"),hc=document.querySelector(".pb-hero-site .container");if(cl&&hc&&!document.getElementById("pbCeleb")){hc.insertBefore(cl.content.firstElementChild.cloneNode(true),hc.firstChild);}'
         . 'var ft=document.getElementById("footer"),bt=document.getElementById("pbBandT");if(ft&&bt&&!document.getElementById("pbBand")){ft.parentNode.insertBefore(bt.content.firstElementChild.cloneNode(true),ft);}'
-        . 'var art=' . json_encode($art) . ',bd=document.getElementById("pbBand");function artImg(u,c){var m=new Image();m.src=u;m.alt="";m.className=c;m.setAttribute("aria-hidden","true");return m;}'
+        . 'var art=' . json_encode($art) . ',bd=document.getElementById("pbBand");function artImg(u,c){var m=new Image();m.loading="lazy";m.decoding="async";m.src=u;m.alt="";m.className=c;m.setAttribute("aria-hidden","true");return m;}'
         . 'if(bd&&art.garland&&!bd.querySelector(".pb-fband-gar")){bd.classList.add("has-gar");bd.appendChild(artImg(art.garland,"pb-fband-gar"));}'
         . 'function bst(){if(!bd){return;}bd.querySelectorAll(".pb-fband-st").forEach(function(x){x.remove();});var inr=bd.querySelector(".pb-fband-in"),r=inr.getBoundingClientRect(),br=bd.getBoundingClientRect(),kids=inr.children,lo=r.right,hi=r.left;'
         . 'for(var q=0;q<kids.length;q++){var kr=kids[q].getBoundingClientRect();lo=Math.min(lo,kr.left);hi=Math.max(hi,kr.right);}'
