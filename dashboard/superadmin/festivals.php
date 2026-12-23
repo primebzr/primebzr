@@ -6,7 +6,7 @@ $self = main_url() . '/dashboard/superadmin/festivals';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $f = [];
-    foreach (array_keys(mail_festivals()) as $slug) {
+    foreach (array_keys(pb_festival_list()) as $slug) {
         $row = (array) ($_POST['f'][$slug] ?? []);
         $f[$slug] = [
             'b' => max(0, min(15, (int) ($row['b'] ?? 1))),
@@ -19,7 +19,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Dates of the festivals that move every year (shared with the festival mail).
     $dates = mail_festival_saved();
     foreach ((array) ($_POST['date'] ?? []) as $slug => $d) {
-        if (isset(mail_festivals()[$slug]) && mail_festivals()[$slug][1] === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)) {
+        if (isset(pb_festival_list()[$slug]) && pb_festival_list()[$slug][1] === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)) {
             $dates[$slug] = (string) $d;
         }
     }
@@ -33,7 +33,7 @@ $cfg = pb_festival_cfg();
 $now = pb_festival_current(false);
 $themes = pb_festival_themes();
 $rows = [];
-foreach (mail_festivals() as $slug => $fv) {
+foreach (pb_festival_list() as $slug => $fv) {
     $w = pb_festival_window($slug, $cfg);
     $rows[] = ['slug' => $slug, 'f' => $fv, 'w' => $w, 'date' => $fv[1] === '' ? (string) (mail_festival_saved()[$slug] ?? '') : ($w ? $w['date'] : '')];
 }
@@ -70,7 +70,7 @@ include __DIR__ . '/../header.php';
                                 <td class="text-nowrap w"><span class="d-inline-block rounded-circle me-1 align-middle" style="width:12px;height:12px;background:linear-gradient(135deg,<?= e($th[0]) ?>,<?= e($th[1]) ?>)"></span><b><?= e($r['f'][0]) ?></b><?= $running ? ' <span class="badge bg-success">Now</span>' : '' ?></td>
                                 <td class="w" data-l="Date"><?php if ($r['f'][1] !== ''): ?><span class="text-nowrap"><?= e($w ? date('d M Y', strtotime($w['date'])) : '') ?></span>
                                     <?php else: ?><input type="date" name="date[<?= e($slug) ?>]" value="<?= e($r['date']) ?>" class="form-control form-control-sm<?= !$w ? ' is-invalid' : '' ?>" style="min-width:min(140px,100%)" title="<?= !$w ? 'This date has passed: set next year\'s date' : 'Date changes every year' ?>"><?php endif; ?></td>
-                                <td class="small text-nowrap w" data-l="Shows"><?= $w ? e(date('j M', strtotime($w['from'])) . ' – ' . date('j M Y', strtotime($w['to']))) : '<span class="text-danger">set the date</span>' ?></td>
+                                <td class="small text-nowrap w" data-l="Shows"><?= $w ? e($w['from'] === $w['to'] ? date('j M Y', strtotime($w['from'])) . ' (1 day)' : date('j M', strtotime($w['from'])) . ' – ' . date('j M Y', strtotime($w['to']))) : '<span class="text-danger">set the date</span>' ?></td>
                                 <td data-l="Days before"><input type="number" name="f[<?= e($slug) ?>][b]" min="0" max="15" value="<?= (int) $c['b'] ?>" class="form-control form-control-sm"></td>
                                 <td data-l="Days after"><input type="number" name="f[<?= e($slug) ?>][a]" min="0" max="15" value="<?= (int) $c['a'] ?>" class="form-control form-control-sm"></td>
                                 <td data-l="Offer % off"><input type="number" name="f[<?= e($slug) ?>][pct]" min="0" max="90" value="<?= (int) $c['pct'] ?>" class="form-control form-control-sm" placeholder="0"></td>
@@ -95,7 +95,7 @@ include __DIR__ . '/../header.php';
             <ul class="mb-0">
                 <li><b>Shows:</b> from "days before" the festival till "days after" it, then it goes away by itself. A visitor who closes the card does not see it again for that festival; the falling decorations run once per visit, a few seconds only.</li>
                 <li><b>Offer % off:</b> 0 = no offer, only the greeting. With a number, Basic and Pro prices on the website, the pay window and Billing drop by that % for the days shown, with the old price struck through. The card says "<i>20% off all plans till 1 Nov</i>" unless you write your own note.</li>
-                <li><b>Dates:</b> New Year, Republic Day, Independence Day and Christmas are fixed. Holi, Eid, Raksha Bandhan, Ganesh Chaturthi, Dussehra and Diwali move every year: set them once a year (red = date has passed). The festival mail uses the same dates.</li>
+                <li><b>Dates:</b> most days are fixed or worked out by themselves (Mother's, Father's and Friendship Day). Holi, Eid, Raksha Bandhan, Ganesh Chaturthi, Navratri, Dussehra, Diwali and Guru Nanak Jayanti move every year: set them once a year (red = date not set or passed). The festival mail uses the same dates; special days like Women's Day only change the look.</li>
             </ul>
         </div></div>
     </div>
