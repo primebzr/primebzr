@@ -125,8 +125,12 @@ function pb_package_build(array $lic, &$error = '')
     }
 
     // Install files.
-    foreach (['install.php', 'setup.bat', 'index.php', '404.php', 'README.txt'] as $f) {
+    foreach (['install.php', 'index.php', '404.php'] as $f) {
         $zip->addFile(PB_ROOT . '/setup/package/' . $f, $f);
+    }
+    // Windows files need CRLF line ends (cmd.exe misreads a .bat with LF only).
+    foreach (['setup.bat', 'README.txt'] as $f) {
+        $zip->addFromString($f, str_replace("\n", "\r\n", str_replace("\r\n", "\n", (string) file_get_contents(PB_ROOT . '/setup/package/' . $f))));
     }
     $zip->addFile(PB_ROOT . '/setup/package/local-url.php', 'setup/local-url.php');
     $zip->addFile(PB_ROOT . '/setup/router.php', 'setup/router.php');
