@@ -24,7 +24,7 @@ $stats = pb_cached('site_stats', 3600, function () {
 $latest = db_rows("SELECT slug, title, image, date, editor1, excerpt, category, read_minutes FROM blogs WHERE status = 1 AND date <= ? ORDER BY date DESC, id DESC LIMIT 3", 's', [date('Y-m-d')]);
 
 $faqs = [
-    ['What is ' . $site . '?', $site . ' is a dashboard for survey project and vendor management. You add projects and vendors, assign projects to vendors, and every respondent\'s entry and result (complete, terminate, quota full, security terminate) is tracked automatically with live reports.'],
+    ['What is ' . $site . '?', $site . ' is survey project management software for market research: one dashboard for survey projects, vendors and redirects. You add projects and vendors, assign projects to vendors, and every respondent\'s entry and result (complete, terminate, quota full, security terminate) is tracked automatically with live reports.'],
     ['Is it really free?', 'Yes. The Free plan is free forever and includes ' . $free['projects'] . ' projects, ' . $free['vendors'] . ' vendors and ' . $free['partners'] . ' partner login. ' . ($trial > 0 ? 'New accounts also get ' . $trial . ' days of Pro features to try everything. ' : '') . 'No card is needed to sign up.'],
     ['I am new to market research. Can I use it?', 'Yes. The dashboard shows a 5-step getting-started checklist and our free guides explain every term – CPI, IR, LOI, redirects – in plain language.'],
     ['What happens if I reach a plan limit?', 'You cannot add more projects, vendors or partners until you upgrade, but your live surveys never stop. Monthly lead counts are only a soft limit with a reminder.'],
@@ -34,11 +34,12 @@ $faqs = [
     ['Can I cancel anytime?', 'Yes. Paid plans are not auto-renewed. When a plan ends your account moves to Free and your data stays.'],
 ];
 
-$page_title = $site . ' – Free Survey Project & Vendor Management Tool';
-$page_description = 'Manage survey projects, vendors, redirects and live reports in one dashboard. Free plan for beginners, powerful tools for agencies. No card needed.';
+$page_title = 'Survey Project & Vendor Management Software | ' . $site;
+$page_description = 'Survey project management software for market research: manage projects, survey vendors, redirects and live reports in one survey management dashboard.';
 $page_jsonld = [[
     '@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication',
     'operatingSystem' => 'Web', 'url' => main_url(), 'description' => $page_description,
+    'keywords' => 'survey project management software, survey vendor management software, survey management dashboard, market research project management tool, survey redirect management',
     'areaServed' => [['@type' => 'Country', 'name' => 'United Kingdom'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'India']],
     'offers' => [
         ['@type' => 'Offer', 'name' => 'Free', 'price' => '0', 'priceCurrency' => $cur],
@@ -54,8 +55,8 @@ $page_jsonld = [[
 include __DIR__ . '/header.php';
 
 $features = [
-    ['la-link', 'Unique link per vendor', 'Assign a project and each vendor gets its own entry link. Every respondent is counted to the right source.', 'vendor-management'],
-    ['la-exchange-alt', 'Automatic redirects', 'Complete, terminate, quota full and security terminate are recorded and forwarded to each vendor with their original ID.', 'survey-redirects'],
+    ['la-link', 'Survey vendor management', 'Assign a project and each vendor gets its own entry link. Every respondent is counted to the right source.', 'vendor-management'],
+    ['la-exchange-alt', 'Survey redirect management', 'Complete, terminate, quota full and security terminate are recorded and forwarded to each vendor with their original ID.', 'survey-redirects'],
     ['la-globe-asia', 'Multi-country projects', 'One project, many survey links – each with its own country, CPI, target and optimistic quota.', 'project-management'],
     ['la-chart-area', 'Live charts & reports', 'Leads today, completion rate, earnings estimate, best traffic hours and vendor quality at a glance.', 'live-reports'],
     ['la-user-shield', 'Duplicate protection', 'Repeat entries from the same IP on a project are stopped before they reach your client\'s survey.', 'duplicate-protection'],
@@ -71,8 +72,8 @@ $features = [
             <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-6">
                     <span class="pb-pill mb-4 pb-reveal pb-in"><span class="pb-dot"></span> Free forever plan · No card needed</span>
-                    <h1 class="mb-4">Run every survey project from <span class="pb-grad-text">one simple dashboard</span></h1>
-                    <p class="lead mb-4">Projects, vendors, redirects and live results in one place. Easy enough for your first survey, powerful enough for an agency running hundreds.</p>
+                    <h1 class="mb-4">Survey project management software for <span class="pb-grad-text">market research</span></h1>
+                    <p class="lead mb-4">Run every survey project from one simple survey management dashboard: projects, vendors, redirects and live results in one place. Easy enough for your first survey, powerful enough for an agency running hundreds.</p>
                     <div class="d-flex flex-wrap gap-3 mb-4">
                         <a href="<?= e(main_url()) ?>/dashboard/register" class="button fullfield pb-btn-glow"><i class="las la-rocket"></i> <span>Start free</span></a>
                         <a href="<?= e(main_url()) ?>/how-it-works" class="button pb-btn-ghost"><span>See how it works</span></a>
@@ -107,7 +108,7 @@ $features = [
             <div class="text-center mb-5">
                 <div class="pb-eyebrow mb-2">Features</div>
                 <h2 class="pb-h2 mb-3">Everything a survey project needs. Nothing it doesn't.</h2>
-                <p class="pb-sub">Stop copying links into spreadsheets and chasing vendors for numbers. <?= e($site) ?> does the tracking so you can focus on clients.</p>
+                <p class="pb-sub">Survey vendor management, redirects and reports without spreadsheets. Stop copying links and chasing vendors for numbers. <?= e($site) ?> does the tracking so you can focus on clients.</p>
             </div>
             <div class="row g-3 g-md-4 pb-grid-2">
                 <?php foreach ($features as $i => $f): ?>
@@ -127,7 +128,7 @@ $features = [
         <div class="container">
             <div class="text-center mb-5">
                 <div class="pb-eyebrow mb-2">Take a look inside</div>
-                <h2 class="pb-h2 mb-3">The real dashboard – on a laptop and on a phone</h2>
+                <h2 class="pb-h2 mb-3">The survey management dashboard – on a laptop and on a phone</h2>
                 <p class="pb-sub">No mock-ups. These are screenshots of <?= e($site) ?> with sample data.</p>
             </div>
             <ul class="nav pb-shot-tabs justify-content-center mb-4" role="tablist">
@@ -149,7 +150,7 @@ $features = [
         <div class="container">
             <div class="text-center mb-5">
                 <div class="pb-eyebrow mb-2">Who it is for</div>
-                <h2 class="pb-h2 mb-3">Made for the people who run fieldwork</h2>
+                <h2 class="pb-h2 mb-3">A market research project management tool for the people who run fieldwork</h2>
             </div>
             <?php site_link_cards(array_map(function ($slug, $s) {
                 return [$s['icon'], $s['name'], $s['desc'], main_url() . '/solutions/' . $slug];
