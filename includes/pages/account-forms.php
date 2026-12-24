@@ -27,29 +27,46 @@ $pbAccShort = !empty($pbAccShort);
                     <div class="card-header d-flex align-items-center"><h5 class="card-title mb-0 flex-grow-1">Region, time and currency</h5>
                         <button type="button" class="btn btn-sm btn-soft-primary" id="pbDetectRegion"><i class="ri-map-pin-user-line"></i> Detect from this device</button></div>
                     <div class="card-body">
-                        <p class="text-muted small">All dates, times and reports use these settings. Now: <b><?= e(fmt_datetime(time())) ?></b> (<?= e($reg['timezone']) ?>, UTC<?= e(tz_offset()) ?>).</p>
-                        <form method="post" action="<?= e($pbAccAction) ?>" class="row g-3" id="pbRegionForm">
-                            <div class="col-6"><label class="form-label">Country</label>
+                        <style>
+                        .pb-reg-now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#f3f6ff;border:1px solid #e1e7fb;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+                        .pb-reg-now i{font-size:1.5rem;color:#405189}
+                        .pb-reg-now b{font-size:1.15rem;color:#0f1b3d}
+                        .pb-reg-now span{color:#6b7280;font-size:.85rem}
+                        .pb-reg-group{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin:4px 0 -4px}
+                        .pb-reg-form .form-label{font-weight:600;margin-bottom:6px}
+                        .pb-reg-form .form-text{margin-top:6px}
+                        [data-bs-theme=dark] .pb-reg-now{background:rgba(64,81,137,.18);border-color:rgba(255,255,255,.08)}
+                        [data-bs-theme=dark] .pb-reg-now b{color:#e9ecef}
+                        </style>
+                        <?php $pbNow = time(); ?>
+                        <div class="pb-reg-now"><i class="ri-time-line"></i><div><b id="pbRegPreview"><?= e(fmt_datetime($pbNow)) ?></b><br><span>Your time now · <?= e($reg['timezone']) ?> (UTC<?= e(tz_offset()) ?>) · all dates, times and reports use these settings</span></div></div>
+                        <form method="post" action="<?= e($pbAccAction) ?>" class="row g-3 pb-reg-form" id="pbRegionForm">
+                            <div class="col-12 pb-reg-group">Place and time</div>
+                            <div class="col-md-6"><label class="form-label" for="pbCountry">Country</label>
                                 <select name="country" class="form-select" id="pbCountry"><?= country_options($reg['country']) ?></select></div>
-                            <div class="col-6"><label class="form-label">Time zone</label>
+                            <div class="col-md-6"><label class="form-label" for="pbTimezone">Time zone</label>
                                 <select name="timezone" class="form-select" id="pbTimezone">
                                     <?php foreach (timezone_identifiers_list() as $tz): ?><option<?= $tz === $reg['timezone'] ? ' selected' : '' ?>><?= e($tz) ?></option><?php endforeach; ?>
                                 </select></div>
-                            <div class="col-6 col-md-4"><label class="form-label">Date format</label>
+                            <div class="col-md-6"><label class="form-label" for="pbDateFormat">Date format</label>
                                 <select name="date_format" class="form-select" id="pbDateFormat">
-                                    <?php foreach (date_format_choices() as $k => $ex): ?><option value="<?= e($k) ?>"<?= $k === $reg['date_format'] ? ' selected' : '' ?>><?= e($ex) ?></option><?php endforeach; ?>
-                                </select></div>
-                            <div class="col-6 col-md-4"><label class="form-label">Clock</label>
+                                    <?php foreach (date_format_choices() as $k => $ex): ?><option value="<?= e($k) ?>"<?= $k === $reg['date_format'] ? ' selected' : '' ?>><?= e(date($k, $pbNow)) ?></option><?php endforeach; ?>
+                                </select>
+                                <div class="form-text">Shown with today's date.</div></div>
+                            <div class="col-md-6"><label class="form-label" for="pbClock">Clock</label>
                                 <select name="time_format" class="form-select" id="pbClock">
-                                    <option value="12"<?= $reg['time_format'] === '12' ? ' selected' : '' ?>>12 hour (2:30 PM)</option>
-                                    <option value="24"<?= $reg['time_format'] === '24' ? ' selected' : '' ?>>24 hour (14:30)</option>
-                                </select></div>
-                            <div class="col-6 col-md-2"><label class="form-label">Billing currency</label>
-                                <select name="currency" class="form-select" id="pbCurrency"><?php $pbSaleCur = in_array($reg['currency'], sale_currencies(), true) ? $reg['currency'] : sale_currency_for($reg['country']); foreach (sale_currencies() as $c): ?><option<?= $c === $pbSaleCur ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></div>
-                            <div class="col-6 col-md-2"><label class="form-label">CPI currency</label>
-                                <select name="cpi_currency" class="form-select"><?php foreach (currency_symbols() as $c => $sym): ?><option<?= $c === $reg['cpi_currency'] ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></div>
-                            <div class="col-12 d-flex align-items-center"><div class="form-text flex-grow-1">CPI currency is the currency your clients pay you per complete (most panels use USD).</div>
-                                <button class="btn btn-primary" name="save_region" value="1"><i class="ri-earth-line"></i> Save region</button></div>
+                                    <option value="12"<?= $reg['time_format'] === '12' ? ' selected' : '' ?>>12 hour (<?= e(date('g:i A', $pbNow)) ?>)</option>
+                                    <option value="24"<?= $reg['time_format'] === '24' ? ' selected' : '' ?>>24 hour (<?= e(date('H:i', $pbNow)) ?>)</option>
+                                </select>
+                                <div class="form-text">Shown with the time now.</div></div>
+                            <div class="col-12 pb-reg-group mt-4">Money</div>
+                            <div class="col-md-6"><label class="form-label" for="pbCurrency">Billing currency</label>
+                                <select name="currency" class="form-select" id="pbCurrency"><?php $pbSaleCur = in_array($reg['currency'], sale_currencies(), true) ? $reg['currency'] : sale_currency_for($reg['country']); foreach (sale_currencies() as $c): ?><option value="<?= e($c) ?>"<?= $c === $pbSaleCur ? ' selected' : '' ?>><?= e(trim(currency_symbol($c)) . ' ' . $c) ?></option><?php endforeach; ?></select>
+                                <div class="form-text">The currency of your <?= e(setting('site_name')) ?> plan prices and invoices.</div></div>
+                            <div class="col-md-6"><label class="form-label" for="pbCpiCurrency">CPI currency</label>
+                                <select name="cpi_currency" class="form-select" id="pbCpiCurrency"><?php foreach (currency_symbols() as $c => $sym): ?><option value="<?= e($c) ?>"<?= $c === $reg['cpi_currency'] ? ' selected' : '' ?>><?= e(trim($sym) === $c ? $c : trim($sym) . ' ' . $c) ?></option><?php endforeach; ?></select>
+                                <div class="form-text">What your clients pay you per complete in your projects (most panels use USD).</div></div>
+                            <div class="col-12 text-end mt-4"><button class="btn btn-primary" name="save_region" value="1"><i class="ri-earth-line"></i> Save region</button></div>
                         </form>
                     </div>
                 </div>
@@ -63,7 +80,21 @@ $pbAccShort = !empty($pbAccShort);
                         var r = regions[this.value]; if (!r) { return; }
                         set('pbCurrency', saleCur(this.value)); set('pbDateFormat', r.df); set('pbClock', r.clock); set('pbTimezone', r.tz);
                     });
+                    var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    function preview() {
+                        var out = document.getElementById('pbRegPreview'); if (!out) { return; }
+                        try {
+                            var tz = document.getElementById('pbTimezone').value;
+                            var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                            var df = document.getElementById('pbDateFormat').value, d = '';
+                            for (var i = 0; i < df.length; i++) { var c = df[i]; d += c === 'd' ? p.day : c === 'm' ? p.month : c === 'Y' ? p.year : c === 'M' ? mon[+p.month - 1] : c; }
+                            var h = +p.hour, t = document.getElementById('pbClock').value === '24' ? p.hour + ':' + p.minute : ((h % 12) || 12) + ':' + p.minute + ' ' + (h < 12 ? 'AM' : 'PM');
+                            out.textContent = d + ' ' + t;
+                        } catch (e) {}
+                    }
+                    ['pbTimezone', 'pbDateFormat', 'pbClock', 'pbCountry'].forEach(function (id) { var el = document.getElementById(id); if (el) { el.addEventListener('change', function () { setTimeout(preview, 0); }); } });
                     document.getElementById('pbDetectRegion').addEventListener('click', function () {
+                        setTimeout(preview, 0);
                         // The phone's time zone tells the country best; the browser language only if that fails.
                         var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
                         if (tz === 'Asia/Calcutta') { tz = 'Asia/Kolkata'; }
