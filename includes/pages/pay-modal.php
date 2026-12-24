@@ -124,6 +124,11 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                     </div>
 
                     <?php if ($payAsPage): ?>
+                    <ol class="pb-pay-how">
+                        <li><span><i class="las la-qrcode"></i></span><div><b>Pay</b><small><?= $isIndia ? 'By UPI or bank transfer' : 'Using the payment link we send you' ?></small></div></li>
+                        <li><span><i class="las la-receipt"></i></span><div><b>Send the transaction ID</b><small>With your account email</small></div></li>
+                        <li><span><i class="las la-check-circle"></i></span><div><b>Plan switched on</b><small>Usually within a few hours</small></div></li>
+                    </ol>
                     <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold pb-wz-next" data-wz-go="2">Continue to pay <span class="pb-wz-amt"><?= e(fmt_money($payPrices[$payPlan], $payCurrency)) ?></span> <i class="las la-arrow-right"></i></button>
                     </div>
                     <div class="pb-wz-pane" data-wz="2" role="tabpanel">

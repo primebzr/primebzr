@@ -29,7 +29,30 @@ $page_checkout = true; // Only the logo and the payment form: no menu, footer or
 include __DIR__ . '/header.php';
 ?>
 <style>
-body{background:#f4f6fb}
+body{background:radial-gradient(900px 420px at 50% -120px,#dfe5ff 0%,rgba(223,229,255,0) 70%),radial-gradient(600px 300px at 100% 30%,#efe9ff 0%,rgba(239,233,255,0) 70%),#f4f6fb;background-attachment:fixed}
+/* Card: calm and still (no hover lift), soft shadow and a thin brand line on top. */
+.pb-pay-page.pb-card,.pb-pay-page.pb-card:hover{transform:none;transition:none;position:relative;overflow:hidden;border:1px solid #e6e9f5;box-shadow:0 24px 60px rgba(64,81,137,.13),0 2px 6px rgba(15,27,61,.04)}
+.pb-pay-page.pb-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#405189,#6a5cff,#22c55e)}
+.pb-pay-page .pb-wz-tab.active{border-image:linear-gradient(90deg,#405189,#6a5cff) 1}
+.pb-pay-page .pb-wz-tab.active span{background:linear-gradient(135deg,#405189,#6a5cff);box-shadow:0 4px 10px rgba(106,92,255,.35)}
+.pb-pay-page .pb-pay-plan.active{border-color:#5b5fd6;background:linear-gradient(180deg,#f7f7ff,#eef0ff);box-shadow:0 10px 24px rgba(91,95,214,.16)}
+.pb-pay-page .pb-pay-plan.active .pb-pay-tick{background:linear-gradient(135deg,#405189,#6a5cff);border-color:transparent}
+.pb-pay-page .pb-pay-amount{background:#e9f9ef;color:#15803d;padding:3px 12px;border-radius:999px;font-size:1.05rem}
+.pb-pay-page .btn-primary{background:linear-gradient(135deg,#405189,#5b5fd6);border:0;box-shadow:0 10px 22px rgba(64,81,137,.28)}
+.pb-pay-page .btn-primary:hover,.pb-pay-page .btn-primary:focus{background:linear-gradient(135deg,#34437a,#4d50c4);transform:none}
+.pb-pay-page .btn-light{background:#f1f3fa;border:1px solid #e3e7f3}
+.pb-pay-page .pb-pay-box{background:linear-gradient(180deg,#fafbff,#f4f6fd);border-color:#e7eaf6}
+.pb-pay-page .form-control-lg{border-radius:12px;border-color:#dfe3ef}
+.pb-pay-page .form-control-lg:focus{border-color:#6a5cff;box-shadow:0 0 0 4px rgba(106,92,255,.12)}
+.pb-pay-how{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pb-pay-how li{display:flex;gap:10px;align-items:flex-start;background:#f7f8fd;border:1px solid #eceff8;border-radius:14px;padding:12px}
+.pb-pay-how span{width:34px;height:34px;flex:none;border-radius:10px;background:#eef0ff;color:#5b5fd6;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
+.pb-pay-how b{display:block;font-size:.86rem;color:#0f1b3d;line-height:1.25}
+.pb-pay-how small{display:block;font-size:.76rem;color:#6b7280;margin-top:2px}
+@media(max-width:575px){.pb-pay-how{grid-template-columns:1fr;gap:6px;margin-top:14px}.pb-pay-how li{padding:8px 10px;align-items:center}.pb-pay-how span{width:30px;height:30px;font-size:1.05rem}}
+.pb-pay-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:18px auto 0;font-size:.82rem;color:#5b6178}
+.pb-pay-trust span{display:inline-flex;align-items:center;gap:6px}
+.pb-pay-trust i{font-size:1.05rem;color:#405189}
 html{scrollbar-gutter:stable;overflow-y:scroll}
 /* Steps keep one height on computers, so the card never jumps between Plan / Pay / Details. */
 @media(min-width:768px){
@@ -115,7 +138,13 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
         $payPlan = $plan;
         $payPrefill = $prefill;
         include PB_ROOT . '/includes/pages/pay-modal.php';
+        $payTrustWa = preg_replace('/\D/', '', (string) setting('whatsapp_number'));
         ?>
+        <div class="pb-pay-trust">
+            <span><i class="las la-shield-alt"></i> Secure payment</span>
+            <span><i class="las la-bolt"></i> Plan switched on within a few hours</span>
+            <?php if ($payTrustWa !== ''): ?><a href="https://wa.me/<?= e($payTrustWa) ?>" target="_blank" rel="noopener" class="text-reset text-decoration-none"><span><i class="lab la-whatsapp"></i> Help on WhatsApp</span></a><?php endif; ?>
+        </div>
     </div>
 </main>
 <?php include __DIR__ . '/footer.php'; ?>
