@@ -47,20 +47,27 @@ $trialDays = max(0, (int) setting('trial_days'));
 $plan = $trialDays > 0 ? 'pro' : 'free';
 $planExpires = $trialDays > 0 ? time() + $trialDays * 86400 : 0;
 // Guess the new account's country and time zone (the user can change both on the profile page).
+// The phone's time zone is the best hint (many Indian phones use the en-US language),
+// then the browser language, then the server's guess, else United States.
 $tz = (string) ($_POST['tz'] ?? '');
-$country = detect_country();
-if ($country === '' && preg_match('/-([A-Za-z]{2})$/', (string) ($_POST['lang'] ?? ''), $m)) {
+if ($tz === 'Asia/Calcutta') {
+    $tz = 'Asia/Kolkata';
+}
+$country = '';
+foreach (region_list() as $code => $r) {
+    if ($tz !== '' && $r[4] === $tz) {
+        $country = $code;
+        break;
+    }
+}
+if ($country === '' && preg_match('/-([A-Za-z]{2})$/', (string) ($_POST['lang'] ?? ''), $m) && isset(region_list()[strtoupper($m[1])])) {
     $country = strtoupper($m[1]);
 }
+if ($country === '') {
+    $country = detect_country();
+}
 if (!isset(region_list()[$country])) {
-    // Unknown country: pick the one whose default time zone matches the browser, else United States.
     $country = 'US';
-    foreach (region_list() as $code => $r) {
-        if ($r[4] === $tz) {
-            $country = $code;
-            break;
-        }
-    }
 }
 $reg = region_of($country);
 if (!valid_timezone($tz)) {

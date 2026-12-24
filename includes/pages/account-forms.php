@@ -45,7 +45,7 @@ $pbAccShort = !empty($pbAccShort);
                                     <option value="24"<?= $reg['time_format'] === '24' ? ' selected' : '' ?>>24 hour (14:30)</option>
                                 </select></div>
                             <div class="col-6 col-md-2"><label class="form-label">Billing currency</label>
-                                <select name="currency" class="form-select" id="pbCurrency"><?php foreach (currency_symbols() as $c => $sym): ?><option<?= $c === $reg['currency'] ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></div>
+                                <select name="currency" class="form-select" id="pbCurrency"><?php $pbSaleCur = in_array($reg['currency'], sale_currencies(), true) ? $reg['currency'] : sale_currency_for($reg['country']); foreach (sale_currencies() as $c): ?><option<?= $c === $pbSaleCur ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></div>
                             <div class="col-6 col-md-2"><label class="form-label">CPI currency</label>
                                 <select name="cpi_currency" class="form-select"><?php foreach (currency_symbols() as $c => $sym): ?><option<?= $c === $reg['cpi_currency'] ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></div>
                             <div class="col-12 d-flex align-items-center"><div class="form-text flex-grow-1">CPI currency is the currency your clients pay you per complete (most panels use USD).</div>
@@ -56,19 +56,22 @@ $pbAccShort = !empty($pbAccShort);
                 <script>
                 (function () {
                     var regions = <?= json_encode(array_map(function ($r) { return ['cur' => $r[1], 'df' => $r[2], 'clock' => $r[3], 'tz' => $r[4]]; }, region_list())) ?>;
+                    var euro = <?= json_encode(['AT', 'BE', 'CY', 'DE', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PT', 'SI', 'SK']) ?>;
+                    function saleCur(c) { return c === 'IN' ? 'INR' : (c === 'GB' ? 'GBP' : (euro.indexOf(c) >= 0 ? 'EUR' : 'USD')); }
                     function set(id, v) { var el = document.getElementById(id); if (el && v) { el.value = v; } }
                     document.getElementById('pbCountry').addEventListener('change', function () {
                         var r = regions[this.value]; if (!r) { return; }
-                        set('pbCurrency', r.cur); set('pbDateFormat', r.df); set('pbClock', r.clock); set('pbTimezone', r.tz);
+                        set('pbCurrency', saleCur(this.value)); set('pbDateFormat', r.df); set('pbClock', r.clock); set('pbTimezone', r.tz);
                     });
                     document.getElementById('pbDetectRegion').addEventListener('click', function () {
-                        try { set('pbTimezone', Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
-                        var m = (navigator.language || '').match(/-([A-Za-z]{2})$/);
-                        if (m && regions[m[1].toUpperCase()]) {
-                            var tz = document.getElementById('pbTimezone').value;
-                            set('pbCountry', m[1].toUpperCase()); document.getElementById('pbCountry').dispatchEvent(new Event('change'));
-                            set('pbTimezone', tz);
-                        }
+                        // The phone's time zone tells the country best; the browser language only if that fails.
+                        var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                        if (tz === 'Asia/Calcutta') { tz = 'Asia/Kolkata'; }
+                        var code = '';
+                        Object.keys(regions).forEach(function (k) { if (!code && regions[k].tz === tz) { code = k; } });
+                        if (!code) { var m = (navigator.language || '').match(/-([A-Za-z]{2})$/); if (m && regions[m[1].toUpperCase()]) { code = m[1].toUpperCase(); } }
+                        if (code) { set('pbCountry', code); document.getElementById('pbCountry').dispatchEvent(new Event('change')); }
+                        set('pbTimezone', tz);
                         this.innerHTML = '<i class="ri-check-line"></i> Detected – press Save region';
                     });
                 })();

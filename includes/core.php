@@ -1176,6 +1176,12 @@ if (isset($conn) && $conn instanceof mysqli && PHP_SAPI !== 'cli' && is_dir(PB_R
     }
 }
 
+/* Logged out by the browser or the idle timer, but "keep me logged in" was ticked: log back in
+   (before the region setup below, so the first page already shows the account's own time). */
+if (isset($conn) && $conn instanceof mysqli && PHP_SAPI !== 'cli') {
+    twofa_keep_restore();
+}
+
 /* Show every date in the logged-in account's own time zone and format. */
 if (isset($conn) && $conn instanceof mysqli && current_user_id() > 0) {
     try {
@@ -1191,10 +1197,6 @@ if (isset($conn) && $conn instanceof mysqli) {
     pb_plugins_boot();
 }
 
-/* Logged out by the browser or the idle timer, but "keep me logged in" was ticked: log back in. */
-if (isset($conn) && $conn instanceof mysqli && PHP_SAPI !== 'cli') {
-    twofa_keep_restore();
-}
 
 /**
  * Picture for link previews (WhatsApp, Facebook, LinkedIn, X ...): always a 1200x630 JPG,

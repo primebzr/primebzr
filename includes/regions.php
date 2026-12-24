@@ -301,7 +301,10 @@ function pricing_currency()
         return $cookie;
     }
     if (function_exists('current_user_id') && current_user_id() > 0) {
-        return sale_currency_for(region_current()['country']);
+        // The account's "Billing currency" (profile page) when plans are sold in it, else its country.
+        $reg = region_current();
+        $own = strtoupper((string) ($reg['currency'] ?? ''));
+        return in_array($own, sale_currencies(), true) ? $own : sale_currency_for($reg['country']);
     }
     // Only a guess from here on (browser language or default). Cloudflare's country is reliable;
     // otherwise the page checks the visitor's time zone in the browser (pricing_currency_fix_script).
