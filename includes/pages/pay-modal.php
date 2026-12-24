@@ -144,7 +144,7 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                             return 'upi://pay?' . http_build_query(['pa' => $payUpiId, 'pn' => (string) setting('site_name'), 'am' => $amt, 'cu' => 'INR', 'tn' => 'PrimeBzr plan'], '', '&', PHP_QUERY_RFC3986);
                         }; ?>
                     <div class="pb-pay-box pb-pay-one">
-                        <div class="pb-pay-qr"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" loading="lazy"><small>Scan with any UPI app</small></div>
+                        <div class="pb-pay-qr"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" <?= $payAsPage ? '' : 'loading="lazy"' ?>><small>Scan with any UPI app</small></div>
                         <div class="pb-pay-info">
                             <div class="pb-pay-label">UPI ID</div>
                             <div class="pb-pay-upi"><span class="font-monospace" id="pbUpiId"><?= e($payUpiId) ?></span>
