@@ -127,7 +127,7 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                             <?php endif; ?>
                             <?php if ($paypal === '' && $intlBank === ''): ?>
                             <div class="pb-pay-label">Paying from outside India?</div>
-                            <p class="mb-3" style="font-size:.92rem">Send us a message and we will reply with a secure payment link in your currency. Your plan is switched on as soon as the payment arrives.</p>
+                            <p class="mb-3" style="font-size:.92rem">Send us a message and we will reply with a secure payment link in your currency. After paying, enter the transaction ID below.</p>
                             <div class="d-flex flex-wrap gap-2">
                                 <?php if ($payWa !== ''): ?><a class="btn btn-success fw-semibold" target="_blank" rel="noopener" href="https://wa.me/<?= e($payWa) ?>?text=<?= rawurlencode('Hi, I want to pay for a PrimeBzr plan in ' . $payCurrency . '. Please send me a payment link.') ?>"><i class="lab la-whatsapp"></i> WhatsApp us</a><?php endif; ?>
                                 <a class="btn btn-outline-primary fw-semibold" href="mailto:<?= e(setting('support_email')) ?>?subject=<?= rawurlencode('Payment link for a PrimeBzr plan (' . $payCurrency . ')') ?>"><i class="las la-envelope"></i> Email <?= e(setting('support_email')) ?></a>
@@ -137,12 +137,11 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                         <?php endif; ?>
                     </div>
 
-                    <?php if (!$payNoForeign): ?>
                     <div class="pb-pay-step"><span>3</span> Send us the details</div>
                     <div class="row g-3">
                         <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
                             <input type="email" class="form-control form-control-lg" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail !== '' ? $payEmail : $payPrefill) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
-                        <div class="col-md-6"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : 'PayPal or bank transaction ID' ?></label>
+                        <div class="col-md-6"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : ($payNoForeign ? 'Payment / transaction ID' : 'PayPal or bank transaction ID') ?></label>
                             <input type="text" class="form-control form-control-lg" id="payment_id" name="payment_id" required minlength="5" maxlength="100" placeholder="<?= $isIndia ? 'e.g. 434512345678' : 'e.g. 8AB12345CD678901E' ?>"></div>
                     </div>
                 </div>
@@ -150,10 +149,6 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                     <button type="submit" id="submit-payment" class="btn btn-primary btn-lg w-100 fw-semibold">Submit payment</button>
                     <div class="small text-muted text-center mt-2"><i class="las la-lock"></i> We switch on your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
                 </div>
-                <?php else: ?>
-                    <div style="height:22px"></div>
-                </div>
-                <?php endif; ?>
             </form>
         </div>
 <?php if (!$payAsPage): ?>

@@ -36,7 +36,7 @@ body{background:#f4f6fb}
 .pb-checkout-foot{text-align:center;font-size:.8rem;color:#6b7280;padding:18px 16px 26px}
 .pb-checkout-foot a{color:#6b7280}
 .pb-pay-wrap{max-width:760px;margin:0 auto;padding:8px 16px 0}
-.pb-pay-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.pb-pay-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin:6px 0 14px}
 .pb-pay-top h1{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:0;font-weight:800}
 .pb-pay-top .pb-cur-switch{margin:0}
 .pb-pay-page .modal-body{padding:22px 26px 0}.pb-pay-page .modal-footer{padding:20px 26px 24px}.pb-pay-page .modal-header{padding:24px 24px 0}
@@ -44,23 +44,23 @@ body{background:#f4f6fb}
 </style>
 <main id="main" class="site-main">
     <div class="pb-pay-wrap">
-        <div class="pb-pay-top">
-            <h1>Pay for <span class="pb-grad-text" id="pbPayPlanName"><?= $plan === 'pro' ? 'Pro' : 'Basic' ?></span></h1>
-            <?php
+        <h1 class="visually-hidden">Payment</h1>
+        <?php
             // Other currencies only when there is a way to pay from abroad (PayPal link or international bank details).
             $curTabs = ['INR' => '₹ INR', 'USD' => '$ USD', 'GBP' => '£ GBP', 'EUR' => '€ EUR'];
             if (paypal_link_on() === '' && trim((string) setting('intl_bank_details')) === '') {
                 $curTabs = array_intersect_key($curTabs, ['INR' => 1, $cur => 1]);
             }
             if (count($curTabs) > 1): ?>
+        <div class="pb-pay-top">
             <div class="pb-cur-switch" role="group" aria-label="Currency">
                 <?php foreach ($curTabs as $cc => $cl):
                     $q = ['plan' => $plan, 'currency' => $cc] + ($prefill !== '' ? ['email' => $prefill] : []); ?>
                     <a href="?<?= e(http_build_query($q)) ?>" rel="nofollow" class="<?= $cc === $cur ? 'active' : '' ?>"><?= $cl ?></a>
                 <?php endforeach; ?>
             </div>
-            <?php endif; ?>
         </div>
+        <?php endif; ?>
         <?php if ($onlineForGuests): ?>
             <p class="small mb-3"><i class="las la-bolt text-success"></i> Have an account? <a href="<?= e(main_url()) ?>/dashboard/billing?plan=<?= $plan ?>">Log in and pay online</a> (UPI, card, net banking).</p>
         <?php endif; ?>
@@ -75,10 +75,4 @@ body{background:#f4f6fb}
     </div>
 </main>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    // The heading follows the chosen plan.
-    var plan = document.getElementById('pay_plan');
-    plan.addEventListener('change', function () { document.getElementById('pbPayPlanName').textContent = plan.value === 'pro' ? 'Pro' : 'Basic'; });
-});
-</script>
 <?php include __DIR__ . '/footer.php'; ?>
