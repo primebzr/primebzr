@@ -66,7 +66,8 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
 .pb-pay-pane{display:none}.pb-pay-pane.active{display:block}
 .pb-pay-pane[data-pay-pane=qr].active{display:flex;flex-direction:column;align-items:center;text-align:center}
 .pb-pay-hint{font-size:.82rem;color:#6b7280;margin:10px 0 0;line-height:1.45}
-.pb-pay-upiapp{border-radius:12px;padding:.65rem 1rem}
+.pb-pay-upiapp{border-radius:12px;padding:.6rem 1rem;display:none}
+@media(max-width:767px){.pb-pay-upiapp{display:block}}
 .pb-wz-tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid #eef0f6}
 .pb-wz-tab{flex:1;border:0;background:transparent;padding:10px 4px 12px;font-weight:600;font-size:.95rem;color:#8a90a6;border-bottom:3px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .pb-wz-tab span{width:24px;height:24px;border-radius:50%;background:#eef1f8;color:#5b6178;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem}
@@ -142,30 +143,19 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                         $payUpiLink = function ($amt) use ($payUpiId) {
                             return 'upi://pay?' . http_build_query(['pa' => $payUpiId, 'pn' => (string) setting('site_name'), 'am' => $amt, 'cu' => 'INR', 'tn' => 'PrimeBzr plan'], '', '&', PHP_QUERY_RFC3986);
                         }; ?>
-                    <div class="pb-pay-tabs" role="tablist" aria-label="How to pay">
-                        <button type="button" role="tab" class="pb-pay-tab active" data-pay-tab="qr" aria-selected="true"><i class="las la-qrcode"></i> Scan QR</button>
-                        <button type="button" role="tab" class="pb-pay-tab" data-pay-tab="upi" aria-selected="false"><i class="las la-mobile"></i> UPI ID</button>
-                        <?php if ($payBankTxt !== ''): ?><button type="button" role="tab" class="pb-pay-tab" data-pay-tab="bank" aria-selected="false"><i class="las la-university"></i> Bank</button><?php endif; ?>
-                    </div>
-                    <div class="pb-pay-box pb-pay-panes">
-                        <div class="pb-pay-pane active" data-pay-pane="qr" role="tabpanel">
-                            <div class="pb-pay-qr"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" loading="lazy"></div>
-                            <p class="pb-pay-hint">Open GPay, PhonePe, Paytm or any UPI app and scan this code.</p>
-                        </div>
-                        <div class="pb-pay-pane" data-pay-pane="upi" role="tabpanel">
+                    <div class="pb-pay-box pb-pay-one">
+                        <div class="pb-pay-qr"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" loading="lazy"><small>Scan with any UPI app</small></div>
+                        <div class="pb-pay-info">
                             <div class="pb-pay-label">UPI ID</div>
                             <div class="pb-pay-upi"><span class="font-monospace" id="pbUpiId"><?= e($payUpiId) ?></span>
                                 <button type="button" class="pb-pay-copy" data-copy="pbUpiId"><i class="las la-copy"></i> Copy</button></div>
-                            <a class="btn btn-success fw-semibold w-100 mt-3 pb-pay-upiapp" id="pbUpiApp" href="<?= e($payUpiLink($payPrices[$payPlan])) ?>"><i class="las la-wallet"></i> Pay with UPI app</a>
-                            <p class="pb-pay-hint">Opens your UPI app with the amount filled in. Or copy the UPI ID and pay from any app.</p>
-                        </div>
-                        <?php if ($payBankTxt !== ''): ?>
-                        <div class="pb-pay-pane" data-pay-pane="bank" role="tabpanel">
-                            <div class="pb-pay-label d-flex align-items-center">Bank transfer (NEFT / IMPS)
+                            <a class="btn btn-success fw-semibold w-100 mt-2 pb-pay-upiapp" id="pbUpiApp" href="<?= e($payUpiLink($payPrices[$payPlan])) ?>"><i class="las la-wallet"></i> Pay with UPI app</a>
+                            <?php if ($payBankTxt !== ''): ?>
+                            <div class="pb-pay-label mt-3 d-flex align-items-center">Or bank transfer
                                 <button type="button" class="pb-pay-copy ms-auto" data-copy="pbBankTxt"><i class="las la-copy"></i> Copy</button></div>
                             <div class="pb-pay-bank" id="pbBankTxt"><?= e($payBankTxt) ?></div>
+                            <?php endif; ?>
                         </div>
-                        <?php endif; ?>
                     </div>
                     <?php else: ?>
                     <div class="pb-pay-box">
