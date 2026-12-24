@@ -78,6 +78,7 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
             <form id="payment-form" method="post" novalidate>
                 <input type="hidden" name="currency" value="<?= e($payCurrency) ?>">
                 <div class="modal-body">
+                    <div class="pb-pay-cols"><div class="pb-pay-col">
                     <div class="pb-pay-step"><span>1</span> Choose your plan</div>
                     <select class="d-none" id="pay_plan" name="plan" required aria-label="Plan">
                         <option value="basic"<?= $payPlan === 'basic' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('basic')) ?>" data-amount="<?= e(fmt_money($payPrices['basic'], $payCurrency)) ?>">Basic – <?= e(fmt_money($payPrices['basic'], $payCurrency)) ?> / month</option>
@@ -111,8 +112,12 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                             <div class="pb-pay-upi"><span class="font-monospace" id="pbUpiId"><?= e(setting('upi_id')) ?></span>
                                 <button type="button" class="pb-pay-copy" data-copy="pbUpiId"><i class="las la-copy"></i> Copy</button></div>
                             <?php if (trim((string) setting('bank_details')) !== ''): ?>
+                            <?php if ($payAsPage): ?>
+                            <details class="pb-pay-more" id="pbPayBankMore"><summary>Or pay by bank transfer</summary><div class="pb-pay-bank mt-1"><?= e(setting('bank_details')) ?></div></details>
+                            <?php else: ?>
                             <div class="pb-pay-label mt-3">Or bank transfer</div>
                             <div class="pb-pay-bank"><?= e(setting('bank_details')) ?></div>
+                            <?php endif; ?>
                             <?php endif; ?>
                         </div>
                         <?php else: ?>
@@ -127,28 +132,38 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                             <?php endif; ?>
                             <?php if ($paypal === '' && $intlBank === ''): ?>
                             <div class="pb-pay-label">Paying from outside India?</div>
-                            <p class="mb-3" style="font-size:.92rem">Send us a message and we will reply with a secure payment link in your currency. After paying, enter the transaction ID below.</p>
+                            <p class="mb-2 pb-pay-abroad" style="font-size:.92rem">Message us for a secure payment link in your currency. After paying, enter the transaction ID below.</p>
                             <div class="d-flex flex-wrap gap-2">
                                 <?php if ($payWa !== ''): ?><a class="btn btn-success fw-semibold" target="_blank" rel="noopener" href="https://wa.me/<?= e($payWa) ?>?text=<?= rawurlencode('Hi, I want to pay for a PrimeBzr plan in ' . $payCurrency . '. Please send me a payment link.') ?>"><i class="lab la-whatsapp"></i> WhatsApp us</a><?php endif; ?>
-                                <a class="btn btn-outline-primary fw-semibold" href="mailto:<?= e(setting('support_email')) ?>?subject=<?= rawurlencode('Payment link for a PrimeBzr plan (' . $payCurrency . ')') ?>"><i class="las la-envelope"></i> Email <?= e(setting('support_email')) ?></a>
+                                <a class="btn btn-outline-primary fw-semibold" href="mailto:<?= e(setting('support_email')) ?>?subject=<?= rawurlencode('Payment link for a PrimeBzr plan (' . $payCurrency . ')') ?>"><i class="las la-envelope"></i> <?= $payAsPage ? 'Email us' : 'Email ' . e(setting('support_email')) ?></a>
                             </div>
                             <?php endif; ?>
                         </div>
                         <?php endif; ?>
                     </div>
 
+                    </div><div class="pb-pay-col">
                     <div class="pb-pay-step"><span>3</span> Send us the details</div>
                     <div class="row g-3">
-                        <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
+                        <div class="<?= $payAsPage ? 'col-12' : 'col-md-6' ?>"><label for="pay_email" class="form-label">Account email</label>
                             <input type="email" class="form-control form-control-lg" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail !== '' ? $payEmail : $payPrefill) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
-                        <div class="col-md-6"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : ($payNoForeign ? 'Payment / transaction ID' : 'PayPal or bank transaction ID') ?></label>
+                        <div class="<?= $payAsPage ? 'col-12' : 'col-md-6' ?>"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : ($payNoForeign ? 'Payment / transaction ID' : 'PayPal or bank transaction ID') ?></label>
                             <input type="text" class="form-control form-control-lg" id="payment_id" name="payment_id" required minlength="5" maxlength="100" placeholder="<?= $isIndia ? 'e.g. 434512345678' : 'e.g. 8AB12345CD678901E' ?>"></div>
                     </div>
+                    <?php if ($payAsPage): ?>
+                    <div class="pb-pay-submit">
+                        <button type="submit" id="submit-payment" class="btn btn-primary btn-lg w-100 fw-semibold">Submit payment</button>
+                        <div class="small text-muted text-center mt-2"><i class="las la-lock"></i> We switch on your plan once we confirm the payment, usually within a few hours. No auto-renewal.</div>
+                    </div>
+                    <?php endif; ?>
+                    </div></div>
                 </div>
+                <?php if (!$payAsPage): ?>
                 <div class="modal-footer border-0 d-block">
                     <button type="submit" id="submit-payment" class="btn btn-primary btn-lg w-100 fw-semibold">Submit payment</button>
                     <div class="small text-muted text-center mt-2"><i class="las la-lock"></i> We switch on your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
                 </div>
+                <?php endif; ?>
             </form>
         </div>
 <?php if (!$payAsPage): ?>
