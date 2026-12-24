@@ -2,6 +2,10 @@
 require_once __DIR__ . '/dashboard/db.php';
 
 $site = (string) setting('site_name');
+// Old links (pricing?plan=basic) now open the payment page.
+if (in_array($_GET['plan'] ?? '', ['basic', 'pro'], true)) {
+    safe_redirect(main_url() . '/pay?' . http_build_query(['plan' => $_GET['plan'], 'currency' => pricing_currency()]));
+}
 // Prices in the visitor's currency (INR, USD, GBP or EUR); the visitor can switch.
 $cur = pricing_currency();
 $pbPriceCurrency = $cur;
@@ -68,7 +72,7 @@ $plans = [
 
     <section class="pb-section pt-4">
         <div class="container">
-            <?php $pbPayModal = true; include PB_ROOT . '/includes/pages/price-cards.php'; ?>
+            <?php include PB_ROOT . '/includes/pages/price-cards.php'; ?>
 
             <div class="mt-5 pt-4">
                 <h2 class="pb-h2 text-center mb-4">Compare plans</h2>
@@ -108,5 +112,4 @@ $plans = [
     </section>
 </main>
 
-<?php $payCurrency = $cur; include PB_ROOT . '/includes/pages/pay-modal.php'; ?>
 <?php include __DIR__ . '/footer.php'; ?>

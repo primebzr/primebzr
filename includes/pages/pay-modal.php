@@ -2,6 +2,8 @@
 /*
  * Payment modal shared by the public pricing page and the dashboard billing page.
  * Set before including: $payCurrency (INR / USD / GBP / EUR), optional $payEmail (locks the email field).
+ * $payAsPage = true shows it as a normal page section (the /pay page) instead of a popup;
+ * then $payPlan picks the plan and $payPrefill fills (but does not lock) the email.
  * India pays by UPI / bank transfer; other countries by PayPal (or any payment link) / international bank transfer.
  */
 if (!defined('PB_CORE_LOADED')) {
@@ -10,6 +12,9 @@ if (!defined('PB_CORE_LOADED')) {
 }
 $payCurrency = isset($payCurrency) && in_array($payCurrency, sale_currencies(), true) ? $payCurrency : 'INR';
 $payEmail = isset($payEmail) ? (string) $payEmail : '';
+$payAsPage = !empty($payAsPage);
+$payPlan = isset($payPlan) && $payPlan === 'pro' ? 'pro' : 'basic';
+$payPrefill = isset($payPrefill) ? (string) $payPrefill : '';
 $isIndia = $payCurrency === 'INR';
 $paypal = (string) setting('paypal_link');
 $intlBank = trim((string) setting('intl_bank_details'));
@@ -28,6 +33,16 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
     return $paypal;
 };
 ?>
+<?php if ($payAsPage): ?>
+<div class="pb-card pb-pay-page p-0" id="payBox" style="border-radius:20px">
+        <div>
+            <div class="modal-header border-0 pb-0 px-3 px-md-4 pt-4">
+                <div>
+                    <h2 class="modal-title fs-5 fw-bold" id="payModalLabel">Activate your plan</h2>
+                    <div class="small text-muted">Prices in <?= e($payCurrency) ?> · Step 1: pay · Step 2: submit the transaction ID</div>
+                </div>
+            </div>
+<?php else: ?>
 <div class="modal fade" id="payModal" tabindex="-1" aria-labelledby="payModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content pb-pay-modal" style="border-radius:20px">
@@ -38,16 +53,17 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+<?php endif; ?>
             <form id="payment-form" method="post" novalidate>
                 <input type="hidden" name="currency" value="<?= e($payCurrency) ?>">
                 <div class="modal-body">
                     <div class="row g-3">
                         <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
-                            <input type="email" class="form-control" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
+                            <input type="email" class="form-control" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail !== '' ? $payEmail : $payPrefill) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
                         <div class="col-md-6"><label for="pay_plan" class="form-label">Plan</label>
                             <select class="form-select" id="pay_plan" name="plan" required>
-                                <option value="basic" data-pay="<?= e($paypalFor('basic')) ?>">Basic – <?= e(fmt_money($payPrices['basic'], $payCurrency)) ?> / month</option>
-                                <option value="pro" data-pay="<?= e($paypalFor('pro')) ?>">Pro – <?= e(fmt_money($payPrices['pro'], $payCurrency)) ?> / year</option>
+                                <option value="basic"<?= $payPlan === 'basic' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('basic')) ?>">Basic – <?= e(fmt_money($payPrices['basic'], $payCurrency)) ?> / month</option>
+                                <option value="pro"<?= $payPlan === 'pro' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('pro')) ?>">Pro – <?= e(fmt_money($payPrices['pro'], $payCurrency)) ?> / year</option>
                             </select></div>
 
                         <?php if ($payOnline): ?>
@@ -66,7 +82,7 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                         <?php else: ?>
                         <div class="col-12">
                             <?php if ($paypal !== ''): ?>
-                            <a id="pay_paypal" href="<?= e($paypalFor('basic')) ?>" target="_blank" rel="noopener" class="btn btn-lg w-100 text-white fw-semibold mb-3" style="background:#0070ba;border-radius:12px">
+                            <a id="pay_paypal" href="<?= e($paypalFor($payPlan)) ?>" target="_blank" rel="noopener" class="btn btn-lg w-100 text-white fw-semibold mb-3" style="background:#0070ba;border-radius:12px">
                                 <i class="lab la-paypal"></i> Pay with PayPal or card</a>
                             <?php endif; ?>
                             <?php if ($intlBank !== ''): ?>
@@ -82,10 +98,12 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                         <div class="col-12 small text-muted"><i class="las la-lock"></i> We activate your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
                     </div>
                 </div>
-                <div class="modal-footer border-0"><button type="submit" id="submit-payment" class="btn btn-primary btn-lg px-4">Submit payment</button></div>
+                <div class="modal-footer border-0<?= $payAsPage ? ' px-3 px-md-4 pb-4' : '' ?>"><button type="submit" id="submit-payment" class="btn btn-primary btn-lg px-4">Submit payment</button></div>
             </form>
         </div>
+<?php if (!$payAsPage): ?>
     </div>
+<?php endif; ?>
 </div>
 <script>
 // SweetAlert is loaded only when the payment window opens (the pricing page stays light).
@@ -115,7 +133,9 @@ function pbSwal(o) {
 }
 document.addEventListener('DOMContentLoaded', function () {
     var modal = document.getElementById('payModal'), form = document.getElementById('payment-form');
-    if (modal) { modal.addEventListener('show.bs.modal', pbSwalLoad); }
+    var asPage = !modal && !!document.getElementById('payBox');
+    var closeBox = function () { if (modal) { bootstrap.Modal.getOrCreateInstance(modal).hide(); } };
+    if (modal) { modal.addEventListener('show.bs.modal', pbSwalLoad); } else { pbSwalLoad(); }
     var planSel = document.getElementById('pay_plan'), paypal = document.getElementById('pay_paypal');
     function syncPaypal() { if (paypal) { paypal.href = planSel.options[planSel.selectedIndex].getAttribute('data-pay'); } }
     planSel.addEventListener('change', syncPaypal);
@@ -143,7 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             post({ action: 'verify', razorpay_order_id: res.razorpay_order_id, razorpay_payment_id: res.razorpay_payment_id, razorpay_signature: res.razorpay_signature })
                                 .then(function (v) {
                                     online.disabled = false;
-                                    bootstrap.Modal.getOrCreateInstance(modal).hide();
+                                    closeBox();
                                     pbSwal({ icon: v.status === 'ok' ? 'success' : 'error', title: v.status === 'ok' ? 'Thank you!' : 'Please check', text: v.message })
                                         .then(function () { if (v.status === 'ok') { location.reload(); } });
                                 });
@@ -154,11 +174,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }).catch(function (e) { online.disabled = false; pbSwal({ icon: 'error', title: 'Please check', text: e.message || 'Could not load the payment window. Check your internet and try again.' }); });
         });
     }
-    modal.addEventListener('show.bs.modal', function (ev) {
-        var p = ev.relatedTarget && ev.relatedTarget.getAttribute('data-plan');
-        if (p) { planSel.value = p; syncPaypal(); }
-    });
-    if (/[?&]plan=(basic|pro)/.test(location.search)) {
+    if (modal) {
+        modal.addEventListener('show.bs.modal', function (ev) {
+            var p = ev.relatedTarget && ev.relatedTarget.getAttribute('data-plan');
+            if (p) { planSel.value = p; syncPaypal(); }
+        });
+    }
+    // The /pay page: opened from the pricing button (go=1) with online payment on, the payment window opens by itself.
+    if (asPage && online && /[?&]go=1/.test(location.search)) { online.click(); }
+    if (modal && /[?&]plan=(basic|pro)/.test(location.search)) {
         planSel.value = location.search.match(/[?&]plan=(basic|pro)/)[1]; syncPaypal();
         bootstrap.Modal.getOrCreateInstance(modal).show();
     }
@@ -176,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 btn.disabled = false;
                 if (r.status !== 'success') { pbSwal({ icon: 'error', title: 'Please check', text: r.message }); return; }
                 form.querySelector('[name="payment_id"]').value = '';
-                bootstrap.Modal.getOrCreateInstance(modal).hide();
+                closeBox();
                 if (r.whatsapp) {
                     // Opened from a click so phones never block it.
                     pbSwal({ icon: 'success', title: 'Payment submitted', text: r.message + ' For the fastest activation, send the details to us on WhatsApp.',

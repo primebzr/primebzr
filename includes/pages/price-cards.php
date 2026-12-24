@@ -2,7 +2,7 @@
 /**
  * The three plan cards (Free, Basic, Pro) with all features.
  * Used by the home page and the pricing page, so both always show the same thing.
- * Set $pbPayModal = true where the pay window is on the page (pricing).
+ * "Choose" opens the /pay page (go=1: with online payment on, the payment window opens by itself).
  */
 if (!defined('PB_CORE_LOADED')) {
     http_response_code(403);
@@ -50,11 +50,7 @@ $plans = [
                         <?php if ($key === 'free'): ?>
                             <a href="<?= e(main_url()) ?>/dashboard/register" class="button pb-btn-ghost w-100 justify-content-center">Start free</a>
                         <?php else: ?>
-                            <?php if (!empty($pbPayModal)): ?>
-                            <button type="button" class="button <?= $p[3] ? 'fullfield pb-btn-glow' : 'pb-btn-ghost' ?> w-100 justify-content-center" data-bs-toggle="modal" data-bs-target="#payModal" data-plan="<?= $key ?>">Choose <?= e($p[0]) ?></button>
-                            <?php else: ?>
-                            <a href="<?= e(main_url()) ?>/pricing?plan=<?= $key ?>" class="button <?= $p[3] ? 'fullfield pb-btn-glow' : 'pb-btn-ghost' ?> w-100 justify-content-center">Choose <?= e($p[0]) ?></a>
-                            <?php endif; ?>
+                            <a href="<?= e(main_url() . '/pay?' . http_build_query(['plan' => $key, 'currency' => $cur, 'go' => 1])) ?>" class="button <?= $p[3] ? 'fullfield pb-btn-glow' : 'pb-btn-ghost' ?> w-100 justify-content-center">Choose <?= e($p[0]) ?></a>
                         <?php endif; ?>
                     </div>
                 </div>
