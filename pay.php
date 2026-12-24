@@ -39,8 +39,8 @@ body{background:#f4f6fb}
 .pb-pay-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
 .pb-pay-top h1{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:0;font-weight:800}
 .pb-pay-top .pb-cur-switch{margin:0}
-.pb-pay-page .modal-body{padding:14px 24px 0}.pb-pay-page .modal-footer{padding:16px 24px 24px}.pb-pay-page .modal-header{padding:24px 24px 0}
-@media(max-width:575px){.pb-pay-page .modal-body{padding:12px 16px 0}.pb-pay-page .modal-footer{padding:14px 16px 18px}.pb-pay-page .modal-header{padding:18px 16px 0}}
+.pb-pay-page .modal-body{padding:22px 26px 0}.pb-pay-page .modal-footer{padding:20px 26px 24px}.pb-pay-page .modal-header{padding:24px 24px 0}
+@media(max-width:575px){.pb-pay-page .modal-body{padding:16px 14px 0}.pb-pay-page .modal-footer{padding:16px 14px 18px}.pb-pay-page .modal-header{padding:18px 16px 0}}
 </style>
 <main id="main" class="site-main">
     <div class="pb-pay-wrap">

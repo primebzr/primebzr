@@ -33,15 +33,33 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
     return $paypal;
 };
 ?>
+<style>
+.pb-pay-step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:#0f1b3d;margin:22px 0 12px}
+.pb-pay-step:first-child{margin-top:4px}
+.pb-pay-step>span{width:26px;height:26px;border-radius:50%;background:#eef1ff;color:#405189;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex:none}
+.pb-pay-amount{margin-left:auto;font-size:1.15rem;color:#16a34a}
+.pb-pay-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pb-pay-plan{position:relative;text-align:left;background:#fff;border:2px solid #e5e8f0;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,box-shadow .2s,background .2s;cursor:pointer}
+.pb-pay-plan:hover{border-color:#b9c2f0}
+.pb-pay-plan.active{border-color:#405189;background:#f6f7ff;box-shadow:0 6px 18px rgba(64,81,137,.12)}
+.pb-pay-name{font-weight:700;font-size:1.05rem;color:#0f1b3d}
+.pb-pay-price{font-weight:800;font-size:1.35rem;color:#0f1b3d}.pb-pay-price small{font-size:.8rem;font-weight:500;color:#6b7280}
+.pb-pay-note{font-size:.78rem;color:#6b7280}
+.pb-pay-tick{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid #d5d9e4;display:flex;align-items:center;justify-content:center;color:transparent;font-size:.8rem}
+.pb-pay-plan.active .pb-pay-tick{background:#405189;border-color:#405189;color:#fff}
+.pb-pay-box{display:flex;gap:22px;align-items:center;background:#f7f8fc;border:1px solid #eceef5;border-radius:16px;padding:18px}
+.pb-pay-qr{flex:none;text-align:center;background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(15,27,61,.06)}
+.pb-pay-qr img{height:150px;width:auto;display:block;margin:0 auto 4px}.pb-pay-qr small{color:#6b7280;font-size:.75rem}
+.pb-pay-info{flex:1;min-width:0}
+.pb-pay-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;font-weight:700;margin-bottom:4px}
+.pb-pay-upi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.02rem;font-weight:600;color:#0f1b3d;word-break:break-all}
+.pb-pay-copy{border:1px solid #d5d9e4;background:#fff;border-radius:8px;font-size:.78rem;padding:3px 10px;color:#405189;font-weight:600}
+.pb-pay-bank{white-space:pre-line;font-size:.88rem;color:#374151;line-height:1.55}
+@media(max-width:575px){.pb-pay-plans{gap:8px}.pb-pay-plan{padding:12px}.pb-pay-price{font-size:1.1rem}.pb-pay-note{font-size:.7rem}.pb-pay-box{flex-direction:column;align-items:stretch;padding:14px}.pb-pay-qr{align-self:center}}
+</style>
 <?php if ($payAsPage): ?>
 <div class="pb-card pb-pay-page p-0" id="payBox" style="border-radius:20px">
         <div>
-            <div class="modal-header border-0 pb-0 px-3 px-md-4 pt-4">
-                <div>
-                    <h2 class="modal-title fs-5 fw-bold" id="payModalLabel">Activate your plan</h2>
-                    <div class="small text-muted">Prices in <?= e($payCurrency) ?> · Step 1: pay · Step 2: submit the transaction ID</div>
-                </div>
-            </div>
 <?php else: ?>
 <div class="modal fade" id="payModal" tabindex="-1" aria-labelledby="payModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -57,48 +75,72 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
             <form id="payment-form" method="post" novalidate>
                 <input type="hidden" name="currency" value="<?= e($payCurrency) ?>">
                 <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
-                            <input type="email" class="form-control" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail !== '' ? $payEmail : $payPrefill) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
-                        <div class="col-md-6"><label for="pay_plan" class="form-label">Plan</label>
-                            <select class="form-select" id="pay_plan" name="plan" required>
-                                <option value="basic"<?= $payPlan === 'basic' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('basic')) ?>">Basic – <?= e(fmt_money($payPrices['basic'], $payCurrency)) ?> / month</option>
-                                <option value="pro"<?= $payPlan === 'pro' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('pro')) ?>">Pro – <?= e(fmt_money($payPrices['pro'], $payCurrency)) ?> / year</option>
-                            </select></div>
+                    <div class="pb-pay-step"><span>1</span> Choose your plan</div>
+                    <select class="d-none" id="pay_plan" name="plan" required aria-label="Plan">
+                        <option value="basic"<?= $payPlan === 'basic' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('basic')) ?>" data-amount="<?= e(fmt_money($payPrices['basic'], $payCurrency)) ?>">Basic – <?= e(fmt_money($payPrices['basic'], $payCurrency)) ?> / month</option>
+                        <option value="pro"<?= $payPlan === 'pro' ? ' selected' : '' ?> data-pay="<?= e($paypalFor('pro')) ?>" data-amount="<?= e(fmt_money($payPrices['pro'], $payCurrency)) ?>">Pro – <?= e(fmt_money($payPrices['pro'], $payCurrency)) ?> / year</option>
+                    </select>
+                    <div class="pb-pay-plans" role="radiogroup" aria-label="Plan">
+                        <?php foreach (['basic' => ['Basic', 'month', 'Billed monthly'], 'pro' => ['Pro', 'year', 'Billed yearly · best value']] as $pk => $pv): ?>
+                        <button type="button" class="pb-pay-plan<?= $payPlan === $pk ? ' active' : '' ?>" data-plan="<?= $pk ?>" role="radio" aria-checked="<?= $payPlan === $pk ? 'true' : 'false' ?>">
+                            <span class="pb-pay-tick"><i class="las la-check"></i></span>
+                            <span class="pb-pay-name"><?= $pv[0] ?></span>
+                            <span class="pb-pay-price"><?= e(fmt_money($payPrices[$pk], $payCurrency)) ?><small> / <?= $pv[1] ?></small></span>
+                            <span class="pb-pay-note"><?= $pv[2] ?></span>
+                        </button>
+                        <?php endforeach; ?>
+                    </div>
 
-                        <?php if ($payOnline): ?>
-                        <div class="col-12">
-                            <button type="button" class="btn btn-success btn-lg w-100 fw-semibold pb-pay-online" id="pbPayOnline"><i class="las la-bolt"></i> Pay online now · plan switches on instantly</button>
-                            <div class="small text-muted text-center mt-1">UPI, cards, net banking and wallets · secured by Razorpay</div>
-                            <div class="pb-pay-or"><span>or pay manually and send us the transaction ID</span></div>
-                        </div>
-                        <?php endif; ?>
+                    <?php if ($payOnline): ?>
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-success btn-lg w-100 fw-semibold pb-pay-online" id="pbPayOnline"><i class="las la-bolt"></i> Pay online now · plan switches on instantly</button>
+                        <div class="small text-muted text-center mt-1">UPI, cards, net banking and wallets · secured by Razorpay</div>
+                        <div class="pb-pay-or"><span>or pay manually and send us the transaction ID</span></div>
+                    </div>
+                    <?php endif; ?>
+
+                    <div class="pb-pay-step"><span>2</span> Pay <b class="pb-pay-amount" id="pbPayAmount"><?= e(fmt_money($payPrices[$payPlan], $payCurrency)) ?></b></div>
+                    <div class="pb-pay-box">
                         <?php if ($isIndia): ?>
-                        <div class="col-md-4 text-center"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" style="height:150px" class="img-fluid mb-2" loading="lazy"><div class="small text-muted">Scan with any UPI app</div></div>
-                        <div class="col-md-8 small">
-                            <div class="mb-2"><b>UPI ID:</b> <span class="font-monospace"><?= e(setting('upi_id')) ?></span></div>
-                            <div style="white-space:pre-line"><?= e(setting('bank_details')) ?></div>
+                        <div class="pb-pay-qr"><img src="<?= e(main_url()) ?>/assets/images/qr.png" alt="UPI QR code" loading="lazy"><small>Scan with any UPI app</small></div>
+                        <div class="pb-pay-info">
+                            <div class="pb-pay-label">UPI ID</div>
+                            <div class="pb-pay-upi"><span class="font-monospace" id="pbUpiId"><?= e(setting('upi_id')) ?></span>
+                                <button type="button" class="pb-pay-copy" data-copy="pbUpiId"><i class="las la-copy"></i> Copy</button></div>
+                            <?php if (trim((string) setting('bank_details')) !== ''): ?>
+                            <div class="pb-pay-label mt-3">Or bank transfer</div>
+                            <div class="pb-pay-bank"><?= e(setting('bank_details')) ?></div>
+                            <?php endif; ?>
                         </div>
                         <?php else: ?>
-                        <div class="col-12">
+                        <div class="pb-pay-info w-100">
                             <?php if ($paypal !== ''): ?>
                             <a id="pay_paypal" href="<?= e($paypalFor($payPlan)) ?>" target="_blank" rel="noopener" class="btn btn-lg w-100 text-white fw-semibold mb-3" style="background:#0070ba;border-radius:12px">
                                 <i class="lab la-paypal"></i> Pay with PayPal or card</a>
                             <?php endif; ?>
                             <?php if ($intlBank !== ''): ?>
-                            <div class="small p-3 rounded-3" style="background:#f5f7fb"><b>International bank transfer</b><div style="white-space:pre-line" class="mt-1"><?= e($intlBank) ?></div></div>
+                            <div class="pb-pay-label">International bank transfer</div>
+                            <div class="pb-pay-bank"><?= e($intlBank) ?></div>
                             <?php endif; ?>
                             <?php if ($paypal === '' && $intlBank === ''): ?>
                             <div class="alert alert-info small mb-0">Email <a href="mailto:<?= e(setting('support_email')) ?>"><?= e(setting('support_email')) ?></a> and we will send you a secure payment link in your currency.</div>
                             <?php endif; ?>
                         </div>
                         <?php endif; ?>
-                        <div class="col-12"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : 'PayPal or bank transaction ID' ?></label>
-                            <input type="text" class="form-control" id="payment_id" name="payment_id" required minlength="5" maxlength="100" placeholder="<?= $isIndia ? 'e.g. 434512345678' : 'e.g. 8AB12345CD678901E' ?>"></div>
-                        <div class="col-12 small text-muted"><i class="las la-lock"></i> We activate your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
+                    </div>
+
+                    <div class="pb-pay-step"><span>3</span> Send us the details</div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
+                            <input type="email" class="form-control form-control-lg" id="pay_email" name="email" placeholder="you@company.com" required value="<?= e($payEmail !== '' ? $payEmail : $payPrefill) ?>"<?= $payEmail !== '' ? ' readonly' : '' ?>></div>
+                        <div class="col-md-6"><label for="payment_id" class="form-label"><?= $isIndia ? 'UPI reference / transaction ID' : 'PayPal or bank transaction ID' ?></label>
+                            <input type="text" class="form-control form-control-lg" id="payment_id" name="payment_id" required minlength="5" maxlength="100" placeholder="<?= $isIndia ? 'e.g. 434512345678' : 'e.g. 8AB12345CD678901E' ?>"></div>
                     </div>
                 </div>
-                <div class="modal-footer border-0<?= $payAsPage ? ' px-3 px-md-4 pb-4' : '' ?>"><button type="submit" id="submit-payment" class="btn btn-primary btn-lg px-4">Submit payment</button></div>
+                <div class="modal-footer border-0 d-block">
+                    <button type="submit" id="submit-payment" class="btn btn-primary btn-lg w-100 fw-semibold">Submit payment</button>
+                    <div class="small text-muted text-center mt-2"><i class="las la-lock"></i> We switch on your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
+                </div>
             </form>
         </div>
 <?php if (!$payAsPage): ?>
@@ -137,8 +179,24 @@ document.addEventListener('DOMContentLoaded', function () {
     var closeBox = function () { if (modal) { bootstrap.Modal.getOrCreateInstance(modal).hide(); } };
     if (modal) { modal.addEventListener('show.bs.modal', pbSwalLoad); } else { pbSwalLoad(); }
     var planSel = document.getElementById('pay_plan'), paypal = document.getElementById('pay_paypal');
-    function syncPaypal() { if (paypal) { paypal.href = planSel.options[planSel.selectedIndex].getAttribute('data-pay'); } }
+    var tiles = document.querySelectorAll('.pb-pay-plan'), amount = document.getElementById('pbPayAmount');
+    function syncPaypal() {
+        var opt = planSel.options[planSel.selectedIndex];
+        if (paypal) { paypal.href = opt.getAttribute('data-pay'); }
+        if (amount) { amount.textContent = opt.getAttribute('data-amount'); }
+        Array.prototype.forEach.call(tiles, function (t) { var on = t.getAttribute('data-plan') === planSel.value; t.classList.toggle('active', on); t.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    }
     planSel.addEventListener('change', syncPaypal);
+    Array.prototype.forEach.call(tiles, function (t) {
+        t.addEventListener('click', function () { planSel.value = t.getAttribute('data-plan'); planSel.dispatchEvent(new Event('change')); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.pb-pay-copy'), function (b) {
+        b.addEventListener('click', function () {
+            var txt = document.getElementById(b.getAttribute('data-copy')).textContent.trim();
+            var ok = function () { b.innerHTML = '<i class="las la-check"></i> Copied'; setTimeout(function () { b.innerHTML = '<i class="las la-copy"></i> Copy'; }, 2000); };
+            if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(ok, ok); } else { ok(); }
+        });
+    });
     var online = document.getElementById('pbPayOnline');
     if (online) {
         var post = function (data) {
