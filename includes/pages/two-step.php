@@ -58,9 +58,9 @@ if ($isPost && empty($_SESSION['pb_2fa_codes'])) {
             if ($kind === 'user' && $role === 1) {
                 security_alert('2fa-setup:' . $key, 'Superadmin set up two-step login on a phone', ['Account' => twofa_label($p)], $ownerId);
             }
+            twofa_keep_login($kind, $key, $secret); // stay logged in on this browser until Logout
             if ($trust) {
                 twofa_trust_device($kind, $key, $secret);
-                twofa_keep_login($kind, $key, $secret);
             }
             unset($_SESSION['pb_2fa_secret']);
             $_SESSION['pb_2fa_codes'] = $plain;
@@ -77,9 +77,9 @@ if ($isPost && empty($_SESSION['pb_2fa_codes'])) {
         }
         if ($step > 0 || $usedBackup) {
             rate_limit_clear($lockKey);
+            twofa_keep_login($kind, $key, $row['totp_secret']); // stay logged in on this browser until Logout
             if ($trust) {
                 twofa_trust_device($kind, $key, $row['totp_secret']);
-                twofa_keep_login($kind, $key, $row['totp_secret']);
             }
             if ($usedBackup) {
                 $left = twofa_backup_left(twofa_row($kind, $key));
@@ -142,7 +142,7 @@ if ($isPartnerPanel) {
         <input id="pb2faCode" name="code" class="pb-2fa-input" required autofocus
             inputmode="<?= $p['enroll'] ? 'numeric' : 'text' ?>" autocomplete="one-time-code"
             pattern="<?= $p['enroll'] ? '[0-9 ]{6,7}' : '[0-9 ]{6,7}|[A-Za-z2-7]{4}-?[A-Za-z2-7]{4}' ?>" maxlength="9" placeholder="123 456">
-        <label class="pb-2fa-check"><input type="checkbox" name="trust" value="1"> Keep me logged in on this device for 30 days</label>
+        <label class="pb-2fa-check"><input type="checkbox" name="trust" value="1" checked> Don't ask for a code on this device for 30 days</label>
         <button type="submit" class="pb-2fa-btn"><?= $p['enroll'] ? 'Turn on and log in' : 'Log in' ?></button>
     </form>
     <?php if (!$p['enroll']): ?><p class="pb-2fa-help"><?= $lostHelp ?></p><?php endif; ?>

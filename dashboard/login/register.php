@@ -85,6 +85,7 @@ if ($refCode !== '' && $newId > 0) {
 
 // Log the new user in straight away: fewer steps means more people start using the product.
 login_session_start(['id' => $newId, 'name' => $name, 'role' => (int) $role, 'email' => $email]);
+twofa_keep_after_login('user', $newId);
 record_login($_SESSION['user'], 'Dashboard');
 echo '<p class="alert alert-success">Account created! Opening your dashboard…</p>';
 echo '<script>window.location.href = ' . json_encode(base_url() . '/dashboard/?welcome=1') . ';</script>';

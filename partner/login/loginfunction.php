@@ -39,6 +39,7 @@ if (twofa_begin('partner', $row['user_id'], 2, $sessionUser, 'Partner', base_url
     exit;
 }
 login_session_start($sessionUser);
+twofa_keep_after_login('partner', $row['user_id']); // no need to log in again on this browser
 record_login($_SESSION['user'], 'Partner');
 echo '<p class="alert alert-success">Welcome!</p>';
 echo '<script>window.location.href = ' . json_encode(base_url()) . ';</script>';

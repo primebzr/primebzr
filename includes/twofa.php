@@ -244,10 +244,10 @@ function twofa_trust_device($kind, $key, $secret, $days = 30)
 }
 
 /* ------------- "Keep me logged in" cookie (same 30 days) ------------- */
-/* Ticking "Trust this device" also keeps the person logged in on that     */
-/* browser. The cookie is signed with the 2FA secret (and, for customers,  */
-/* the password hash), so a 2FA reset or a new password ends it. Logout    */
-/* removes it.                                                              */
+/* Every login keeps the person logged in on that browser; each visit    */
+/* adds 30 more days. The cookie is signed with the 2FA secret (and, for   */
+/* customers, the password hash), so a 2FA reset or a new password ends    */
+/* it. Logout removes it.                                                   */
 
 function twofa_keep_name($kind)
 {
@@ -282,6 +282,12 @@ function twofa_keep_login($kind, $key, $secret, $days = 30)
     twofa_keep_cookie($kind, $id . '.' . $until . '.' . twofa_keep_sign($kind, $key, $until, $secret, twofa_keep_extra($kind, $key)), $days * 86400);
 }
 
+/** After any successful login: stay logged in on this browser for 30 days (until Logout). */
+function twofa_keep_after_login($kind, $key)
+{
+    twofa_keep_login($kind, $key, (string) twofa_row($kind, $key)['totp_secret']);
+}
+
 function twofa_keep_clear($kind)
 {
     if (isset($_COOKIE[twofa_keep_name($kind)])) {
@@ -293,7 +299,7 @@ function twofa_keep_clear($kind)
 /** No session but a good "keep me logged in" cookie: log the person back in. */
 function twofa_keep_restore()
 {
-    if (is_logged_in() || !PB_TWOFA_ON) {
+    if (is_logged_in()) {
         return;
     }
     $kind = APP_CONTEXT === 'partner' ? 'partner' : 'user';
@@ -313,7 +319,7 @@ function twofa_keep_restore()
     }
     $row = twofa_row($kind, $kind === 'user' ? (int) $key : $key);
     $sign = twofa_keep_sign($kind, $key, (int) $parts[1], $row['totp_secret'], twofa_keep_extra($kind, $key));
-    if ($row['totp_secret'] === '' || !hash_equals($sign, $parts[2])) {
+    if (!hash_equals($sign, $parts[2])) {
         twofa_keep_clear($kind);
         return;
     }
@@ -327,11 +333,13 @@ function twofa_keep_restore()
             ? ['id' => (int) $u[0]['login_id'], 'name' => $u[0]['name'], 'role' => 2, 'email' => $u[0]['email'], 'partner_id' => $u[0]['user_id']]
             : null;
     }
-    if (!$user) {
+    // An account that must use two-step login but has not set it up yet never comes back by cookie.
+    if (!$user || ($row['totp_secret'] === '' && twofa_required($kind, $user['role'], $row))) {
         twofa_keep_clear($kind);
         return;
     }
     login_session_start($user);
+    twofa_keep_login($kind, $key, $row['totp_secret']); // every visit adds 30 more days
     record_login($_SESSION['user'], $kind === 'partner' ? 'Partner' : 'Dashboard');
 }
 
@@ -355,8 +363,7 @@ function twofa_begin($kind, $key, $role, array $sessionUser, $panel, $redirect)
         return false;
     }
     if (twofa_is_trusted($kind, $key, $row['totp_secret'])) {
-        twofa_keep_login($kind, $key, $row['totp_secret']); // trusted device: stay logged in too
-        return false;
+        return false; // the caller logs in and sets the keep-me-logged-in cookie
     }
     session_regenerate_id(true);
     $_SESSION['pb_2fa'] = [

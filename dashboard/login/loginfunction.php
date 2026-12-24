@@ -50,6 +50,7 @@ if (isset($_POST['email'], $_POST['password']) && !isset($_POST['forgot-password
             exit;
         }
         login_session_start($sessionUser);
+        twofa_keep_after_login('user', (int) $row['id']); // no need to log in again on this browser
         record_login($_SESSION['user'], 'Dashboard');
         echo '<p class="alert alert-success">Welcome!</p>';
         echo '<script>window.location.href = ' . json_encode(base_url() . '/dashboard') . ';</script>';
