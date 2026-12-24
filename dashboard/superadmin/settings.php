@@ -434,25 +434,54 @@ include __DIR__ . '/../header.php';
 
                     <div class="pb-set-pane" data-pane="payment"><div class="card"><div class="card-body">
                         <?php pane_head($tabs, 'payment'); ?>
-                        <div class="row g-3">
-                            <div class="col-12"><h6 class="pb-set-sub mt-0">India (INR)</h6></div>
-                            <?php sf('upi_id', 'UPI ID', $s);
-                            sf('bank_details', 'Bank details', $s, 'textarea');
-                            sw('whatsapp_payment_india', 'Offer "Send on WhatsApp" to Indian customers after they submit a payment', $s); ?>
-                            <div class="col-12"><h6 class="pb-set-sub">Other countries (USD, GBP, EUR)</h6><div class="form-text mt-0">UPI does not work outside India. Add at least one of these, or international customers cannot pay.</div></div>
-                            <?php sf('paypal_link', 'PayPal.me / payment link', $s, 'text', 'e.g. https://paypal.me/yourname. Stripe or Wise links also work.');
-                            sf('intl_bank_details', 'International bank details (SWIFT / IBAN / Wise)', $s, 'textarea'); ?>
-                            <div class="col-12"><h6 class="pb-set-sub">Online payments · Razorpay (India)</h6><div class="form-text mt-0">Customers pay by UPI, card or net banking and the plan switches on by itself. Manual UPI / bank transfer stays available either way.</div></div>
-                            <div class="col-12"><?php $rzpLive = razorpay_on(); ?><div class="pb-rzp-state <?= $rzpLive ? 'is-on' : '' ?>"><span class="pb-rzp-dot"></span><b><?= $rzpLive ? 'Active' : 'Inactive' ?></b><span class="small text-muted"><?= $rzpLive ? 'Customers see "Pay online" on Plan &amp; Billing.' : 'Customers only see manual UPI / bank transfer.' ?></span></div></div>
-                            <?php sw('razorpay_enabled', 'Razorpay online payments active', $s, 'Switch on only after adding the keys below. Use test keys (rzp_test_...) first.');
-                            sf('razorpay_key_id', 'Key ID', $s, 'text', 'Razorpay Dashboard &gt; Account &amp; Settings &gt; API keys.', 'col-md-6', ' autocomplete="off" placeholder="rzp_live_..."'); ?>
-                            <div class="col-md-6"><label class="form-label" for="f_razorpay_key_secret">Key secret</label><input class="form-control" type="password" id="f_razorpay_key_secret" name="razorpay_key_secret" autocomplete="new-password" placeholder="<?= setting('razorpay_key_secret') !== '' ? '•••••••• saved - leave empty to keep' : 'Paste the key secret' ?>">
-                                <?php if (setting('razorpay_key_secret') !== ''): ?><label class="form-check small mt-1"><input type="checkbox" class="form-check-input" name="razorpay_key_secret_clear" value="1"> Remove the saved secret</label><?php endif; ?></div>
-                            <div class="col-md-6"><label class="form-label" for="f_razorpay_webhook_secret">Webhook secret <span class="text-muted fw-normal">(recommended)</span></label><input class="form-control" type="password" id="f_razorpay_webhook_secret" name="razorpay_webhook_secret" autocomplete="new-password" placeholder="<?= setting('razorpay_webhook_secret') !== '' ? '•••••••• saved - leave empty to keep' : 'Any long random text' ?>">
-                                <?php if (setting('razorpay_webhook_secret') !== ''): ?><label class="form-check small mt-1"><input type="checkbox" class="form-check-input" name="razorpay_webhook_secret_clear" value="1"> Remove the saved secret</label><?php endif; ?></div>
-                            <div class="col-md-6"><label class="form-label">Webhook URL (paste in Razorpay)</label><input class="form-control font-monospace" readonly value="<?= e(main_url() . '/dashboard/function/razorpay-webhook.php') ?>" onclick="this.select()"><div class="form-text">Events: payment.captured and order.paid. It switches the plan on even if the customer closes the tab.</div></div>
-                            <div class="col-12"><div class="alert alert-info mb-0 small">Every payment is saved in Super Admin &gt; Payments and mailed to the payment alert email.</div></div>
+                        <?php
+                        $pbWaNo = preg_replace('/\D/', '', (string) $s['whatsapp_number']);
+                        $pbChip = function ($on, $onText, $offText) {
+                            return '<span class="pb-pay-chip ' . ($on ? 'is-on' : '') . '">' . ($on ? $onText : $offText) . '</span>';
+                        };
+                        $rzpLive = razorpay_on();
+                        ?>
+
+                        <div class="pb-pay-sec">
+                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-qr-code-line"></i></span><div><h6>India · UPI and bank transfer</h6><p>Shown on the payment page for customers paying in ₹ INR.</p></div><?= $pbChip(trim($s['upi_id']) !== '', 'Ready', 'Add a UPI ID') ?></div>
+                            <div class="row g-3">
+                                <?php sf('upi_id', 'UPI ID', $s, 'text', 'e.g. 9876543210@upi');
+                                sf('bank_details', 'Bank details', $s, 'textarea', 'One item per line, e.g. A/c No., IFSC, branch.'); ?>
+                            </div>
                         </div>
+
+                        <div class="pb-pay-sec">
+                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico wa"><i class="ri-whatsapp-line"></i></span><div><h6>"Send on WhatsApp" button after paying</h6><p>Only for customers paying in ₹ INR.</p></div><?= $pbChip($s['whatsapp_payment_india'] === '1' && $pbWaNo !== '', 'On', 'Off') ?></div>
+                            <div class="pb-pay-explain">
+                                <b>What it does:</b> after a customer submits a payment, the "Payment submitted" message shows a green <b>Send on WhatsApp</b> button.
+                                It opens WhatsApp with a ready message to <b><?= $pbWaNo !== '' ? '+' . e($pbWaNo) : 'your WhatsApp number' ?></b>: plan, amount, transaction ID and account email.
+                                So you see the payment on your phone straight away. <b>Off:</b> no button, the customer only sees "Payment submitted". The payment email to you is sent either way.
+                                <?php if ($pbWaNo === ''): ?><div class="text-danger mt-1">No WhatsApp number yet: add it in <a href="?tab=contact" data-set-tab="contact">Contact &amp; social</a>, otherwise the button never shows.</div><?php else: ?><div class="mt-1">Number: change it in <a href="?tab=contact" data-set-tab="contact">Contact &amp; social</a>.</div><?php endif; ?>
+                            </div>
+                            <div class="row g-3"><?php sw('whatsapp_payment_india', 'Show the "Send on WhatsApp" button', $s); ?></div>
+                        </div>
+
+                        <div class="pb-pay-sec">
+                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-global-line"></i></span><div><h6>Other countries · $ USD, £ GBP, € EUR</h6><p>UPI does not work outside India. Add at least one, or international customers cannot pay.</p></div><?= $pbChip(trim($s['paypal_link']) !== '' || trim($s['intl_bank_details']) !== '', 'Ready', 'Not set') ?></div>
+                            <div class="row g-3">
+                                <?php sf('paypal_link', 'PayPal.me / payment link', $s, 'text', 'e.g. https://paypal.me/yourname. Stripe or Wise links also work.');
+                                sf('intl_bank_details', 'International bank details (SWIFT / IBAN / Wise)', $s, 'textarea'); ?>
+                            </div>
+                        </div>
+
+                        <div class="pb-pay-sec">
+                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-flashlight-line"></i></span><div><h6>Online payments · Razorpay (India)</h6><p>Customers pay by UPI, card or net banking and the plan switches on by itself. Manual UPI / bank transfer stays available.</p></div><?= $pbChip($rzpLive, 'Active', 'Inactive') ?></div>
+                            <div class="row g-3">
+                                <?php sw('razorpay_enabled', 'Razorpay online payments active', $s, 'Switch on only after adding the keys below. Use test keys (rzp_test_...) first.');
+                                sf('razorpay_key_id', 'Key ID', $s, 'text', 'Razorpay Dashboard &gt; Account &amp; Settings &gt; API keys.', 'col-md-6', ' autocomplete="off" placeholder="rzp_live_..."'); ?>
+                                <div class="col-md-6"><label class="form-label" for="f_razorpay_key_secret">Key secret</label><input class="form-control" type="password" id="f_razorpay_key_secret" name="razorpay_key_secret" autocomplete="new-password" placeholder="<?= setting('razorpay_key_secret') !== '' ? '•••••••• saved - leave empty to keep' : 'Paste the key secret' ?>">
+                                    <?php if (setting('razorpay_key_secret') !== ''): ?><label class="form-check small mt-1"><input type="checkbox" class="form-check-input" name="razorpay_key_secret_clear" value="1"> Remove the saved secret</label><?php endif; ?></div>
+                                <div class="col-md-6"><label class="form-label" for="f_razorpay_webhook_secret">Webhook secret <span class="text-muted fw-normal">(recommended)</span></label><input class="form-control" type="password" id="f_razorpay_webhook_secret" name="razorpay_webhook_secret" autocomplete="new-password" placeholder="<?= setting('razorpay_webhook_secret') !== '' ? '•••••••• saved - leave empty to keep' : 'Any long random text' ?>">
+                                    <?php if (setting('razorpay_webhook_secret') !== ''): ?><label class="form-check small mt-1"><input type="checkbox" class="form-check-input" name="razorpay_webhook_secret_clear" value="1"> Remove the saved secret</label><?php endif; ?></div>
+                                <div class="col-12"><label class="form-label">Webhook URL (paste in Razorpay)</label><input class="form-control font-monospace" readonly value="<?= e(main_url() . '/dashboard/function/razorpay-webhook.php') ?>" onclick="this.select()"><div class="form-text">Events: payment.captured and order.paid. It switches the plan on even if the customer closes the tab.</div></div>
+                            </div>
+                        </div>
+                        <div class="form-text"><i class="ri-information-line"></i> Every payment is saved in Super Admin &gt; Payments and mailed to the payment alert email.</div>
                     </div></div></div>
 
                     <div class="pb-set-pane" data-pane="seo"><div class="card"><div class="card-body">
@@ -466,7 +495,7 @@ include __DIR__ . '/../header.php';
                     </div></div></div>
 
                     <div class="card pb-sticky-save pb-set-save"><div class="card-body d-flex align-items-center justify-content-between gap-2">
-                        <span class="small text-muted d-none d-sm-inline"><i class="ri-information-line"></i> One button saves every tab.</span>
+                        <span class="small text-muted d-none d-sm-inline" id="pbSetHint"><i class="ri-information-line"></i> One button saves every tab.</span><span class="small fw-semibold text-warning" id="pbSetDirty" hidden><i class="ri-error-warning-line"></i> Changes not saved yet</span>
                         <button class="btn btn-primary px-4 ms-auto"><i class="ri-save-3-line"></i> Save settings</button>
                     </div></div>
                 </form>
@@ -513,6 +542,19 @@ include __DIR__ . '/../header.php';
             if (bad) { var p = bad.closest('.pb-set-pane'); if (p) { show(p.getAttribute('data-pane')); } setTimeout(function () { bad.reportValidity(); bad.focus(); }, 30); }
         }
     }, true);
+    // Changed something? Say so on the save bar, and warn before leaving without saving.
+    var dirty = false, saving = false;
+    function markDirty() {
+        if (dirty) { return; }
+        dirty = true;
+        document.getElementById('pbSetDirty').hidden = false;
+        document.getElementById('pbSetHint').classList.add('d-none');
+        root.querySelector('.pb-set-save').classList.add('is-dirty');
+    }
+    form.addEventListener('input', markDirty);
+    form.addEventListener('change', markDirty);
+    form.addEventListener('submit', function () { saving = true; });
+    window.addEventListener('beforeunload', function (e) { if (dirty && !saving) { e.preventDefault(); e.returnValue = ''; } });
     show(<?= json_encode($activeTab) ?>);
 })();
 </script>
