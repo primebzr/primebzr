@@ -46,12 +46,20 @@ body{background:#f4f6fb}
     <div class="pb-pay-wrap">
         <div class="pb-pay-top">
             <h1>Pay for <span class="pb-grad-text" id="pbPayPlanName"><?= $plan === 'pro' ? 'Pro' : 'Basic' ?></span></h1>
+            <?php
+            // Other currencies only when there is a way to pay from abroad (PayPal link or international bank details).
+            $curTabs = ['INR' => '₹ INR', 'USD' => '$ USD', 'GBP' => '£ GBP', 'EUR' => '€ EUR'];
+            if (trim((string) setting('paypal_link')) === '' && trim((string) setting('intl_bank_details')) === '') {
+                $curTabs = array_intersect_key($curTabs, ['INR' => 1, $cur => 1]);
+            }
+            if (count($curTabs) > 1): ?>
             <div class="pb-cur-switch" role="group" aria-label="Currency">
-                <?php foreach (['INR' => '₹ INR', 'USD' => '$ USD', 'GBP' => '£ GBP', 'EUR' => '€ EUR'] as $cc => $cl):
+                <?php foreach ($curTabs as $cc => $cl):
                     $q = ['plan' => $plan, 'currency' => $cc] + ($prefill !== '' ? ['email' => $prefill] : []); ?>
                     <a href="?<?= e(http_build_query($q)) ?>" rel="nofollow" class="<?= $cc === $cur ? 'active' : '' ?>"><?= $cl ?></a>
                 <?php endforeach; ?>
             </div>
+            <?php endif; ?>
         </div>
         <?php if ($onlineForGuests): ?>
             <p class="small mb-3"><i class="las la-bolt text-success"></i> Have an account? <a href="<?= e(main_url()) ?>/dashboard/billing?plan=<?= $plan ?>">Log in and pay online</a> (UPI, card, net banking).</p>

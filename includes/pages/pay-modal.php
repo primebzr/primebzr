@@ -18,6 +18,9 @@ $payPrefill = isset($payPrefill) ? (string) $payPrefill : '';
 $isIndia = $payCurrency === 'INR';
 $paypal = (string) setting('paypal_link');
 $intlBank = trim((string) setting('intl_bank_details'));
+// Outside India with no PayPal link and no international bank details saved: no way to pay here, so no form - only "contact us".
+$payNoForeign = !$isIndia && $paypal === '' && $intlBank === '';
+$payWa = preg_replace('/\D/', '', (string) setting('whatsapp_number'));
 $payPrices = ['basic' => plan_price('basic', $payCurrency), 'pro' => plan_price('pro', $payCurrency)];
 // Razorpay: only for a logged-in customer paying in INR, and only when the Super Admin switched it on.
 $payOnline = $isIndia && $payEmail !== '' && function_exists('razorpay_on') && razorpay_on() && is_logged_in() && !is_impersonating();
@@ -123,12 +126,18 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                             <div class="pb-pay-bank"><?= e($intlBank) ?></div>
                             <?php endif; ?>
                             <?php if ($paypal === '' && $intlBank === ''): ?>
-                            <div class="alert alert-info small mb-0">Email <a href="mailto:<?= e(setting('support_email')) ?>"><?= e(setting('support_email')) ?></a> and we will send you a secure payment link in your currency.</div>
+                            <div class="pb-pay-label">Paying from outside India?</div>
+                            <p class="mb-3" style="font-size:.92rem">Send us a message and we will reply with a secure payment link in your currency. Your plan is switched on as soon as the payment arrives.</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <?php if ($payWa !== ''): ?><a class="btn btn-success fw-semibold" target="_blank" rel="noopener" href="https://wa.me/<?= e($payWa) ?>?text=<?= rawurlencode('Hi, I want to pay for a PrimeBzr plan in ' . $payCurrency . '. Please send me a payment link.') ?>"><i class="lab la-whatsapp"></i> WhatsApp us</a><?php endif; ?>
+                                <a class="btn btn-outline-primary fw-semibold" href="mailto:<?= e(setting('support_email')) ?>?subject=<?= rawurlencode('Payment link for a PrimeBzr plan (' . $payCurrency . ')') ?>"><i class="las la-envelope"></i> Email <?= e(setting('support_email')) ?></a>
+                            </div>
                             <?php endif; ?>
                         </div>
                         <?php endif; ?>
                     </div>
 
+                    <?php if (!$payNoForeign): ?>
                     <div class="pb-pay-step"><span>3</span> Send us the details</div>
                     <div class="row g-3">
                         <div class="col-md-6"><label for="pay_email" class="form-label">Account email</label>
@@ -141,6 +150,10 @@ $paypalFor = function ($plan) use ($paypal, $payCurrency, $payPrices) {
                     <button type="submit" id="submit-payment" class="btn btn-primary btn-lg w-100 fw-semibold">Submit payment</button>
                     <div class="small text-muted text-center mt-2"><i class="las la-lock"></i> We switch on your plan as soon as we confirm the payment, usually within a few hours. No auto-renewal.</div>
                 </div>
+                <?php else: ?>
+                    <div style="height:22px"></div>
+                </div>
+                <?php endif; ?>
             </form>
         </div>
 <?php if (!$payAsPage): ?>
