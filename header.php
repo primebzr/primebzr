@@ -167,6 +167,12 @@ foreach (site_solutions() as $pbSlug => $pbS) {
 
     <body>
         <div id="wrapper">
+            <?php if (!empty($page_checkout)): // Checkout pages (/pay): only the logo, no menu, so the customer is not pulled away from paying. ?>
+            <header class="pb-checkout-head">
+                <a href="<?= e(main_url()) ?>" title="<?= e($pbSite) ?>"><img src="<?= e(storage_url($contact['headerlogo'])) ?>" alt="<?= e($pbSite) ?> logo" height="38"></a>
+                <span><i class="las la-lock"></i> Secure payment</span>
+            </header>
+            <?php else: ?>
             <header id="header" class="site-header is-transparent pb-header">
                 <div class="container-fluid">
                     <div class="row flex-align-c inner">
@@ -247,3 +253,4 @@ foreach (site_solutions() as $pbSlug => $pbS) {
                     <?php if ($pbWaNum !== ''): ?><a href="https://wa.me/<?= e($pbWaNum) ?>" class="pb-drawer-btn wa" target="_blank" rel="noopener"><i class="lab la-whatsapp"></i> Chat on WhatsApp</a><?php endif; ?>
                 </div>
             </aside>
+            <?php endif; ?>

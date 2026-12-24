@@ -4,6 +4,7 @@
  * The same payment form as the pricing popup, on its own page, so the owner can
  * send the link to a customer. With online payment on (and the customer logged in),
  * the pricing button adds go=1 and the payment window opens by itself.
+ * Checkout style: only the logo and the form, nothing else to distract the customer.
  */
 require_once __DIR__ . '/dashboard/db.php';
 
@@ -24,16 +25,27 @@ $page_name = 'Pay';
 $page_title = 'Pay for your plan | ' . $site;
 $page_description = 'Activate the ' . $site . ' Basic or Pro plan: pay by ' . ($cur === 'INR' ? 'UPI or bank transfer' : 'PayPal, card or bank transfer') . ' and submit the transaction ID.';
 $page_noindex = true;
+$page_checkout = true; // Only the logo and the payment form: no menu, footer or pop-ups.
 include __DIR__ . '/header.php';
 ?>
-<style>.pb-pay-page .modal-body{padding:14px 24px 0}.pb-pay-page .modal-footer{padding:16px 24px 24px}.pb-pay-page .modal-header{padding:24px 24px 0}@media(max-width:575px){.pb-pay-page .modal-body{padding:12px 16px 0}.pb-pay-page .modal-footer{padding:14px 16px 18px}.pb-pay-page .modal-header{padding:18px 16px 0}}</style>
+<style>
+body{background:#f4f6fb}
+.pb-checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:18px 16px 6px}
+.pb-checkout-head img{height:38px;width:auto}
+.pb-checkout-head span{font-size:.85rem;color:#16a34a;font-weight:600;white-space:nowrap}
+.pb-checkout-foot{text-align:center;font-size:.8rem;color:#6b7280;padding:18px 16px 26px}
+.pb-checkout-foot a{color:#6b7280}
+.pb-pay-wrap{max-width:760px;margin:0 auto;padding:8px 16px 0}
+.pb-pay-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.pb-pay-top h1{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:0;font-weight:800}
+.pb-pay-top .pb-cur-switch{margin:0}
+.pb-pay-page .modal-body{padding:14px 24px 0}.pb-pay-page .modal-footer{padding:16px 24px 24px}.pb-pay-page .modal-header{padding:24px 24px 0}
+@media(max-width:575px){.pb-pay-page .modal-body{padding:12px 16px 0}.pb-pay-page .modal-footer{padding:14px 16px 18px}.pb-pay-page .modal-header{padding:18px 16px 0}}
+</style>
 <main id="main" class="site-main">
-    <section class="pb-hero-site" style="padding-bottom:30px">
-        <span class="pb-blob b1"></span><span class="pb-blob b2"></span>
-        <div class="container position-relative text-center">
-            <span class="pb-pill mb-3"><span class="pb-dot"></span> No auto-renewal · No hidden fees</span>
-            <h1 class="mb-2" style="font-size:clamp(1.8rem,4vw,2.6rem)">Pay for <span class="pb-grad-text" id="pbPayPlanName"><?= $plan === 'pro' ? 'Pro' : 'Basic' ?></span></h1>
-            <p class="lead mx-auto mb-3">Pay, then send us the transaction ID. Your plan is switched on as soon as we confirm the payment.</p>
+    <div class="pb-pay-wrap">
+        <div class="pb-pay-top">
+            <h1>Pay for <span class="pb-grad-text" id="pbPayPlanName"><?= $plan === 'pro' ? 'Pro' : 'Basic' ?></span></h1>
             <div class="pb-cur-switch" role="group" aria-label="Currency">
                 <?php foreach (['INR' => '₹ INR', 'USD' => '$ USD', 'GBP' => '£ GBP', 'EUR' => '€ EUR'] as $cc => $cl):
                     $q = ['plan' => $plan, 'currency' => $cc] + ($prefill !== '' ? ['email' => $prefill] : []); ?>
@@ -41,55 +53,24 @@ include __DIR__ . '/header.php';
                 <?php endforeach; ?>
             </div>
         </div>
-    </section>
-
-    <section class="pb-section pt-3">
-        <div class="container" style="max-width:860px">
-            <?= function_exists('pb_festival_offer_banner_html') ? pb_festival_offer_banner_html() : '' ?>
-            <?php if ($onlineForGuests): ?>
-                <div class="alert alert-success small d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <i class="las la-bolt fs-5"></i><span class="flex-grow-1">Already have an account? Log in and pay online: UPI, card or net banking, and the plan switches on instantly.</span>
-                    <a class="btn btn-sm btn-success" href="<?= e(main_url()) ?>/dashboard/billing?plan=<?= $plan ?>">Log in and pay online</a>
-                </div>
-            <?php endif; ?>
-            <?php
-            $payCurrency = $cur;
-            $payEmail = $lockEmail;
-            $payAsPage = true;
-            $payPlan = $plan;
-            $payPrefill = $prefill;
-            include PB_ROOT . '/includes/pages/pay-modal.php';
-            ?>
-            <div class="pb-card p-3 mt-3 d-flex flex-wrap align-items-center gap-2 small" id="pbPayShare">
-                <i class="las la-share-alt fs-5 text-primary"></i>
-                <span class="flex-grow-1"><b>Share this payment page:</b> <span class="text-muted">send this link to the person who will pay.</span></span>
-                <input type="text" class="form-control form-control-sm" id="pbPayLink" readonly style="max-width:360px" aria-label="Payment link">
-                <button type="button" class="btn btn-sm btn-outline-primary" id="pbPayCopy"><i class="las la-copy"></i> Copy link</button>
-            </div>
-            <p class="text-center small text-muted mt-3 mb-0"><a href="<?= e(main_url()) ?>/pricing">Compare plans</a> · Questions? <a href="<?= e(main_url()) ?>/contact">Contact us</a></p>
-        </div>
-    </section>
+        <?php if ($onlineForGuests): ?>
+            <p class="small mb-3"><i class="las la-bolt text-success"></i> Have an account? <a href="<?= e(main_url()) ?>/dashboard/billing?plan=<?= $plan ?>">Log in and pay online</a> (UPI, card, net banking).</p>
+        <?php endif; ?>
+        <?php
+        $payCurrency = $cur;
+        $payEmail = $lockEmail;
+        $payAsPage = true;
+        $payPlan = $plan;
+        $payPrefill = $prefill;
+        include PB_ROOT . '/includes/pages/pay-modal.php';
+        ?>
+    </div>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // The share link follows the chosen plan, currency and (when typed) the email.
-    var base = <?= json_encode(main_url() . '/pay') ?>, cur = <?= json_encode($cur) ?>;
-    var plan = document.getElementById('pay_plan'), mail = document.getElementById('pay_email'), out = document.getElementById('pbPayLink');
-    function build() {
-        var q = 'plan=' + plan.value + '&currency=' + cur;
-        var m = (mail.value || '').trim();
-        if (!mail.readOnly && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { q += '&email=' + encodeURIComponent(m); }
-        out.value = base + '?' + q;
-        document.getElementById('pbPayPlanName').textContent = plan.value === 'pro' ? 'Pro' : 'Basic';
-    }
-    plan.addEventListener('change', build); mail.addEventListener('input', build); build();
-    document.getElementById('pbPayCopy').addEventListener('click', function () {
-        var b = this;
-        out.select();
-        (navigator.clipboard ? navigator.clipboard.writeText(out.value) : Promise.reject()).catch(function () { document.execCommand('copy'); });
-        b.innerHTML = '<i class="las la-check"></i> Copied';
-        setTimeout(function () { b.innerHTML = '<i class="las la-copy"></i> Copy link'; }, 2000);
-    });
+    // The heading follows the chosen plan.
+    var plan = document.getElementById('pay_plan');
+    plan.addEventListener('change', function () { document.getElementById('pbPayPlanName').textContent = plan.value === 'pro' ? 'Pro' : 'Basic'; });
 });
 </script>
 <?php include __DIR__ . '/footer.php'; ?>
