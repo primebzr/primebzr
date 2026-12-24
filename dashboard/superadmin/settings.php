@@ -28,6 +28,29 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         safe_redirect(main_url() . '/dashboard');
     }
     $tab = isset($tabs[$_POST['pb_tab'] ?? '']) ? $_POST['pb_tab'] : 'general';
+    // A switch was flipped: save just that one right away and answer in JSON (the page shows "Saved").
+    if (!empty($_POST['pb_toggle'])) {
+        header('Content-Type: application/json');
+        $key = (string) ($_POST['key'] ?? '');
+        $val = !empty($_POST['value']) ? '1' : '0';
+        if (!in_array($key, ['login_alert_enabled', 'registration_open', 'maintenance_mode', 'whatsapp_payment_india', 'razorpay_enabled', 'referral_enabled'], true)) {
+            echo json_encode(['status' => 'error', 'message' => 'Unknown setting.']);
+            exit;
+        }
+        if ($key === 'razorpay_enabled' && $val === '1' && (trim((string) setting('razorpay_key_id')) === '' || trim((string) setting('razorpay_key_secret')) === '')) {
+            echo json_encode(['status' => 'error', 'message' => 'Add the Razorpay Key ID and Key secret and press Save settings first. Then switch it on.']);
+            exit;
+        }
+        if ((string) setting($key) !== $val) {
+            setting_save($key, $val);
+            log_activity('settings_updated', $key . ' = ' . ($val === '1' ? 'on' : 'off'));
+            if (in_array($key, ['login_alert_enabled', 'maintenance_mode', 'razorpay_enabled'], true)) {
+                security_alert('settings:' . $key, 'Important settings changed', ['Changed' => $key . ' = ' . ($val === '1' ? 'on' : 'off'), 'By' => (string) ($_SESSION['user']['email'] ?? '')]);
+            }
+        }
+        echo json_encode(['status' => 'ok', 'value' => $val]);
+        exit;
+    }
     if (!empty($_POST['test_mail'])) {
         $to = input($_POST, 'test_to', 190);
         $ok = filter_var($to, FILTER_VALIDATE_EMAIL) && pb_send_mail($to, 'Test mail from ' . setting('site_name'),
@@ -462,14 +485,6 @@ include __DIR__ . '/../header.php';
                         </div>
 
                         <div class="pb-pay-sec">
-                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-global-line"></i></span><div><h6>Other countries · $ USD, £ GBP, € EUR</h6><p>UPI does not work outside India. Add at least one, or international customers cannot pay.</p></div><?= $pbChip(trim($s['paypal_link']) !== '' || trim($s['intl_bank_details']) !== '', 'Ready', 'Not set') ?></div>
-                            <div class="row g-3">
-                                <?php sf('paypal_link', 'PayPal.me / payment link', $s, 'text', 'e.g. https://paypal.me/yourname. Stripe or Wise links also work.');
-                                sf('intl_bank_details', 'International bank details (SWIFT / IBAN / Wise)', $s, 'textarea'); ?>
-                            </div>
-                        </div>
-
-                        <div class="pb-pay-sec">
                             <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-flashlight-line"></i></span><div><h6>Online payments · Razorpay (India)</h6><p>Customers pay by UPI, card or net banking and the plan switches on by itself. Manual UPI / bank transfer stays available.</p></div><?= $pbChip($rzpLive, 'Active', 'Inactive') ?></div>
                             <div class="row g-3">
                                 <?php sw('razorpay_enabled', 'Razorpay online payments active', $s, 'Switch on only after adding the keys below. Use test keys (rzp_test_...) first.');
@@ -494,8 +509,8 @@ include __DIR__ . '/../header.php';
                         </div>
                     </div></div></div>
 
-                    <div class="card pb-sticky-save pb-set-save"><div class="card-body d-flex align-items-center justify-content-between gap-2">
-                        <span class="small text-muted d-none d-sm-inline" id="pbSetHint"><i class="ri-information-line"></i> One button saves every tab.</span><span class="small fw-semibold text-warning" id="pbSetDirty" hidden><i class="ri-error-warning-line"></i> Changes not saved yet</span>
+                    <div class="card pb-set-save"><div class="card-body d-flex align-items-center justify-content-between gap-2">
+                        <span class="small text-muted d-none d-sm-inline" id="pbSetHint"><i class="ri-information-line"></i> Switches save by themselves. This button saves the other fields on every tab.</span><span class="small fw-semibold text-warning" id="pbSetDirty" hidden><i class="ri-error-warning-line"></i> Changes not saved yet</span>
                         <button class="btn btn-primary px-4 ms-auto"><i class="ri-save-3-line"></i> Save settings</button>
                     </div></div>
                 </form>
@@ -542,10 +557,44 @@ include __DIR__ . '/../header.php';
             if (bad) { var p = bad.closest('.pb-set-pane'); if (p) { show(p.getAttribute('data-pane')); } setTimeout(function () { bad.reportValidity(); bad.focus(); }, 30); }
         }
     }, true);
+    // Switches save by themselves, with a short "Saved" message.
+    var toast = document.createElement('div');
+    toast.className = 'pb-set-toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    var toastTimer = 0;
+    function say(ok, msg) {
+        toast.className = 'pb-set-toast show ' + (ok ? 'ok' : 'bad');
+        toast.innerHTML = '<i class="' + (ok ? 'ri-checkbox-circle-fill' : 'ri-error-warning-fill') + '"></i><span></span>';
+        toast.querySelector('span').textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.className = 'pb-set-toast ' + (ok ? 'ok' : 'bad'); }, ok ? 2600 : 5000);
+    }
+    var chips = { whatsapp_payment_india: ['On', 'Off'], razorpay_enabled: ['Active', 'Inactive'] };
+    Array.prototype.forEach.call(form.querySelectorAll('.pb-set-switch input[type=checkbox]'), function (inp) {
+        inp.addEventListener('change', function () {
+            var on = inp.checked, label = (inp.parentNode.querySelector('label') || {}).textContent || inp.name;
+            var tok = document.querySelector('meta[name="csrf-token"]');
+            var fd = new FormData();
+            fd.append('pb_toggle', '1'); fd.append('key', inp.name); fd.append('value', on ? '1' : '0');
+            if (tok) { fd.append('csrf_token', tok.content); }
+            inp.disabled = true;
+            fetch(location.pathname, { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (r) { return r.json(); })
+                .then(function (r) {
+                    inp.disabled = false;
+                    if (r.status !== 'ok') { inp.checked = !on; say(false, r.message || 'Not saved. Please try again.'); return; }
+                    say(true, 'Saved: "' + label.trim() + '" is ' + (on ? 'ON' : 'OFF') + '.');
+                    var chip = chips[inp.name] && inp.closest('.pb-pay-sec') && inp.closest('.pb-pay-sec').querySelector('.pb-pay-chip');
+                    if (chip) { chip.textContent = chips[inp.name][on ? 0 : 1]; chip.classList.toggle('is-on', on); }
+                })
+                .catch(function () { inp.disabled = false; inp.checked = !on; say(false, 'Not saved: no connection. Please try again.'); });
+        });
+    });
     // Changed something? Say so on the save bar, and warn before leaving without saving.
     var dirty = false, saving = false;
-    function markDirty() {
-        if (dirty) { return; }
+    function markDirty(e) {
+        if (dirty || (e && e.target && e.target.closest && e.target.closest('.pb-set-switch'))) { return; }
         dirty = true;
         document.getElementById('pbSetDirty').hidden = false;
         document.getElementById('pbSetHint').classList.add('d-none');

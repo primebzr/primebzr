@@ -1440,3 +1440,9 @@ body.vertical-sidebar-enable .navbar-menu #scrollbar :is(.simplebar-placeholder,
 @media(max-width:575px){.pb-pay-sec{padding:12px}.pb-pay-sec-head{flex-wrap:wrap;row-gap:6px}.pb-pay-sec-head>div{flex:1 1 calc(100% - 60px)}.pb-pay-chip{margin-left:48px}}
 /* Pages with a sticky Save bar: the festival toast would sit on top of the Save button, so it is not shown there. */
 body:has(.pb-sticky-save) #pbFest{display:none!important}
+/* Settings: "Saved" message after a switch is flipped. */
+.pb-set-toast{position:fixed;left:50%;bottom:calc(var(--pb-bn-h,0px) + 24px);transform:translate(-50%,20px);z-index:1090;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:12px;color:#fff;font-size:13.5px;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pb-set-toast.show{opacity:1;transform:translate(-50%,0)}
+.pb-set-toast.ok{background:#0ab39c}.pb-set-toast.bad{background:#f06548}
+.pb-set-toast i{font-size:18px;flex:none}
+body:has(.pb-set-save) #pbFest{display:none!important}
