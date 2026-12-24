@@ -63,6 +63,7 @@ function setting_defaults()
         'price_basic_eur'      => '8',
         'price_pro_eur'        => '89',
         'paypal_link'          => '',
+        'paypal_enabled'       => '0',
         'intl_bank_details'    => '',
         'whatsapp_payment_india' => '1',
         'security_alert_email' => '',

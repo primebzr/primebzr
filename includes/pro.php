@@ -610,6 +610,13 @@ function referral_reward($payerId)
         '<p>Hi ' . e(strtok((string) $referrer[0]['name'], ' ')) . ',</p><p>Someone you invited just upgraded. As a thank you, your <b>' . e(plan_names()[$plan]) . '</b> plan now runs until <b>' . e(fmt_date($exp)) . '</b>.</p><p>Keep sharing your link from Refer &amp; earn in your dashboard.</p>');
 }
 
+/** The PayPal link for customers outside India, or '' while PayPal is switched off or has no link. */
+function paypal_link_on()
+{
+    $link = trim((string) setting('paypal_link'));
+    return setting('paypal_enabled') === '1' && preg_match('#^https://#i', $link) ? $link : '';
+}
+
 function razorpay_on()
 {
     return setting('razorpay_enabled') === '1' && trim((string) setting('razorpay_key_id')) !== '' && trim((string) setting('razorpay_key_secret')) !== '';

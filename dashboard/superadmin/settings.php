@@ -33,7 +33,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         header('Content-Type: application/json');
         $key = (string) ($_POST['key'] ?? '');
         $val = !empty($_POST['value']) ? '1' : '0';
-        if (!in_array($key, ['login_alert_enabled', 'registration_open', 'maintenance_mode', 'whatsapp_payment_india', 'razorpay_enabled', 'referral_enabled'], true)) {
+        if (!in_array($key, ['login_alert_enabled', 'registration_open', 'maintenance_mode', 'whatsapp_payment_india', 'razorpay_enabled', 'paypal_enabled', 'referral_enabled'], true)) {
             echo json_encode(['status' => 'error', 'message' => 'Unknown setting.']);
             exit;
         }
@@ -41,10 +41,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             echo json_encode(['status' => 'error', 'message' => 'Add the Razorpay Key ID and Key secret and press Save settings first. Then switch it on.']);
             exit;
         }
+        if ($key === 'paypal_enabled' && $val === '1' && !preg_match('#^https://#i', trim((string) setting('paypal_link')))) {
+            echo json_encode(['status' => 'error', 'message' => 'Add your PayPal link and press Save settings first. Then switch it on.']);
+            exit;
+        }
         if ((string) setting($key) !== $val) {
             setting_save($key, $val);
             log_activity('settings_updated', $key . ' = ' . ($val === '1' ? 'on' : 'off'));
-            if (in_array($key, ['login_alert_enabled', 'maintenance_mode', 'razorpay_enabled'], true)) {
+            if (in_array($key, ['login_alert_enabled', 'maintenance_mode', 'razorpay_enabled', 'paypal_enabled'], true)) {
                 security_alert('settings:' . $key, 'Important settings changed', ['Changed' => $key . ' = ' . ($val === '1' ? 'on' : 'off'), 'By' => (string) ($_SESSION['user']['email'] ?? '')]);
             }
         }
@@ -69,7 +73,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $errTab = $t;
         }
     };
-    $checkboxes = ['login_alert_enabled', 'registration_open', 'maintenance_mode', 'whatsapp_payment_india', 'razorpay_enabled', 'referral_enabled'];
+    $checkboxes = ['login_alert_enabled', 'registration_open', 'maintenance_mode', 'whatsapp_payment_india', 'razorpay_enabled', 'paypal_enabled', 'referral_enabled'];
     foreach ($defaults as $key => $def) {
         if (strpos($key, 'limits_') === 0 || in_array($key, $contactKeys, true)) {
             continue;
@@ -134,6 +138,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if (trim((string) $rk) === '' || trim((string) $rs) === '') {
             $err('Add the Razorpay Key ID and Key secret before switching online payments on.', 'payment');
         }
+    }
+
+    // PayPal can only be switched on with a link.
+    if (($vals['paypal_enabled'] ?? '0') === '1' && !preg_match('#^https://#i', trim((string) ($vals['paypal_link'] ?? setting('paypal_link'))))) {
+        $err('Add your PayPal link before switching PayPal on.', 'payment');
     }
 
     // Contact & social
@@ -240,7 +249,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         // Settings that move money, alerts or contact details elsewhere deserve an alert.
         $sensitive = array_intersect($changed, ['upi_id', 'bank_details', 'intl_bank_details', 'paypal_link', 'payment_alert_email', 'login_alert_email', 'security_alert_email',
             'login_alert_enabled', 'smtp_host', 'smtp_user', 'smtp_pass', 'whatsapp_number', 'support_email', 'support_phone', 'maintenance_mode',
-            'razorpay_enabled', 'razorpay_key_id', 'razorpay_key_secret', 'razorpay_webhook_secret']);
+            'razorpay_enabled', 'razorpay_key_id', 'razorpay_key_secret', 'razorpay_webhook_secret', 'paypal_enabled']);
         if ($sensitive) {
             security_alert('settings:' . implode(',', $sensitive), 'Important settings changed', ['Changed' => implode(', ', $sensitive), 'By' => (string) ($_SESSION['user']['email'] ?? '')]);
         }
@@ -496,6 +505,17 @@ include __DIR__ . '/../header.php';
                                 <div class="col-12"><label class="form-label">Webhook URL (paste in Razorpay)</label><input class="form-control font-monospace" readonly value="<?= e(main_url() . '/dashboard/function/razorpay-webhook.php') ?>" onclick="this.select()"><div class="form-text">Events: payment.captured and order.paid. It switches the plan on even if the customer closes the tab.</div></div>
                             </div>
                         </div>
+                        <div class="pb-pay-sec">
+                            <div class="pb-pay-sec-head"><span class="pb-pay-sec-ico"><i class="ri-paypal-line"></i></span><div><h6>PayPal (customers outside India)</h6><p>For prices in $ USD, £ GBP and € EUR. The customer pays with your PayPal link, then sends you the PayPal transaction ID.</p></div><?= $pbChip(paypal_link_on() !== '', 'Active', 'Inactive') ?></div>
+                            <div class="pb-pay-explain">
+                                <b>How it works:</b> the payment page shows a <b>Pay with PayPal</b> button with the right amount. After paying, the customer enters the PayPal transaction ID and you approve it in Super Admin &gt; Payments.
+                                <b>Off:</b> customers outside India see only "WhatsApp us" and "Email us". Create your link at paypal.me (looks like https://paypal.me/yourname).
+                            </div>
+                            <div class="row g-3">
+                                <?php sw('paypal_enabled', 'PayPal payments active', $s, 'Switch on only after saving your PayPal link below.');
+                                sf('paypal_link', 'PayPal link', $s, 'text', 'e.g. https://paypal.me/yourname', 'col-md-8', ' autocomplete="off" placeholder="https://paypal.me/..."'); ?>
+                            </div>
+                        </div>
                         <div class="form-text"><i class="ri-information-line"></i> Every payment is saved in Super Admin &gt; Payments and mailed to the payment alert email.</div>
                     </div></div></div>
 
@@ -570,7 +590,7 @@ include __DIR__ . '/../header.php';
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { toast.className = 'pb-set-toast ' + (ok ? 'ok' : 'bad'); }, ok ? 2600 : 5000);
     }
-    var chips = { whatsapp_payment_india: ['On', 'Off'], razorpay_enabled: ['Active', 'Inactive'] };
+    var chips = { whatsapp_payment_india: ['On', 'Off'], razorpay_enabled: ['Active', 'Inactive'], paypal_enabled: ['Active', 'Inactive'] };
     Array.prototype.forEach.call(form.querySelectorAll('.pb-set-switch input[type=checkbox]'), function (inp) {
         inp.addEventListener('change', function () {
             var on = inp.checked, label = (inp.parentNode.querySelector('label') || {}).textContent || inp.name;

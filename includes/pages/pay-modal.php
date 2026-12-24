@@ -16,7 +16,7 @@ $payAsPage = !empty($payAsPage);
 $payPlan = isset($payPlan) && $payPlan === 'pro' ? 'pro' : 'basic';
 $payPrefill = isset($payPrefill) ? (string) $payPrefill : '';
 $isIndia = $payCurrency === 'INR';
-$paypal = (string) setting('paypal_link');
+$paypal = paypal_link_on();
 $intlBank = trim((string) setting('intl_bank_details'));
 // Outside India with no PayPal link and no international bank details saved: no way to pay here, so no form - only "contact us".
 $payNoForeign = !$isIndia && $paypal === '' && $intlBank === '';

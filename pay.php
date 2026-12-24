@@ -49,7 +49,7 @@ body{background:#f4f6fb}
             <?php
             // Other currencies only when there is a way to pay from abroad (PayPal link or international bank details).
             $curTabs = ['INR' => '₹ INR', 'USD' => '$ USD', 'GBP' => '£ GBP', 'EUR' => '€ EUR'];
-            if (trim((string) setting('paypal_link')) === '' && trim((string) setting('intl_bank_details')) === '') {
+            if (paypal_link_on() === '' && trim((string) setting('intl_bank_details')) === '') {
                 $curTabs = array_intersect_key($curTabs, ['INR' => 1, $cur => 1]);
             }
             if (count($curTabs) > 1): ?>
