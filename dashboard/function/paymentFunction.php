@@ -52,8 +52,9 @@ $created_at = legacy_now();
 $status = 0;
 $amount = plan_price($plan, $currency);
 $owner = db_rows('SELECT id, name, country FROM loginadmin WHERE email = ?', 's', [$email]);
-// Country: the account's country if the email has an account, else a guess from the request.
-$country = $owner && $owner[0]['country'] !== '' ? $owner[0]['country'] : detect_country();
+// Country: the account's country if the email has an account. Rupee payments (UPI / Indian bank) are from India.
+// Otherwise a guess from the request (the browser language, e.g. "en-US" on many Indian phones, is only a guess).
+$country = $owner && $owner[0]['country'] !== '' ? $owner[0]['country'] : ($currency === 'INR' ? 'IN' : detect_country());
 $stmt = $conn->prepare('INSERT INTO payments (email, plan, payment_id, created_at, timestamp, status, amount, currency, country) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
 $stmt->bind_param('sssssiiss', $email, $plan, $paymentId, $created_at, $timestamp, $status, $amount, $currency, $country);
 $stmt->execute();
