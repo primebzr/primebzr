@@ -19,3 +19,6 @@
 # Private uploads (Claude Help attachments)
 /private/*
 !/private/.htaccess
+
+# visiting.primebzr.com (a separate site in this folder on the server) - never part of this repo
+/visiting/
