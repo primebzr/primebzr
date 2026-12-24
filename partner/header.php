@@ -8,7 +8,7 @@ if (!is_logged_in() || empty($_SESSION['user']['partner_id'])) {
 
 // Bind the session to the browser.
 if (($_SESSION['user_agent'] ?? '') !== ($_SERVER['HTTP_USER_AGENT'] ?? '')) {
-    logout_session();
+    logout_session(false); // a browser update changes this too; "keep me logged in" still works
     safe_redirect(base_url() . '/login');
 }
 

@@ -252,8 +252,12 @@ function login_session_start(array $user)
     $_SESSION['last_activity'] = time();
 }
 
-function logout_session()
+/** $forget = false keeps the "keep me logged in" cookie (used when only the session is reset). */
+function logout_session($forget = true)
 {
+    if ($forget && function_exists('twofa_keep_clear')) {
+        twofa_keep_clear(APP_CONTEXT === 'partner' ? 'partner' : 'user');
+    }
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $p = session_get_cookie_params();
@@ -1185,6 +1189,11 @@ if (isset($conn) && $conn instanceof mysqli && current_user_id() > 0) {
 if (isset($conn) && $conn instanceof mysqli) {
     pb_license_guard();
     pb_plugins_boot();
+}
+
+/* Logged out by the browser or the idle timer, but "keep me logged in" was ticked: log back in. */
+if (isset($conn) && $conn instanceof mysqli && PHP_SAPI !== 'cli') {
+    twofa_keep_restore();
 }
 
 /**

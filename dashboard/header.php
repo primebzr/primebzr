@@ -10,7 +10,7 @@ if (function_exists('pro_tick')) { pb_defer(function () { pro_tick(); }); }
 
 // Bind the session to the browser: a stolen cookie used from another browser is rejected.
 if (($_SESSION['user_agent'] ?? '') !== ($_SERVER['HTTP_USER_AGENT'] ?? '')) {
-    logout_session();
+    logout_session(false); // a browser update changes this too; "keep me logged in" still works
     safe_redirect(base_url() . '/dashboard/login');
 }
 

@@ -243,6 +243,98 @@ function twofa_trust_device($kind, $key, $secret, $days = 30)
         . '; Path=' . ($path === '' ? '/' : $path) . '; HttpOnly; SameSite=Lax' . (request_is_https() ? '; Secure' : ''), false);
 }
 
+/* ------------- "Keep me logged in" cookie (same 30 days) ------------- */
+/* Ticking "Trust this device" also keeps the person logged in on that     */
+/* browser. The cookie is signed with the 2FA secret (and, for customers,  */
+/* the password hash), so a 2FA reset or a new password ends it. Logout    */
+/* removes it.                                                              */
+
+function twofa_keep_name($kind)
+{
+    return 'pb_keep_' . ($kind === 'partner' ? 'p' : 'u');
+}
+
+function twofa_keep_sign($kind, $key, $until, $secret, $extra)
+{
+    return hash_hmac('sha256', 'keep|' . $kind . '|' . $key . '|' . $until, $secret . '|' . $extra . '|' . app_config('db_pass', '') . '|pb-keep');
+}
+
+function twofa_keep_cookie($kind, $value, $maxAge)
+{
+    if (headers_sent()) {
+        return;
+    }
+    $path = (string) parse_url(base_url(), PHP_URL_PATH);
+    header('Set-Cookie: ' . twofa_keep_name($kind) . '=' . $value . '; Max-Age=' . (int) $maxAge
+        . '; Path=' . ($path === '' ? '/' : $path) . '; HttpOnly; SameSite=Lax' . (request_is_https() ? '; Secure' : ''), false);
+}
+
+/** Password hash for a customer account ('' for partners), part of the signature. */
+function twofa_keep_extra($kind, $key)
+{
+    return $kind === 'partner' ? '' : (string) db_value('SELECT password FROM loginadmin WHERE id = ?', 'i', [(int) $key]);
+}
+
+function twofa_keep_login($kind, $key, $secret, $days = 30)
+{
+    $until = time() + $days * 86400;
+    $id = rtrim(strtr(base64_encode((string) $key), '+/', '-_'), '=');
+    twofa_keep_cookie($kind, $id . '.' . $until . '.' . twofa_keep_sign($kind, $key, $until, $secret, twofa_keep_extra($kind, $key)), $days * 86400);
+}
+
+function twofa_keep_clear($kind)
+{
+    if (isset($_COOKIE[twofa_keep_name($kind)])) {
+        twofa_keep_cookie($kind, '', 0);
+        unset($_COOKIE[twofa_keep_name($kind)]);
+    }
+}
+
+/** No session but a good "keep me logged in" cookie: log the person back in. */
+function twofa_keep_restore()
+{
+    if (is_logged_in() || !PB_TWOFA_ON) {
+        return;
+    }
+    $kind = APP_CONTEXT === 'partner' ? 'partner' : 'user';
+    $raw = (string) ($_COOKIE[twofa_keep_name($kind)] ?? '');
+    if ($raw === '') {
+        return;
+    }
+    $parts = explode('.', $raw);
+    if (count($parts) !== 3 || !ctype_digit($parts[1]) || (int) $parts[1] < time()) {
+        twofa_keep_clear($kind);
+        return;
+    }
+    $key = (string) base64_decode(strtr($parts[0], '-_', '+/'));
+    if ($key === '' || ($kind === 'user' && !ctype_digit($key))) {
+        twofa_keep_clear($kind);
+        return;
+    }
+    $row = twofa_row($kind, $kind === 'user' ? (int) $key : $key);
+    $sign = twofa_keep_sign($kind, $key, (int) $parts[1], $row['totp_secret'], twofa_keep_extra($kind, $key));
+    if ($row['totp_secret'] === '' || !hash_equals($sign, $parts[2])) {
+        twofa_keep_clear($kind);
+        return;
+    }
+    if ($kind === 'user') {
+        $u = db_rows('SELECT id, name, email, role FROM loginadmin WHERE id = ? AND status = 1 LIMIT 1', 'i', [(int) $key]);
+        $user = $u ? ['id' => (int) $u[0]['id'], 'name' => $u[0]['name'], 'role' => (int) $u[0]['role'], 'email' => $u[0]['email']] : null;
+    } else {
+        $u = db_rows('SELECT p.user_id, p.login_id, u.name, u.email FROM permission p
+            JOIN loginadmin u ON u.id = p.login_id AND u.status = 1 WHERE p.user_id = ? AND p.status = 1 LIMIT 1', 's', [$key]);
+        $user = $u && hash_equals((string) $u[0]['user_id'], $key)
+            ? ['id' => (int) $u[0]['login_id'], 'name' => $u[0]['name'], 'role' => 2, 'email' => $u[0]['email'], 'partner_id' => $u[0]['user_id']]
+            : null;
+    }
+    if (!$user) {
+        twofa_keep_clear($kind);
+        return;
+    }
+    login_session_start($user);
+    record_login($_SESSION['user'], $kind === 'partner' ? 'Partner' : 'Dashboard');
+}
+
 /* --------------------------- Login steps ---------------------------- */
 
 /** URL of the two-step page for the current panel. */
@@ -263,6 +355,7 @@ function twofa_begin($kind, $key, $role, array $sessionUser, $panel, $redirect)
         return false;
     }
     if (twofa_is_trusted($kind, $key, $row['totp_secret'])) {
+        twofa_keep_login($kind, $key, $row['totp_secret']); // trusted device: stay logged in too
         return false;
     }
     session_regenerate_id(true);
