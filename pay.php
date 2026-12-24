@@ -30,6 +30,18 @@ include __DIR__ . '/header.php';
 ?>
 <style>
 body{background:#f4f6fb}
+html{scrollbar-gutter:stable;overflow-y:scroll}
+/* Steps keep one height on computers, so the card never jumps between Plan / Pay / Details. */
+@media(min-width:768px){
+.pb-pay-page .pb-pay-cols{display:grid}
+.pb-pay-page .pb-pay-col{display:contents}
+.pb-pay-page .pb-wz-tabs{grid-area:1/1}
+.pb-pay-page .pb-wz-pane{display:block;grid-area:2/1;visibility:hidden}
+.pb-pay-page .pb-wz-pane.active{visibility:visible}
+.pb-pay-page .pb-wz-pane[data-wz="1"],.pb-pay-page .pb-wz-pane[data-wz="3"]{display:flex;flex-direction:column}
+.pb-pay-page .pb-wz-pane .pb-wz-next,.pb-pay-page .pb-wz-pane .pb-pay-submit{margin-top:auto}
+.pb-pay-page .pb-wz-pane .pb-wz-next{margin-bottom:0}
+}
 .pb-checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:18px 16px 6px}
 .pb-checkout-head img{height:38px;width:auto}
 .pb-checkout-head span{font-size:.85rem;color:#16a34a;font-weight:600;white-space:nowrap}
