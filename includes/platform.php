@@ -433,6 +433,17 @@ function pb_send_mail_now($to, $subject, $html)
         $from = app_config('edition') === 'licensed' ? 'no-reply@' . preg_replace('/^www\./', '', preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? 'localhost'))) : 'connect@primebzr.com';
     }
     $fromName = str_replace(["\r", "\n", '"'], '', (string) setting('mail_from_name'));
+    // Every mail says clearly which site sent it (the same inbox also gets mails from other sites).
+    $site = trim(str_replace(["\r", "\n", '"'], '', (string) setting('site_name')));
+    if ($site === '') {
+        $site = 'PrimeBzr';
+    }
+    if ($fromName === '') {
+        $fromName = $site;
+    }
+    if (stripos($subject, $site) === false) {
+        $subject = '[' . $site . '] ' . $subject;
+    }
     $host = trim((string) setting('smtp_host'));
     if ($host === '') {
         $headers = "From: \"$fromName\" <$from>\r\nReply-To: $from\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
