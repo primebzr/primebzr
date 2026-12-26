@@ -653,6 +653,17 @@ function spam_score($name, $email, $message)
     if ($links >= 2) {
         $score += $links;
     }
+    // "include / submit your site in Google's search index" offers, and odd link-only addresses (domainindex.live)
+    if (preg_match('/search index|search results|search engines?\b|submit (your|[a-z0-9.-]+\.[a-z]{2,}) (site |website )?(here|to)|indexing|domainindex/', $t)) {
+        $score += 3;
+    }
+    if (preg_match('/\b[a-z0-9-]+\.(live|xyz|top|click|online|site|icu|buzz|shop|store|info)\b/', $message ? mb_strtolower($message) : '')) {
+        $score += 1;
+    }
+    // an email address that copies our name on another domain (e.g. domains@search-primebzr.com)
+    if (preg_match('/@[^@\s]*primebzr[^@\s]*$/', mb_strtolower(trim($email))) && !preg_match('/@primebzr\.com$/', mb_strtolower(trim($email)))) {
+        $score += 3;
+    }
     // Cyrillic / CJK text on an English / Hindi site
     if (preg_match('/[\x{0400}-\x{04FF}\x{4E00}-\x{9FFF}]/u', $message)) {
         $score += 3;
