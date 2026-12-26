@@ -607,6 +607,59 @@ function password_strength_error($password)
     return '';
 }
 
+/* --------------------------- Spam check ----------------------------- */
+
+/**
+ * Score of how much a contact-form message looks like sales spam (SEO / marketing / link offers, crypto, loans...).
+ * 0 = looks fine. 3 or more = treat as spam: it is kept (status "spam") but nobody is mailed.
+ * Real customers asking about the product almost never hit these words together.
+ */
+function spam_score($name, $email, $message)
+{
+    $t = mb_strtolower($name . ' ' . $email . ' ' . $message);
+    $score = 0;
+    // strong signs: one is almost enough
+    $strong = ['backlink', 'guest post', 'link building', 'domain authority', 'first page of google', 'top of google', 'rank your website', 'ranking on google',
+        'google ranking', 'seo services', 'seo expert', 'seo package', 'local seo', 'ai search optimization', 'organic traffic', 'organic inquiries',
+        'organic leads', 'increase your traffic', 'white label', 'lead generation', 'crypto', 'bitcoin', 'forex', 'casino', 'betting',
+        'loan offer', 'viagra', 'cialis', 'work report', 'closing the loop', 'reply "stop"', 'reply stop', 'unsubscribe', 'opt out', 'de-index', 'penalized by google',
+        'website redesign', 'redesign your website', 'mobile app development', 'virtual assistant', 'social media marketing', 'digital marketing agency', 'ppc campaign'];
+    foreach ($strong as $w) {
+        if (strpos($t, $w) !== false) {
+            $score += 2;
+        }
+    }
+    // weaker signs
+    $weak = ['pricing, information', 'share you pricing', 'our agency', 'our team of experts', 'boost your', 'marketing', 'portfolio', 'can i send you',
+        'following up', 'one last time', 'affordable price'];
+    foreach ($weak as $w) {
+        if (strpos($t, $w) !== false) {
+            $score += 1;
+        }
+    }
+    // short words: only as whole words (so "seoul" or "geology" do not count)
+    if (preg_match('/\bseo\b/', $t)) {
+        $score += 1;
+    }
+    if (preg_match('/\b(aeo|geo)\b.{0,40}\b(aeo|geo|seo)\b/', $t)) {
+        $score += 2;
+    }
+    // "Hi http://site.com," - a message addressed to our web address, not to a person
+    if (preg_match('~^\s*(hi|hello|dear|hey)\s+(https?://|www\.)~i', $message)) {
+        $score += 3;
+    }
+    // many links
+    $links = preg_match_all('~https?://|www\.~i', $message);
+    if ($links >= 2) {
+        $score += $links;
+    }
+    // Cyrillic / CJK text on an English / Hindi site
+    if (preg_match('/[\x{0400}-\x{04FF}\x{4E00}-\x{9FFF}]/u', $message)) {
+        $score += 3;
+    }
+    return $score;
+}
+
 /* --------------------------- Rate limiting -------------------------- */
 
 /**

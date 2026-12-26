@@ -36,13 +36,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors['form'] = 'You have sent several messages already. Please try again in an hour or email us directly.';
     }
     if (!$errors) {
+        $isSpam = false;
         if (!$isBot) {
             $now = time();
             $ip = client_ip();
-            $stmt = $conn->prepare('INSERT INTO website_enquiries (name, email, company, phone, topic, message, ip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-            $stmt->bind_param('sssssssi', $old['name'], $old['email'], $old['company'], $old['phone'], $old['topic'], $old['message'], $ip, $now);
+            // sales spam (SEO / marketing offers...): kept as "spam" for the Super Admin to look at, nobody is mailed.
+            // The sender sees the same thank-you, so they do not try again in another way.
+            $isSpam = spam_score($old['name'], $old['email'] . ' ' . $old['company'], $old['message']) >= 3;
+            $status = $isSpam ? 'spam' : 'new';
+            $stmt = $conn->prepare('INSERT INTO website_enquiries (name, email, company, phone, topic, message, ip, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $stmt->bind_param('ssssssssi', $old['name'], $old['email'], $old['company'], $old['phone'], $old['topic'], $old['message'], $ip, $status, $now);
             $stmt->execute();
             $stmt->close();
+        }
+        if (!$isBot && !$isSpam) {
             $rows = '';
             foreach (['Name' => $old['name'], 'Email' => $old['email'], 'Company' => $old['company'], 'Phone' => $old['phone'], 'Topic' => $topics[$old['topic']]] as $k => $v) {
                 $rows .= '<tr><td style="padding:4px 12px 4px 0;color:#667085">' . e($k) . '</td><td style="padding:4px 0"><b>' . e($v !== '' ? $v : '-') . '</b></td></tr>';
